@@ -264,6 +264,28 @@
     <fullTextSearch>DontUse</fullTextSearch>
     <dataHistory>DontUse</dataHistory>
   </attributes>
+  <attributes uuid="4b5234cc-c713-45d7-b3d2-a955885943c0">
+    <name>ХешСогласия</name>
+    <synonym>
+      <key>ru</key>
+      <value>Хеш метки страницы согласия</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Хеш мітки сторінки згоди</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>64</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
   <attributes uuid="52b90de8-8f5d-4cb7-91cf-57dc9499a67d">
     <name>КодПодключенияДо</name>
     <synonym>
@@ -647,6 +669,48 @@
       <dateQualifiers>
         <dateFractions>DateTime</dateFractions>
       </dateQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="780772c3-b8e1-466f-9477-9faf134390c2">
+    <name>СольЗамены</name>
+    <synonym>
+      <key>ru</key>
+      <value>Соль последней замены токенов</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Сіль останньої заміни токенів</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>64</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="8e9009ac-f3bf-4374-9855-5c11d663573f">
+    <name>ЗамененныеОбновления</name>
+    <synonym>
+      <key>ru</key>
+      <value>Хеши замененных токенов обновления</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Хеші замінених токенів оновлення</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers/>
     </type>
     <minValue xsi:type="core:UndefinedValue"/>
     <maxValue xsi:type="core:UndefinedValue"/>

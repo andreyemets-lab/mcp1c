@@ -208,6 +208,39 @@
 		</right>
 	</object>
 	<object>
+		<name>Catalog.mcp1c_ПодключенияOAuth.Attribute.ХешСогласия</name>
+		<right>
+			<name>View</name>
+			<value>false</value>
+		</right>
+		<right>
+			<name>Edit</name>
+			<value>false</value>
+		</right>
+	</object>
+	<object>
+		<name>Catalog.mcp1c_ПодключенияOAuth.Attribute.СольЗамены</name>
+		<right>
+			<name>View</name>
+			<value>false</value>
+		</right>
+		<right>
+			<name>Edit</name>
+			<value>false</value>
+		</right>
+	</object>
+	<object>
+		<name>Catalog.mcp1c_ПодключенияOAuth.Attribute.ЗамененныеОбновления</name>
+		<right>
+			<name>View</name>
+			<value>false</value>
+		</right>
+		<right>
+			<name>Edit</name>
+			<value>false</value>
+		</right>
+	</object>
+	<object>
 		<name>InformationRegister.mcp1c_Блокировки</name>
 		<right>
 			<name>Read</name>
