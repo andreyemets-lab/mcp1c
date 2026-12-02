@@ -19,11 +19,15 @@
 	Утв.Равно(mcp1c_ПравилаOAuth.ОбластьВызова("tools/call", "run_report"), "mcp:reports");
 	Утв.Равно(mcp1c_ПравилаOAuth.ОбластьВызова("tools/call", "execute_query"), "mcp:query");
 	Утв.Равно(mcp1c_ПравилаOAuth.ОбластьВызова("tools/call", "query_records"), "mcp:read");
+	Утв.Равно(mcp1c_ПравилаOAuth.ОбластьВызова("tools/call", "fulltext_search"), "mcp:read",
+		"полнотекстовый поиск - чтение по правилам профиля");
 	Утв.Равно(mcp1c_ПравилаOAuth.ОбластьВызова("resources/read", ""), "mcp:read");
 	Утв.Равно(mcp1c_ПравилаOAuth.ОбластьВызова("tools/list", ""), "", "списки области не требуют");
 
 	Политика = mcp1c_ПравилаДоступа.НоваяПолитика();
 	Утв.МассивРавен(mcp1c_ПравилаOAuth.ДоступныеОбласти(Политика), "mcp:read", "профиль без инструментов по запросу");
+	Политика.Инструменты = Массив("fulltext_search");
+	Утв.МассивРавен(mcp1c_ПравилаOAuth.ДоступныеОбласти(Политика), "mcp:read");
 	Политика.Инструменты = Массив("run_report,execute_query");
 	Утв.МассивРавен(mcp1c_ПравилаOAuth.ДоступныеОбласти(Политика), "mcp:read,mcp:reports,mcp:query");
 

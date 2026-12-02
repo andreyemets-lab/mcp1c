@@ -44,8 +44,10 @@ from typing import Any, Callable
 
 MODERN = "2026-07-28"
 LEGACY = "2025-11-25"
+# Built-in tools in canonical order; the last five are listed only if the profile enables them.
 ALL_TOOLS = ["get_context", "list_objects", "describe_object", "find_objects", "get_object",
-             "query_records", "get_balances", "get_turnovers", "get_slice"]
+             "query_records", "get_balances", "get_turnovers", "get_slice",
+             "list_reports", "describe_report", "run_report", "execute_query", "fulltext_search"]
 NOT_FOUND = "не знайдено або недоступний"
 MCP_NAME = re.compile(r"^[a-z][a-z0-9_]{2,63}$")
 
@@ -817,6 +819,38 @@ def check_execute_query(c: Client) -> str:
     return f"{name}: 1 row; refused: {', '.join(refused)}"
 
 
+def check_fulltext_search(c: Client) -> str:
+    require_tools(c, "fulltext_search")
+    text = tool_error(c, "fulltext_search", {"query": "x"})
+    expect("objects" in text, f"fulltext_search without objects must be refused: {text[:200]}")
+    if c.denied_object:
+        text = tool_error(c, "fulltext_search", {"query": "x", "objects": [c.denied_object]})
+        expect("не знайдено" in text, f"object outside the profile must look absent: {text[:200]}")
+    sample = sample_catalog(c)
+    name = sample["object"]
+    ref = first_ref(sample["page"]) or {}
+    words = [w for w in re.split(r"\W+", str(ref.get("presentation", ""))) if len(w) >= 3 and not w.isdigit()]
+    query = words[0] + "*" if words else "а*"
+    result = tool_payload(c.call_tool("fulltext_search", {"query": query, "objects": [name], "limit": 5}))
+    if result.get("isError"):
+        message = tool_text(result)
+        if "вимкнено" in message:
+            raise Skipped("full-text search is disabled in the infobase")
+        raise CheckFailed(f"fulltext_search: {message[:300]}")
+    data = result.get("structuredContent", {})
+    if name not in data.get("searched", []):
+        skipped = [s for s in data.get("skipped") or [] if s.get("object") == name]
+        expect(bool(skipped) and bool(skipped[0].get("reason")),
+               f"{name}: neither searched nor skipped: {str(data)[:300]}")
+        return f"{name}: skipped ({skipped[0]['reason'][:80]})"
+    for item in data.get("items", []):
+        expect(item.get("object") == name and isinstance(item.get("ref"), dict) and item["ref"].get("ref"),
+               f"fulltext_search: item without a reference of {name}: {str(item)[:200]}")
+        expect("fields" in item, f"fulltext_search: item without key fields: {str(item)[:200]}")
+    expect(data.get("returned") == len(data.get("items", [])), "fulltext_search: returned differs from items")
+    return f"{name}: «{query}» - {data.get('returned')} item(s), has_more={data.get('has_more')}"
+
+
 def check_reports(c: Client) -> str:
     require_tools(c, "list_reports", "describe_report", "run_report")
     data = tool_data(c, "list_reports", {"limit": 200})
@@ -878,6 +912,7 @@ CHECKS: list[tuple[str, str, Callable[[Client], str]]] = [
     ("U1", "користувацький інструмент", check_custom_tools),
     ("Q1", "execute_query: вибірка і відмови", check_execute_query),
     ("Q2", "звіти на СКД", check_reports),
+    ("Q3", "fulltext_search: область і результат", check_fulltext_search),
 ]
 
 
