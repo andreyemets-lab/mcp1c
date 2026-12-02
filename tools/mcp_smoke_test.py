@@ -19,7 +19,8 @@ Usage:
   # an object that exists but is outside the profile must look like a missing one:
   python tools/mcp_smoke_test.py --url ... --denied-object Справочник.Пользователи
   # Б4, only with direct access to the publication (a proxy overwrites X-Real-IP, and the test would
-  # block your own address): 10 invalid tokens from a TEST-NET address must get that address blocked
+  # block your own address): 10 invalid tokens from a TEST-NET address must get that address blocked for
+  # further invalid tokens, while a valid token still passes
   python tools/mcp_smoke_test.py --url ... --ip-block-test 203.0.113.77
 
 Exit code: 0 - all checks passed, 1 - some checks failed, 2 - usage error.
@@ -334,13 +335,18 @@ def check_ip_block(c: Client) -> str:
     headers = {"MCP-Protocol-Version": MODERN, "Mcp-Method": "server/discover", "X-Real-IP": c.ip_block_test}
     statuses = [c.send(body, headers=headers, token=fake).status for _ in range(10)]
     expect(all(status in (401, 403) for status in statuses), f"invalid tokens: {statuses}")
-    blocked = c.send(body, headers=headers)
+    blocked = c.send(body, headers=headers, token=fake)
     expect(blocked.status == 403 and bool(blocked.header("retry-after")),
-           f"valid token from {c.ip_block_test}: HTTP {blocked.status}, expected 403 with Retry-After "
-           f"(the server must trust X-Real-IP: clientIpHeader)")
+           f"invalid token from {c.ip_block_test} after 10 failures: HTTP {blocked.status}, expected 403 with "
+           f"Retry-After (the server must trust X-Real-IP: clientIpHeader)")
+    # A valid token passes from a blocked address: behind a shared proxy (claude.ai) someone else's brute force
+    # must not lock out every user of that address.
+    valid = c.send(body, headers=headers)
+    expect(valid.status == 200, f"valid token from the blocked {c.ip_block_test}: HTTP {valid.status}, expected 200")
     other = c.send(body, headers={"MCP-Protocol-Version": MODERN, "Mcp-Method": "server/discover"})
     expect(other.status == 200, f"valid token without X-Real-IP: HTTP {other.status}")
-    return f"{c.ip_block_test} blocked after invalid tokens {statuses}: 403, Retry-After {blocked.header('retry-after')}"
+    return (f"{c.ip_block_test} blocked after invalid tokens {statuses}: an invalid token gets 403, "
+            f"Retry-After {blocked.header('retry-after')}; a valid token passes")
 
 
 def check_content_type(c: Client) -> str:
@@ -888,9 +894,10 @@ def main() -> int:
     parser.add_argument("--cafile", help="CA bundle for a self-signed certificate")
     parser.add_argument("--denied-object", help="full name of an existing object outside the token's profile")
     parser.add_argument("--ip-block-test", metavar="IP",
-                        help="Б4: send invalid tokens with X-Real-IP: IP and expect the address blocked (403 with "
-                             "Retry-After for ipBlockMinutes). Direct access to the publication only: a proxy "
-                             "overwrites X-Real-IP, and the test would block your own address")
+                        help="Б4: send invalid tokens with X-Real-IP: IP and expect the address blocked (an invalid "
+                             "token gets 403 with Retry-After for ipBlockMinutes, a valid one passes). Direct access "
+                             "to the publication only: a proxy overwrites X-Real-IP, and the test would block your "
+                             "own address")
     parser.add_argument("--timeout", type=float, default=30.0)
     parser.add_argument("--only", help="comma-separated check codes to run, e.g. M1,M6")
     parser.add_argument("-v", "--verbose", action="store_true", help="print raw responses")
