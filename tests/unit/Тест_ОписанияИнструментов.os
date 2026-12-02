@@ -35,7 +35,8 @@
 		Имена.Добавить(Элемент.Получить("name"));
 	КонецЦикла;
 	Утв.Равно(СтрСоединить(Имена, ","), "get_context,list_objects,describe_object,find_objects,get_object,"
-		+ "query_records,get_balances,get_turnovers,get_slice,list_reports,describe_report,run_report,execute_query");
+		+ "query_records,get_balances,get_turnovers,get_slice,list_reports,describe_report,run_report,execute_query,"
+		+ "fulltext_search");
 	Встроенные = mcp1c_ПравилаДоступа.ВстроенныеИнструментыЧтения();
 	Для Каждого Имя Из mcp1c_ПравилаДоступа.ИнструментыПоЗапросу() Цикл
 		Встроенные.Добавить(Имя);
@@ -122,5 +123,22 @@
 	Утв.Равно(Ошибки("list_reports", "{'search': 'прод', 'limit': 10}"), "");
 	Аннотации = Описание("execute_query").Получить("annotations");
 	Утв.Истинно(Аннотации.Получить("readOnlyHint"), "запросы только читают");
+
+КонецПроцедуры
+
+Процедура ТестАргументыПолнотекстовогоПоиска() Экспорт
+
+	Утв.Равно(Ошибки("fulltext_search", "{'query': 'цемент*', 'objects': ['Справочник.Номенклатура'], 'limit': 50}"), "");
+	Утв.Содержит(Ошибки("fulltext_search", "{'query': 'цемент'}"), "arguments.objects: обов'язковий параметр",
+		"область поиска обязательна: пустая означала бы поиск по всей базе");
+	Утв.Содержит(Ошибки("fulltext_search", "{'query': 'цемент', 'objects': []}"), "щонайменше 1");
+	Утв.Содержит(Ошибки("fulltext_search", "{'query': '', 'objects': ['X']}"), "arguments.query");
+	Утв.Содержит(Ошибки("fulltext_search", "{'query': 'x', 'objects': ['A','B','C','D','E','F','G','H','I','J','K']}"),
+		"arguments.objects");
+	Утв.Содержит(Ошибки("fulltext_search", "{'query': 'x', 'objects': ['X'], 'limit': 101}"), "arguments.limit");
+	Утв.Содержит(Ошибки("fulltext_search", "{'query': 'x', 'objects': ['X'], 'snippets': true}"), "невідомий параметр");
+	Выход = Описание("fulltext_search").Получить("outputSchema");
+	Утв.Содержит(СтрСоединить(Выход.Получить("required"), ","), "searched");
+	Утв.Определено(Выход.Получить("properties").Получить("skipped"));
 
 КонецПроцедуры
