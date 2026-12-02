@@ -44,8 +44,10 @@ from typing import Any, Callable
 
 MODERN = "2026-07-28"
 LEGACY = "2025-11-25"
+# Built-in tools in canonical order; the last five are listed only if the profile enables them.
 ALL_TOOLS = ["get_context", "list_objects", "describe_object", "find_objects", "get_object",
-             "query_records", "get_balances", "get_turnovers", "get_slice"]
+             "query_records", "get_balances", "get_turnovers", "get_slice",
+             "list_reports", "describe_report", "run_report", "execute_query", "fulltext_search"]
 NOT_FOUND = "не знайдено або недоступний"
 MCP_NAME = re.compile(r"^[a-z][a-z0-9_]{2,63}$")
 
