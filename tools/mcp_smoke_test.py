@@ -4,9 +4,10 @@
 Checks transport security (token, Origin, Content-Type), MCP 2026-07-28 behaviour
 (server/discover, mirrored headers, error codes, tools), the 2025-11-25 / 2025-06-18
 compatibility mode (initialize, ping), the stage 1 data tools (paging and cursor
-signatures, query injection attempts, hidden objects, profile limits) and stage 2:
-resources and resource templates, prompts, custom tools. Data checks use the objects
-the token's profile allows and are skipped when the base has no suitable data.
+signatures, query injection attempts, hidden objects, profile limits), stage 2:
+resources and resource templates, prompts, custom tools, and stage 3: execute_query, reports,
+fulltext_search and the MCP tasks extension. Data checks use the objects the token's profile
+allows and are skipped when the base has no suitable data.
 Uses only the Python standard library.
 
 Usage:
@@ -49,6 +50,8 @@ ALL_TOOLS = ["get_context", "list_objects", "describe_object", "find_objects", "
              "query_records", "get_balances", "get_turnovers", "get_slice",
              "list_reports", "describe_report", "run_report", "execute_query", "fulltext_search"]
 NOT_FOUND = "не знайдено або недоступний"
+TASKS_EXTENSION = "io.modelcontextprotocol/tasks"
+TASKS_CAPABILITIES = {"extensions": {TASKS_EXTENSION: {}}}
 MCP_NAME = re.compile(r"^[a-z][a-z0-9_]{2,63}$")
 
 
@@ -173,11 +176,11 @@ class Client:
 
     # --- MCP helpers ---------------------------------------------------------
     @staticmethod
-    def meta(version: str = MODERN) -> dict:
+    def meta(version: str = MODERN, capabilities: dict | None = None) -> dict:
         return {
             "io.modelcontextprotocol/protocolVersion": version,
             "io.modelcontextprotocol/clientInfo": {"name": "mcp1c-smoke-test", "version": "0.1.0"},
-            "io.modelcontextprotocol/clientCapabilities": {},
+            "io.modelcontextprotocol/clientCapabilities": capabilities or {},
         }
 
     def modern(
@@ -187,9 +190,10 @@ class Client:
         *,
         name_header: str | None = None,
         headers: dict[str, str] | None = None,
+        capabilities: dict | None = None,
     ) -> Response:
         params = dict(params or {})
-        params["_meta"] = self.meta()
+        params["_meta"] = self.meta(capabilities=capabilities)
         request_headers = {"MCP-Protocol-Version": MODERN, "Mcp-Method": rpc_method}
         if name_header is not None:
             request_headers["Mcp-Name"] = name_header
@@ -199,6 +203,15 @@ class Client:
 
     def call_tool(self, name: str, arguments: dict | None = None) -> Response:
         return self.modern("tools/call", {"name": name, "arguments": arguments or {}}, name_header=name)
+
+    def task_method(self, rpc_method: str, task_id: str, *, capability: bool = True,
+                    name_header: str | None = None) -> Response:
+        """tasks/get, tasks/update or tasks/cancel; Mcp-Name carries the taskId (MCP tasks extension)."""
+        params: dict[str, Any] = {"taskId": task_id}
+        if rpc_method == "tasks/update":
+            params["inputResponses"] = {}
+        return self.modern(rpc_method, params, name_header=task_id if name_header is None else name_header,
+                           capabilities=TASKS_CAPABILITIES if capability else None)
 
     def legacy(self, rpc_method: str, params: dict | None = None, *, notification: bool = False,
                version: str | None = LEGACY) -> Response:
@@ -851,6 +864,60 @@ def check_fulltext_search(c: Client) -> str:
     return f"{name}: «{query}» - {data.get('returned')} item(s), has_more={data.get('has_more')}"
 
 
+def check_tasks(c: Client) -> str:
+    discover = tool_payload(c.modern("server/discover"))
+    extensions = discover.get("capabilities", {}).get("extensions", {})
+    expect(TASKS_EXTENSION in extensions, f"capabilities.extensions has no {TASKS_EXTENSION}: {extensions}")
+    unknown = "A" * 43
+    r = c.task_method("tasks/get", unknown, capability=False)
+    expect(r.status == 400 and r.error_code == -32021,
+           f"tasks/get without the extension: HTTP {r.status}, code {r.error_code}; expected 400/-32021")
+    required = (((r.json or {}).get("error") or {}).get("data") or {}).get("requiredCapabilities") or {}
+    expect(TASKS_EXTENSION in (required.get("extensions") or {}), f"error.data.requiredCapabilities: {required}")
+    r = c.task_method("tasks/get", unknown)
+    expect(r.status == 200 and r.error_code == -32602, f"unknown task: HTTP {r.status}, code {r.error_code}")
+    r = c.task_method("tasks/get", unknown, name_header="B" * 43)
+    expect(r.status == 400 and r.error_code == -32020,
+           f"Mcp-Name differs from taskId: HTTP {r.status}, code {r.error_code}")
+    checked = "extension advertised, -32021 without it, unknown task -32602, Mcp-Name checked"
+
+    if "run_report" not in available_tools(c):
+        return checked + "; run_report is not in the profile"
+    reports = tool_data(c, "list_reports", {"limit": 5}).get("items", [])
+    if not reports:
+        return checked + "; the profile opens no reports"
+    report = reports[0]["report"]
+    result = tool_payload(c.modern("tools/call", {"name": "run_report", "arguments": {"report": report, "limit": 5}},
+                                   name_header="run_report", capabilities=TASKS_CAPABILITIES))
+    if result.get("resultType") != "task":
+        expect(result.get("resultType") == "complete" and "isError" in result, f"run_report: {str(result)[:300]}")
+        return f"{checked}; {report} finished within taskWaitMs (taskWaitMs = 0 makes every report a task)"
+    task_id = result.get("taskId")
+    expect(isinstance(task_id, str) and result.get("status") == "working", f"task: {str(result)[:300]}")
+    expect(isinstance(result.get("ttlMs"), int) and isinstance(result.get("pollIntervalMs"), int),
+           f"task without ttlMs or pollIntervalMs: {str(result)[:300]}")
+    deadline, polls = time.time() + 300, 0
+    while True:
+        task = tool_payload(c.task_method("tasks/get", task_id))
+        polls += 1
+        expect(task.get("resultType") == "complete" and task.get("taskId") == task_id, f"tasks/get: {str(task)[:300]}")
+        if task.get("status") != "working":
+            break
+        expect(time.time() < deadline, f"{report}: the task is still working after 300 s")
+        time.sleep(min(task.get("pollIntervalMs") or 2000, 5000) / 1000)
+    expect(task.get("status") == "completed",
+           f"{report}: task {task.get('status')}: {task.get('statusMessage')} {task.get('error')}")
+    payload = task.get("result") or {}
+    expect("content" in payload and "isError" in payload, f"result is not a tool result: {str(payload)[:300]}")
+    again = tool_payload(c.task_method("tasks/get", task_id))
+    expect(again.get("status") == "completed" and again.get("result") == payload, "the second tasks/get differs")
+    expect(tool_payload(c.task_method("tasks/update", task_id)).get("resultType") == "complete", "tasks/update ack")
+    expect(tool_payload(c.task_method("tasks/cancel", task_id)).get("resultType") == "complete", "tasks/cancel ack")
+    after = tool_payload(c.task_method("tasks/get", task_id))
+    expect(after.get("status") == "completed", f"cancel changed a completed task: {after.get('status')}")
+    return f"{checked}; {report}: task completed after {polls} poll(s), isError={payload.get('isError')}"
+
+
 def check_reports(c: Client) -> str:
     require_tools(c, "list_reports", "describe_report", "run_report")
     data = tool_data(c, "list_reports", {"limit": 200})
@@ -913,6 +980,7 @@ CHECKS: list[tuple[str, str, Callable[[Client], str]]] = [
     ("Q1", "execute_query: вибірка і відмови", check_execute_query),
     ("Q2", "звіти на СКД", check_reports),
     ("Q3", "fulltext_search: область і результат", check_fulltext_search),
+    ("K1", "задачі MCP (розширення tasks)", check_tasks),
 ]
 
 

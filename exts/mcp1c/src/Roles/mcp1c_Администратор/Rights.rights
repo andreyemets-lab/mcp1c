@@ -473,6 +473,17 @@
 		</right>
 	</object>
 	<object>
+		<name>InformationRegister.mcp1c_Задачи</name>
+		<right>
+			<name>Read</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
 		<name>InformationRegister.mcp1c_НастройкиСервера</name>
 		<right>
 			<name>Read</name>

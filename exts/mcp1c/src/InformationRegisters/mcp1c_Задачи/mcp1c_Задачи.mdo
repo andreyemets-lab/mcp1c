@@ -1,0 +1,334 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:InformationRegister xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:core="http://g5.1c.ru/v8/dt/mcore" xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="c932256f-1765-4c61-9898-ba2167103bdb">
+  <producedTypes>
+    <selectionType typeId="ef106cf1-36d5-47aa-9757-9bf51ff22476" valueTypeId="dcc7ffc0-2386-454d-9bef-c8b8fd51478a"/>
+    <listType typeId="7b06a93c-6945-4128-ac2b-c5e3b5553789" valueTypeId="7a176daf-b653-4c8b-a790-9085a99052cd"/>
+    <managerType typeId="8c909d95-fe28-4070-a352-c0619ab55c76" valueTypeId="67c2f7a4-7a24-46dd-a649-fb504dc67d25"/>
+    <recordSetType typeId="2f5d9ea6-e9a1-4ef7-9784-d7a8dad70e18" valueTypeId="b1406f37-f605-4bb3-a78b-19178179ce94"/>
+    <recordKeyType typeId="aa648e35-9964-4e1f-953d-735928dd327f" valueTypeId="d8697a90-afb0-44e1-8b46-51679f10399d"/>
+    <recordType typeId="1c47ebe0-a52d-434b-9d2f-58b56262f9e1" valueTypeId="4828db13-56bc-4c7e-a406-a84019bf98f0"/>
+    <recordManagerType typeId="842b58e3-5988-4aa5-9139-88ea0a310a7f" valueTypeId="3f3817b0-03b4-4c9c-9ba9-de743831d899"/>
+  </producedTypes>
+  <name>mcp1c_Задачи</name>
+  <synonym>
+    <key>ru</key>
+    <value>Задачи MCP</value>
+  </synonym>
+  <synonym>
+    <key>uk</key>
+    <value>Задачі MCP</value>
+  </synonym>
+  <comment>Задачи MCP долгих отчетов: состояние, результат, клиент и токен, срок хранения (п. 5.2 ТЗ, этап 3)</comment>
+  <useStandardCommands>true</useStandardCommands>
+  <editType>InDialog</editType>
+  <dataLockControlMode>Managed</dataLockControlMode>
+  <recordPresentation>
+    <key>ru</key>
+    <value>Задача MCP</value>
+  </recordPresentation>
+  <recordPresentation>
+    <key>uk</key>
+    <value>Задача MCP</value>
+  </recordPresentation>
+  <resources uuid="20f3b389-aab7-4b28-bdab-fdf3f8afc4d9">
+    <name>Состояние</name>
+    <synonym>
+      <key>ru</key>
+      <value>Состояние</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Стан</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>20</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </resources>
+  <resources uuid="fb50a807-e6cd-48c7-b905-a5eda931e87a">
+    <name>ДействуетДо</name>
+    <synonym>
+      <key>ru</key>
+      <value>Действует до (UTC)</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Діє до (UTC)</value>
+    </synonym>
+    <type>
+      <types>Date</types>
+      <dateQualifiers>
+        <dateFractions>DateTime</dateFractions>
+      </dateQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </resources>
+  <attributes uuid="c7f501c4-5a79-4587-a8ff-65ca08618d5a">
+    <name>Клиент</name>
+    <synonym>
+      <key>ru</key>
+      <value>Клиент</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Клієнт</value>
+    </synonym>
+    <type>
+      <types>CatalogRef.mcp1c_КлиентыДоступа</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <indexing>IndexWithAdditionalOrder</indexing>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="e540bacc-23ac-4994-874b-3152ecd6712f">
+    <name>ИдентификаторТокена</name>
+    <synonym>
+      <key>ru</key>
+      <value>Идентификатор токена</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Ідентифікатор токена</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>64</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="3366fe9c-6a67-4908-845e-1154f03ce3a3">
+    <name>Инструмент</name>
+    <synonym>
+      <key>ru</key>
+      <value>Инструмент</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Інструмент</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>100</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="d8307e5f-36d6-4ba7-90ee-8e14f2257aa5">
+    <name>Сообщение</name>
+    <synonym>
+      <key>ru</key>
+      <value>Сообщение</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Повідомлення</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>500</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="fcc0a040-a34d-4b56-a905-b90e329e0900">
+    <name>Создана</name>
+    <synonym>
+      <key>ru</key>
+      <value>Создана (UTC)</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Створено (UTC)</value>
+    </synonym>
+    <type>
+      <types>Date</types>
+      <dateQualifiers>
+        <dateFractions>DateTime</dateFractions>
+      </dateQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="e8e59644-3e3e-415c-8205-a04e8268bda5">
+    <name>Изменена</name>
+    <synonym>
+      <key>ru</key>
+      <value>Изменена (UTC)</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Змінено (UTC)</value>
+    </synonym>
+    <type>
+      <types>Date</types>
+      <dateQualifiers>
+        <dateFractions>DateTime</dateFractions>
+      </dateQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="70b0dbce-2581-4b7b-848c-112d591b14e0">
+    <name>ИдентификаторЗапроса</name>
+    <synonym>
+      <key>ru</key>
+      <value>Идентификатор запроса</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Ідентифікатор запиту</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>36</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="74975fbf-7427-4e7f-b644-6127b4a12667">
+    <name>Результат</name>
+    <synonym>
+      <key>ru</key>
+      <value>Результат</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Результат</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers/>
+    </type>
+    <multiLine>true</multiLine>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="5f8a5da5-0d49-4ccd-890a-7a492f22bff7">
+    <name>Ошибка</name>
+    <synonym>
+      <key>ru</key>
+      <value>Ошибка</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Помилка</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers/>
+    </type>
+    <multiLine>true</multiLine>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="793cc84b-d343-46d6-a3ca-8396fd76a64e">
+    <name>ДанныеЖурнала</name>
+    <synonym>
+      <key>ru</key>
+      <value>Данные для журнала вызовов</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Дані для журналу викликів</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers/>
+    </type>
+    <multiLine>true</multiLine>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="6ff5d3ed-7da3-4c27-ab59-fc114f8e895d">
+    <name>Выдана</name>
+    <synonym>
+      <key>ru</key>
+      <value>Результат выдан</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Результат видано</value>
+    </synonym>
+    <type>
+      <types>Boolean</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <dimensions uuid="53996003-b180-4321-90c1-1f5e83f525b2">
+    <name>Идентификатор</name>
+    <synonym>
+      <key>ru</key>
+      <value>Идентификатор</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Ідентифікатор</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>64</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+    <mainFilter>true</mainFilter>
+  </dimensions>
+</mdclass:InformationRegister>
