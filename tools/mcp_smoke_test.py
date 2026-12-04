@@ -867,7 +867,16 @@ def check_fulltext_search(c: Client) -> str:
 def check_tasks(c: Client) -> str:
     discover = tool_payload(c.modern("server/discover"))
     extensions = discover.get("capabilities", {}).get("extensions", {})
-    expect(TASKS_EXTENSION in extensions, f"capabilities.extensions has no {TASKS_EXTENSION}: {extensions}")
+    if TASKS_EXTENSION not in extensions:
+        # A file infobase: background jobs started from an HTTP service do not run there, so the server
+        # does not advertise the extension and answers run_report synchronously even to clients that declare it.
+        if "run_report" not in available_tools(c) or not tool_data(c, "list_reports", {"limit": 1}).get("items"):
+            return f"{TASKS_EXTENSION} not advertised (file infobase); no report to check"
+        report = tool_data(c, "list_reports", {"limit": 1})["items"][0]["report"]
+        params = {"name": "run_report", "arguments": {"report": report, "limit": 5}}
+        result = tool_payload(c.modern("tools/call", params, name_header="run_report", capabilities=TASKS_CAPABILITIES))
+        expect(result.get("resultType") != "task", "a task from a server that does not advertise the extension")
+        return f"{TASKS_EXTENSION} not advertised (file infobase); {report} answered synchronously"
     unknown = "A" * 43
     r = c.task_method("tasks/get", unknown, capability=False)
     expect(r.status == 400 and r.error_code == -32021,
