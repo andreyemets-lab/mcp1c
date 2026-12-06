@@ -56,6 +56,7 @@
   <commonModules>CommonModule.mcp1c_Лимиты</commonModules>
   <commonModules>CommonModule.mcp1c_Маскирование</commonModules>
   <commonModules>CommonModule.mcp1c_Метаданные</commonModules>
+  <commonModules>CommonModule.mcp1c_МетаданныеПовтИсп</commonModules>
   <commonModules>CommonModule.mcp1c_МетодыMCP</commonModules>
   <commonModules>CommonModule.mcp1c_Мониторинг</commonModules>
   <commonModules>CommonModule.mcp1c_Настройки</commonModules>
@@ -65,6 +66,7 @@
   <commonModules>CommonModule.mcp1c_ПодключениеКлиентов</commonModules>
   <commonModules>CommonModule.mcp1c_Песочница</commonModules>
   <commonModules>CommonModule.mcp1c_Политики</commonModules>
+  <commonModules>CommonModule.mcp1c_ПолитикиПовтИсп</commonModules>
   <commonModules>CommonModule.mcp1c_ПользовательскиеИнструменты</commonModules>
   <commonModules>CommonModule.mcp1c_ПравилаOAuth</commonModules>
   <commonModules>CommonModule.mcp1c_ПравилаДоступа</commonModules>
@@ -74,6 +76,7 @@
   <commonModules>CommonModule.mcp1c_ПутиПолей</commonModules>
   <commonModules>CommonModule.mcp1c_РесурсыИПромпты</commonModules>
   <commonModules>CommonModule.mcp1c_Сериализация</commonModules>
+  <commonModules>CommonModule.mcp1c_СериализацияПовтИсп</commonModules>
   <commonModules>CommonModule.mcp1c_Сеть</commonModules>
   <commonModules>CommonModule.mcp1c_Служебный</commonModules>
   <commonModules>CommonModule.mcp1c_Статистика</commonModules>
