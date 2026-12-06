@@ -66,6 +66,7 @@
   <commonModules>CommonModule.mcp1c_ПодключениеКлиентов</commonModules>
   <commonModules>CommonModule.mcp1c_Песочница</commonModules>
   <commonModules>CommonModule.mcp1c_Политики</commonModules>
+  <commonModules>CommonModule.mcp1c_ПолитикиПовтИсп</commonModules>
   <commonModules>CommonModule.mcp1c_ПользовательскиеИнструменты</commonModules>
   <commonModules>CommonModule.mcp1c_ПравилаOAuth</commonModules>
   <commonModules>CommonModule.mcp1c_ПравилаДоступа</commonModules>
