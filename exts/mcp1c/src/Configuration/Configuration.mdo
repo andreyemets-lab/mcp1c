@@ -75,6 +75,7 @@
   <commonModules>CommonModule.mcp1c_ПутиПолей</commonModules>
   <commonModules>CommonModule.mcp1c_РесурсыИПромпты</commonModules>
   <commonModules>CommonModule.mcp1c_Сериализация</commonModules>
+  <commonModules>CommonModule.mcp1c_СериализацияПовтИсп</commonModules>
   <commonModules>CommonModule.mcp1c_Сеть</commonModules>
   <commonModules>CommonModule.mcp1c_Служебный</commonModules>
   <commonModules>CommonModule.mcp1c_Статистика</commonModules>
