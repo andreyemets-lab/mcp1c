@@ -56,6 +56,7 @@
   <commonModules>CommonModule.mcp1c_Лимиты</commonModules>
   <commonModules>CommonModule.mcp1c_Маскирование</commonModules>
   <commonModules>CommonModule.mcp1c_Метаданные</commonModules>
+  <commonModules>CommonModule.mcp1c_МетаданныеПовтИсп</commonModules>
   <commonModules>CommonModule.mcp1c_МетодыMCP</commonModules>
   <commonModules>CommonModule.mcp1c_Мониторинг</commonModules>
   <commonModules>CommonModule.mcp1c_Настройки</commonModules>
