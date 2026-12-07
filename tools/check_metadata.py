@@ -7,6 +7,8 @@ Checks:
     (BAS) does not fall back to "ru" and shows object or item names instead;
   * every object referenced in Configuration.mdo has a folder and an .mdo with the same name,
     and every object folder is referenced in Configuration.mdo;
+  * the extension version in Configuration.mdo looks like 1.2.3 and matches the server version that
+    <prefix>Служебный.ВерсияСервера() reports to clients;
   * own objects use the extension name prefix;
   * identifiers (uuid, typeId, valueTypeId, objectId) are well-formed and unique;
   * common modules and HTTP services have Module.bsl; HTTP handlers exist in the module;
@@ -139,6 +141,7 @@ class Checker:
         self.prefix = prefix.text if prefix is not None and prefix.text else ""
         if not self.prefix:
             self.error(f"{self.rel(path)}: namePrefix is empty")
+        self.check_version(path, root)
 
         referenced: set[tuple[str, str]] = set()
         for tag, (ref_prefix, folder) in COLLECTIONS.items():
@@ -159,6 +162,26 @@ class Checker:
             for child in sorted(folder_path.iterdir()):
                 if child.is_dir() and (folder, child.name) not in referenced:
                     self.error(f"{self.rel(child)}: object is not listed in Configuration.mdo <{tag}>")
+
+    def check_version(self, path: Path, root: ET.Element) -> None:
+        # The version clients see (serverInfo, get_context) is a literal in the module: keep it equal to the
+        # extension version shown in "Configuration extensions".
+        element = root.find("version")
+        version = (element.text or "").strip() if element is not None else ""
+        if not re.fullmatch(r"\d+\.\d+\.\d+", version):
+            self.error(f"{self.rel(path)}: <version> {version!r} must look like 1.2.3")
+            return
+        module = self.src / "CommonModules" / f"{self.prefix}Служебный" / "Module.bsl"
+        if not module.is_file():
+            self.error(f"{self.rel(module)}: not found (server version)")
+            return
+        match = re.search(r'Функция\s+ВерсияСервера\(\)\s+Экспорт\s+Возврат\s+"([^"]*)";',
+                          module.read_text(encoding="utf-8-sig"))
+        if match is None:
+            self.error(f"{self.rel(module)}: ВерсияСервера() must return a string literal")
+        elif match.group(1) != version:
+            self.error(f"{self.rel(module)}: ВерсияСервера() returns {match.group(1)!r}, "
+                       f"Configuration.mdo <version> is {version!r}")
 
     def check_object(self, folder: str, name: str) -> None:
         mdo = self.src / folder / name / f"{name}.mdo"

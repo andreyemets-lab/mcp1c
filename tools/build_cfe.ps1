@@ -15,9 +15,14 @@ EDT (validate) - ті самі перевірки, що в робочій обл
   powershell -ExecutionPolicy Bypass -File tools\build_cfe.ps1
   powershell -ExecutionPolicy Bypass -File tools\build_cfe.ps1 -Output C:\dist\mcp1c.cfe `
     -Platform 'C:\Program Files\1cv8\8.3.27.2130\bin\1cv8.exe'
+  powershell -ExecutionPolicy Bypass -File tools\build_cfe.ps1 -RuntimeVersion 8.3.22 `
+    -Platform 'C:\Program Files\1cv8\8.3.22.2557\bin\1cv8.exe'
 
 Потрібні 1C:EDT (1cedtcli.exe) і платформа 1С (1cv8.exe) тієї ж або новішої версії, що Runtime-Version
-у DT-INF/PROJECT.PMF проєкту. Код виходу 1 - збирання не вдалося; подробиці - у журналі в -WorkDir.
+у DT-INF/PROJECT.PMF проєкту. .cfe, вивантажений платформою, давніші платформи не відкривають («потрібна
+новіша версія платформи»), тож для давнішої платформи збирайте нею, а -RuntimeVersion задає версію
+середовища в копії проєкту (EDT тоді перевіряє й API цієї версії). Код виходу 1 - збирання не вдалося;
+подробиці - у журналі в -WorkDir.
 #>
 param(
     [string]$Project = (Join-Path $PSScriptRoot '..\exts\mcp1c'),
@@ -25,6 +30,7 @@ param(
     [string]$Platform = '',
     [string]$EdtCli = '',
     [string]$WorkDir = (Join-Path $env:TEMP 'mcp1c-build-cfe'),
+    [string]$RuntimeVersion = '',
     [switch]$NoCheck,
     [switch]$NoValidate
 )
@@ -101,6 +107,13 @@ try {
     $base = Join-Path $projects $baseName
     New-Item -ItemType Directory -Path $projects | Out-Null
     Copy-Item $Project $extension -Recurse
+    if ($RuntimeVersion) {
+        # Збирання для давнішої платформи: версія середовища - лише в копії проєкту.
+        if ($RuntimeVersion -notmatch '^\d+\.\d+\.\d+$') { throw "-RuntimeVersion: очікується версія на зразок 8.3.22" }
+        $runtime = $RuntimeVersion
+        WriteText (Join-Path $extension 'DT-INF\PROJECT.PMF') ($manifest -replace 'Runtime-Version:\s*\S+', "Runtime-Version: $runtime")
+        Log "runtime version $runtime"
+    }
 
     # Заготовка основної конфігурації: класи вкладених об'єктів - як у кореня розширення, мова «Русский».
     $extensionMdo = [IO.File]::ReadAllText((Join-Path $Project 'src\Configuration\Configuration.mdo'))
