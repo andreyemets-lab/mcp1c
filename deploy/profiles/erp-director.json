@@ -1,0 +1,177 @@
+{
+  "format": "mcp1c.settings",
+  "formatVersion": 1,
+  "profiles": [
+    {
+      "name": "Керівник (BAS ERP)",
+      "description": "Шаблон з пілоту 1.0.0 на копії BAS ERP 2.5.5: продажі, закупівлі, гроші, розрахунки, склад і звіти. Кадри й зарплата закриті шаблонами імен, співробітники й фізособи - лише агрегатами (група від 3). Після завантаження - «Аналіз ризиків» і маски для чутливих полів.",
+      "limits": {
+        "rowsPerCall": 200,
+        "callsPerMinute": 60,
+        "rowsPerDay": 0,
+        "periodDays": 366,
+        "responseKb": 0,
+        "dereferenceDepth": 0
+      },
+      "includeDeleted": false,
+      "tools": [
+        "list_reports",
+        "describe_report",
+        "run_report",
+        "execute_query"
+      ],
+      "objects": [
+        {
+          "object": "*",
+          "mode": "read",
+          "fields": "all",
+          "requirePeriod": false,
+          "minGroupSize": 0
+        },
+        {
+          "object": "Отчет.*",
+          "mode": "read",
+          "fields": "all",
+          "requirePeriod": false,
+          "minGroupSize": 0
+        },
+        {
+          "object": "*Зарплат*",
+          "mode": "deny",
+          "fields": "all",
+          "requirePeriod": false,
+          "minGroupSize": 0
+        },
+        {
+          "object": "*Сотрудник*",
+          "mode": "deny",
+          "fields": "all",
+          "requirePeriod": false,
+          "minGroupSize": 0
+        },
+        {
+          "object": "*Кадров*",
+          "mode": "deny",
+          "fields": "all",
+          "requirePeriod": false,
+          "minGroupSize": 0
+        },
+        {
+          "object": "*Отпуск*",
+          "mode": "deny",
+          "fields": "all",
+          "requirePeriod": false,
+          "minGroupSize": 0
+        },
+        {
+          "object": "*Больничн*",
+          "mode": "deny",
+          "fields": "all",
+          "requirePeriod": false,
+          "minGroupSize": 0
+        },
+        {
+          "object": "*НДФЛ*",
+          "mode": "deny",
+          "fields": "all",
+          "requirePeriod": false,
+          "minGroupSize": 0
+        },
+        {
+          "object": "*Страхов*",
+          "mode": "deny",
+          "fields": "all",
+          "requirePeriod": false,
+          "minGroupSize": 0
+        },
+        {
+          "object": "*ЕСВ*",
+          "mode": "deny",
+          "fields": "all",
+          "requirePeriod": false,
+          "minGroupSize": 0
+        },
+        {
+          "object": "*Удержани*",
+          "mode": "deny",
+          "fields": "all",
+          "requirePeriod": false,
+          "minGroupSize": 0
+        },
+        {
+          "object": "*Начислени*",
+          "mode": "deny",
+          "fields": "all",
+          "requirePeriod": false,
+          "minGroupSize": 0
+        },
+        {
+          "object": "*РабочегоВремени*",
+          "mode": "deny",
+          "fields": "all",
+          "requirePeriod": false,
+          "minGroupSize": 0
+        },
+        {
+          "object": "*СреднегоЗаработка*",
+          "mode": "deny",
+          "fields": "all",
+          "requirePeriod": false,
+          "minGroupSize": 0
+        },
+        {
+          "object": "*ТарифныхСтавок*",
+          "mode": "deny",
+          "fields": "all",
+          "requirePeriod": false,
+          "minGroupSize": 0
+        },
+        {
+          "object": "*Пользовател*",
+          "mode": "deny",
+          "fields": "all",
+          "requirePeriod": false,
+          "minGroupSize": 0
+        },
+        {
+          "object": "*ФизическихЛиц*",
+          "mode": "deny",
+          "fields": "all",
+          "requirePeriod": false,
+          "minGroupSize": 0
+        },
+        {
+          "object": "*ПрисоединенныеФайлы",
+          "mode": "deny",
+          "fields": "all",
+          "requirePeriod": false,
+          "minGroupSize": 0
+        },
+        {
+          "object": "РегистрРасчета.*",
+          "mode": "deny",
+          "fields": "all",
+          "requirePeriod": false,
+          "minGroupSize": 0
+        },
+        {
+          "object": "Справочник.Сотрудники",
+          "mode": "aggregates",
+          "fields": "all",
+          "requirePeriod": false,
+          "minGroupSize": 3
+        },
+        {
+          "object": "Справочник.ФизическиеЛица",
+          "mode": "aggregates",
+          "fields": "all",
+          "requirePeriod": false,
+          "minGroupSize": 3
+        }
+      ],
+      "fields": [],
+      "rowRestrictions": [],
+      "parameters": []
+    }
+  ]
+}
