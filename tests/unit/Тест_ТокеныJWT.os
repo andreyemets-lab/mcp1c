@@ -19,7 +19,7 @@
 
 Функция Секрет()
 
-	Возврат "AbCdEfGhIjKlMnOpQrStUvWxYz0123456789-_AbCd";
+	Возврат "AbCdEfGhIjKlMnOpQrStUvWxYz0123456789-_AbCdE";
 
 КонецФункции
 
