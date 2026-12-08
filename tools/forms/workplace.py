@@ -158,6 +158,35 @@ FORM = Form(
                           hstretch=True),
                     group="Vertical",
                 ),
+                Group(
+                    "ГруппаJWT",
+                    hint("ДекорацияJWT", "Клієнти з ознакою «Від імені користувача ІБ» отримують через OAuth токен "
+                         "доступу JWT (до 60 хв), який перевіряє публікація з accessTokenAuthentication: дані "
+                         "читаються з правами користувача ІБ і його обмеженнями на рівні записів (ТЗ п. 7.2). Видавець "
+                         "і отримувач мають збігатися з vrd; фрагмент vrd для HS256 містить секретний ключ."),
+                    Group(
+                        "ГруппаJWTИмена",
+                        Field("ИздательJWT", "ИздательJWT", title="Видавець (iss)", width=15),
+                        Field("ПолучательJWT", "ПолучательJWT", title="отримувач (aud; порожньо - публічна адреса)",
+                              hstretch=True),
+                        group="Horizontal",
+                    ),
+                    Field("СостояниеJWT", "СостояниеJWT", type="LabelField", title="Ключ підпису", hstretch=True),
+                    Group(
+                        "ГруппаJWTКоманды",
+                        Button("КнопкаЗаписатьНастройкиJWT", "ЗаписатьНастройкиJWT"),
+                        Button("КнопкаСоздатьКлючJWT", "СоздатьКлючJWT"),
+                        Button("КнопкаЗагрузитьКлючиJWT", "ЗагрузитьКлючиJWT"),
+                        Button("КнопкаПоказатьФрагментVRD", "ПоказатьФрагментVRD"),
+                        group="Horizontal",
+                    ),
+                    Field("ФрагментVRD", "ФрагментVRD", title="Фрагмент default.vrd (усередину елемента point)",
+                          title_location="Top", read_only=True, multiline=True, height=8, hstretch=True,
+                          vstretch=False, auto_max_width=False, visible=False),
+                    title="Модель A: від імені користувача ІБ (JWT)",
+                    show_title=True,
+                    group="Vertical",
+                ),
                 Field("ДанныеКлиентаOAuth", "ДанныеКлиентаOAuth", title="Зареєстрований клієнт (секрет показується "
                       "один раз)", title_location="Top", read_only=True, multiline=True, height=5, hstretch=True,
                       vstretch=False, auto_max_width=False, visible=False),
@@ -198,6 +227,10 @@ FORM = Form(
         Attr("ПрефиксыCIMD", "String", title="Довірені адреси документів клієнтів"),
         Attr("ДинамическаяРегистрация", "Boolean", title="Динамічна реєстрація клієнтів"),
         Attr("АдресаOAuth", "String", title="Адреси"),
+        Attr("ИздательJWT", "String(255)", title="Видавець JWT"),
+        Attr("ПолучательJWT", "String(255)", title="Отримувач JWT"),
+        Attr("СостояниеJWT", "String", title="Ключ підпису"),
+        Attr("ФрагментVRD", "String"),
         Attr("ДанныеКлиентаOAuth", "String"),
         Attr("НовыйКлиентOAuth", "String(150)"),
         Attr("АдресаНовогоКлиентаOAuth", "String"),
@@ -270,6 +303,13 @@ FORM = Form(
                 picture="StdPicture.CreateListItem"),
         Command("ЗаблокироватьКлиентаOAuth", "Заблокувати / розблокувати", "Заблокувати вибраного клієнта OAuth або "
                 "зняти блокування: підключення заблокованого клієнта перестають працювати"),
+        Command("ЗаписатьНастройкиJWT", "Зберегти", "Зберегти видавця й отримувача JWT моделі A"),
+        Command("СоздатьКлючJWT", "Створити ключ HS256", "Створити новий ключ підпису HS256: JWT з попереднім ключем "
+                "публікація перестане приймати, щойно у vrd буде новий ключ"),
+        Command("ЗагрузитьКлючиJWT", "Завантажити ключі RS256...", "Завантажити закритий (PKCS#8) і відкритий ключі "
+                "RS256: у vrd потрапляє лише відкритий"),
+        Command("ПоказатьФрагментVRD", "Фрагмент vrd", "Показати фрагмент accessTokenAuthentication для default.vrd "
+                "публікації моделі A"),
         Command("ОткрытьМастер", "Майстер налаштування",
                 "Публікація і проксі, чутливі поля, профіль «Тільки метадані» і перший клієнт"),
     ],
