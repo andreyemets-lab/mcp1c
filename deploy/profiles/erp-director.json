@@ -4,7 +4,7 @@
   "profiles": [
     {
       "name": "Керівник (BAS ERP)",
-      "description": "Шаблон з пілоту на копії BAS ERP 2.5.5: продажі, закупівлі, гроші, розрахунки, склад і звіти. Кадри, зарплата, військовий облік і договори з фізособами закриті шаблонами імен і кількома точними правилами (перевірено за складом підсистем «Зарплата», «Кадри» і «Зарплата та кадри»), бухоблік - повністю (через рахунки 66x у ньому видно зарплату), співробітники й фізособи - лише агрегатами (група від 3). Звіт, що читає закриті об'єкти, не виконується. Після завантаження - «Аналіз ризиків» і маски для чутливих полів.",
+      "description": "Шаблон з пілоту на копії BAS ERP 2.5.5: продажі, закупівлі, гроші, розрахунки, склад і звіти. Кадри, зарплата, військовий облік і договори з фізособами закриті правилами підсистем «Зарплата», «Кадри» і трьох підсистем «Зарплата та кадри»; контрагенти, каси, банки, податки й підрозділи, що входять і в ці підсистеми, відкриті точними правилами, а файли - закриті. Шаблони імен закривають зарплату, співробітників, фізособи й користувачів поза цими підсистемами, бухоблік - повністю (через рахунки 66x у ньому видно зарплату); співробітники й фізособи - лише агрегатами (група від 3). Звіт, що читає закриті об'єкти, не виконується. Після завантаження - «Аналіз ризиків» і маски для чутливих полів.",
       "limits": {
         "rowsPerCall": 200,
         "callsPerMinute": 60,
@@ -36,6 +36,41 @@
           "minGroupSize": 0
         },
         {
+          "object": "Подсистема.Зарплата",
+          "mode": "deny",
+          "fields": "all",
+          "requirePeriod": false,
+          "minGroupSize": 0
+        },
+        {
+          "object": "Подсистема.Кадры",
+          "mode": "deny",
+          "fields": "all",
+          "requirePeriod": false,
+          "minGroupSize": 0
+        },
+        {
+          "object": "Подсистема.ЗарплатаКадрыПодсистемы",
+          "mode": "deny",
+          "fields": "all",
+          "requirePeriod": false,
+          "minGroupSize": 0
+        },
+        {
+          "object": "Подсистема.ЗарплатаКадрыПриложения",
+          "mode": "deny",
+          "fields": "all",
+          "requirePeriod": false,
+          "minGroupSize": 0
+        },
+        {
+          "object": "Подсистема.ЗарплатаКадрыРасширеннаяПодсистемы",
+          "mode": "deny",
+          "fields": "all",
+          "requirePeriod": false,
+          "minGroupSize": 0
+        },
+        {
           "object": "*Зарплат*",
           "mode": "deny",
           "fields": "all",
@@ -43,476 +78,7 @@
           "minGroupSize": 0
         },
         {
-          "object": "*Заработ*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
           "object": "*Сотрудник*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*Кадров*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*Штатн*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*ПриемНаРаботу*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*Увольн*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*ВДругоеПодразделение*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*МеждуТерриториями*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*КонтрактаДоговора*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*Совмещени*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*Подработ*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*Командировк*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*Отпуск*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*Отгул*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*Прогул*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*Отсутстви*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*Больничн*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*Болезн*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*Сверхурочн*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*Переработок*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*ВыходныеИПраздничн*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*РабочегоВремени*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*ИндивидуальныйГрафик*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*ИзменениеГрафикаРаботы*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*Оплат*Труда*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*Тарифн*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*Значения*Тарифов*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*Квалификац*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*Индексаци*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*Начислени*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*Удержани*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*Преми*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*МатериальнаяПомощь*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*ПризПодарок*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*Натуральн*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*ПлановыеАванс*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*ИзменениеАванса*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*ФОТ",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*РасчетаСреднего*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*НДФЛ*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*ЕСВ",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*Страхов*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*Пособи*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*ФСС*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*ЗаявленияНаЛьготы*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*Пенсионер*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*ДополнительнымиГарантиями*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*Исполнительн*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*Депонент*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*ЛицевыхСчетов*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*ГПХ*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*ГражданскоПравов*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*ДоговорРаботыУслуги*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*АвторскогоЗаказа*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*Договорники*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*СправкаОДоходах*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*Стаж*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*Воинск*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*Военкомат*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*Бронировани*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*Мобилизаци*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*Работодател*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*МестРаботы*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*МестаРаботы*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*ВременноПребывающ*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*Персонала*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*ОценочныеОбязательства*",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "*Начал*Эксплуатации*",
           "mode": "deny",
           "fields": "all",
           "requirePeriod": false,
@@ -547,48 +113,6 @@
           "minGroupSize": 0
         },
         {
-          "object": "Документ.АктПриемкиВыполненныхРаботОказанныхУслуг",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "Документ.РегистрацияПрочихДоходов",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "РегистрСведений.ОплаченныеДоговоры",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "РегистрСведений.ПорядокВыплатыДокументов",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "РегистрСведений.ПредварительныеПерерасчеты",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
-          "object": "РегистрСведений.РаспределениеПоТерриториямУсловиямТруда",
-          "mode": "deny",
-          "fields": "all",
-          "requirePeriod": false,
-          "minGroupSize": 0
-        },
-        {
           "object": "РегистрРасчета.*",
           "mode": "deny",
           "fields": "all",
@@ -598,6 +122,62 @@
         {
           "object": "РегистрБухгалтерии.*",
           "mode": "deny",
+          "fields": "all",
+          "requirePeriod": false,
+          "minGroupSize": 0
+        },
+        {
+          "object": "Справочник.Файлы",
+          "mode": "deny",
+          "fields": "all",
+          "requirePeriod": false,
+          "minGroupSize": 0
+        },
+        {
+          "object": "Справочник.Контрагенты",
+          "mode": "read",
+          "fields": "all",
+          "requirePeriod": false,
+          "minGroupSize": 0
+        },
+        {
+          "object": "Справочник.БанковскиеСчетаКонтрагентов",
+          "mode": "read",
+          "fields": "all",
+          "requirePeriod": false,
+          "minGroupSize": 0
+        },
+        {
+          "object": "Справочник.Кассы",
+          "mode": "read",
+          "fields": "all",
+          "requirePeriod": false,
+          "minGroupSize": 0
+        },
+        {
+          "object": "Справочник.КлассификаторБанков",
+          "mode": "read",
+          "fields": "all",
+          "requirePeriod": false,
+          "minGroupSize": 0
+        },
+        {
+          "object": "Справочник.Налоги",
+          "mode": "read",
+          "fields": "all",
+          "requirePeriod": false,
+          "minGroupSize": 0
+        },
+        {
+          "object": "Справочник.ПодразделенияОрганизаций",
+          "mode": "read",
+          "fields": "all",
+          "requirePeriod": false,
+          "minGroupSize": 0
+        },
+        {
+          "object": "Справочник.СтруктураПредприятия",
+          "mode": "read",
           "fields": "all",
           "requirePeriod": false,
           "minGroupSize": 0
