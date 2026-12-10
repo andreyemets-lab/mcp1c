@@ -23,7 +23,7 @@
   <configurationExtensionCompatibilityMode>8.3.12</configurationExtensionCompatibilityMode>
   <configurationExtensionPurpose>AddOn</configurationExtensionPurpose>
   <scriptVariant>Russian</scriptVariant>
-  <version>1.1.0</version>
+  <version>1.2.0</version>
   <languages uuid="2d8968da-e83c-409b-8523-783a5f15adf1">
     <name>Русский</name>
     <objectBelonging>Adopted</objectBelonging>
