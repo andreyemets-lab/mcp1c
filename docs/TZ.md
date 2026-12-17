@@ -715,9 +715,9 @@ MCP публікується окремою публікацією за реве
 limit_req_zone $binary_remote_addr zone=mcp_ip:10m rate=60r/m;
 log_format mcp '$remote_addr [$time_local] "$request_method $uri" $status $body_bytes_sent';
 
-# модель A: JWT (Bearer eyJ…) іде до 1С в Authorization, решта токенів — у X-MCP-Authorization
+# модель A: JWT (три частини через крапку) іде до 1С в Authorization, решта токенів — у X-MCP-Authorization
 map $http_authorization $mcp_auth_1c {
-  "~*^Bearer\s+eyJ"  $http_authorization;
+  "~*^Bearer\s+[^.\s]+\.[^.\s]+\."  $http_authorization;
   default            "";
 }
 

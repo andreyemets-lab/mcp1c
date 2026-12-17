@@ -12,7 +12,9 @@ the test also shows that the server reaches claude.ai over HTTPS.
 
 The administrator issues 5 connection codes for a test access client (its card, tab «OAuth»). They come in
 MCP1C_OAUTH_CODES, comma-separated. Neither codes nor tokens are printed. Every connection the test opens ends
-revoked.
+revoked. For a model A client (on behalf of an infobase user, TZ 7.2) the access token is a JWT that the
+publication checks itself: run the test through a proxy with the template rules (the JWT stays in
+Authorization), with canonicalUrl = the proxy address.
 Uses only the Python standard library.
 
 Usage:
@@ -52,14 +54,16 @@ ALL_SCOPES = "mcp:read mcp:reports mcp:query"
 CLAUDE_CODE = "https://claude.ai/oauth/claude-code-client-metadata"
 CLAUDE_CODE_REDIRECT = "http://localhost:33418/callback"  # registered without a port: loopback ports are ignored
 SECRET = re.compile(r"(mcp1c_(?:at|rt|ac)_[A-Z0-9]+_)[A-Za-z0-9_-]+")
+# A model A access token is a JWT (the 1C platform's ТокенДоступа): header.payload.signature, jti = the secret.
+JWT = re.compile(r"([A-Za-z0-9_-]{8,}\.)[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]*")
 # Tools that need more than mcp:read, for the step-up check.
 SCOPED_TOOLS = {"list_reports": "mcp:reports", "describe_report": "mcp:reports", "run_report": "mcp:reports",
                 "execute_query": "mcp:query"}
 
 
 def safe(text: str) -> str:
-    """Token and code secrets never reach the output: only the kind and the connection id stay."""
-    return SECRET.sub(r"\1***", text)
+    """Token and code secrets never reach the output: only the kind and the connection id (or the JWT header) stay."""
+    return JWT.sub(r"\1***", SECRET.sub(r"\1***", text))
 
 
 def page_text(page: str, limit: int = 300) -> str:
@@ -428,7 +432,8 @@ def check_connect(s: Session) -> str:
     tokens = s.token(dict(fields, code_verifier=s.verifier))
     data = tokens.data
     expect(tokens.status == 200 and data.get("token_type") == "Bearer"
-           and str(data.get("access_token", "")).startswith("mcp1c_at_")
+           and (str(data.get("access_token", "")).startswith("mcp1c_at_")
+                or JWT.fullmatch(str(data.get("access_token", ""))) is not None)
            and str(data.get("refresh_token", "")).startswith("mcp1c_rt_")
            and isinstance(data.get("expires_in"), int) and tokens.header("Cache-Control") == "no-store",
            f"code exchange: HTTP {tokens.status} {safe(json.dumps(data))[:200]}")
