@@ -13,7 +13,8 @@ Checks:
   * identifiers (uuid, typeId, valueTypeId, objectId) are well-formed and unique;
   * common modules and HTTP services have Module.bsl; HTTP handlers exist in the module;
   * role rights refer to existing objects, and the service role (<prefix>Сервис, the only role of
-    the publication's technical user) may use every HTTP service method;
+    the publication's technical user) may use every HTTP service method; the model A client role
+    (<prefix>Клиент) may use every HTTP service method and has no other rights;
   * managed forms (Form.form): unique item names and ids, data paths point to form attributes and their
     columns, buttons point to form commands, event and command handlers exist in the form module;
   * subsystem command interfaces (CommandInterface.cmi) refer to existing objects;
@@ -49,6 +50,7 @@ COLLECTIONS = {
 ID_ATTRS = ("uuid", "typeId", "valueTypeId", "objectId")
 ROLES_NS = "{http://v8.1c.ru/8.2/roles}"
 SERVICE_ROLE = "Сервис"  # suffix after the name prefix
+CLIENT_ROLE = "Клиент"  # model A user role: only the Use right for HTTP service methods
 UUID_RE = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
 
 # (opening keyword, closing keyword); counted as whole words outside strings and comments.
@@ -263,9 +265,16 @@ class Checker:
                     if right.findtext(ROLES_NS + "name") == "Use" and right.findtext(ROLES_NS + "value") == "true":
                         used.add(name)
             # Without the Use right the platform answers 403 before the service module runs.
-            if path.parent.name == self.prefix + SERVICE_ROLE:
+            if path.parent.name in (self.prefix + SERVICE_ROLE, self.prefix + CLIENT_ROLE):
                 for name in sorted(methods - used):
-                    self.error(f"{self.rel(path)}: service role has no Use right for {name}")
+                    self.error(f"{self.rel(path)}: role {path.parent.name} has no Use right for {name}")
+            if path.parent.name == self.prefix + CLIENT_ROLE:
+                for element in root.findall(ROLES_NS + "object"):
+                    name = element.findtext(ROLES_NS + "name") or ""
+                    rights = {(r.findtext(ROLES_NS + "name"), r.findtext(ROLES_NS + "value"))
+                              for r in element.findall(ROLES_NS + "right")}
+                    if name not in methods or rights - {("Use", "true")}:
+                        self.error(f"{self.rel(path)}: client role grants more than Use of HTTP methods: {name}")
 
     # --- Forms ---------------------------------------------------------------
     def check_forms(self) -> None:

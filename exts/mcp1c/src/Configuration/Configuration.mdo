@@ -23,7 +23,7 @@
   <configurationExtensionCompatibilityMode>8.3.12</configurationExtensionCompatibilityMode>
   <configurationExtensionPurpose>AddOn</configurationExtensionPurpose>
   <scriptVariant>Russian</scriptVariant>
-  <version>1.1.0</version>
+  <version>1.2.0</version>
   <languages uuid="2d8968da-e83c-409b-8523-783a5f15adf1">
     <name>Русский</name>
     <objectBelonging>Adopted</objectBelonging>
@@ -35,6 +35,7 @@
   <subsystems>Subsystem.mcp1c_MCPСервер</subsystems>
   <roles>Role.mcp1c_Администратор</roles>
   <roles>Role.mcp1c_Аудитор</roles>
+  <roles>Role.mcp1c_Клиент</roles>
   <roles>Role.mcp1c_Сервис</roles>
   <commonModules>CommonModule.mcp1c_OAuth</commonModules>
   <commonModules>CommonModule.mcp1c_Администрирование</commonModules>
@@ -72,6 +73,8 @@
   <commonModules>CommonModule.mcp1c_ПравилаOAuth</commonModules>
   <commonModules>CommonModule.mcp1c_ПравилаДоступа</commonModules>
   <commonModules>CommonModule.mcp1c_ПравилаЗадач</commonModules>
+  <commonModules>CommonModule.mcp1c_ТокеныJWT</commonModules>
+  <commonModules>CommonModule.mcp1c_ПодписьJWT</commonModules>
   <commonModules>CommonModule.mcp1c_ПроверкаЗапросов</commonModules>
   <commonModules>CommonModule.mcp1c_Протокол</commonModules>
   <commonModules>CommonModule.mcp1c_ПутиПолей</commonModules>

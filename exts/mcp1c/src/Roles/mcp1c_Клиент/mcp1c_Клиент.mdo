@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Role xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="22b3e15a-1d28-4056-845f-fa1303e80c4a">
+  <name>mcp1c_Клиент</name>
+  <synonym>
+    <key>ru</key>
+    <value>MCP: клиент от имени пользователя ИБ (модель A)</value>
+  </synonym>
+  <synonym>
+    <key>uk</key>
+    <value>MCP: клієнт від імені користувача ІБ (модель A)</value>
+  </synonym>
+  <comment>Назначается пользователю ИБ клиента модели A (п. 7.2 ТЗ): только право «Использование» методов HTTP-сервиса mcp1c_Сервер, без которого платформа отвечает 403 до кода сервиса. Служебные данные расширения сервер читает в привилегированном режиме, прикладные - с правами остальных ролей пользователя.</comment>
+</mdclass:Role>

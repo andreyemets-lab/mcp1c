@@ -27,8 +27,8 @@ def obj(name: str, **kwargs) -> Field:
     return Field(name, "Объект." + name, **kwargs)
 
 
-def check(name: str) -> Field:
-    return Field(name, "Объект." + name, type="CheckBoxField", title_location="Right")
+def check(name: str, **kwargs) -> Field:
+    return Field(name, "Объект." + name, type="CheckBoxField", title_location="Right", **kwargs)
 
 
 def column(table: str, name: str, title: str | None = None, type: str = "InputField", path: str = "",
@@ -63,7 +63,17 @@ FORM = Form(
                 "СтраницаОсновное", "Основне",
                 obj("Профиль", hstretch=True),
                 obj("ИмяПользователяИБ", hstretch=True, choice_button=True,
-                    events={"StartChoice": "ИмяПользователяИБНачалоВыбора"}),
+                    events={"StartChoice": "ИмяПользователяИБНачалоВыбора",
+                            "OnChange": "ИмяПользователяИБПриИзменении"}),
+                check("ОтИмениПользователя", events={"OnChange": "ОтИмениПользователяПриИзменении"}),
+                Group(
+                    "ГруппаОтИмениПользователя",
+                    Label("ДекорацияОтИмениПользователя", "", hstretch=True),
+                    Button("КнопкаРазрешитьАутентификациюТокеном", "РазрешитьАутентификациюТокеном",
+                           type="Hyperlink"),
+                    group="Vertical",
+                    visible=False,
+                ),
                 obj("Ответственный", hstretch=True),
                 check("ВнешнийПровайдер"),
                 check("Заблокирован"),
@@ -103,6 +113,9 @@ FORM = Form(
                 "СтраницаТокены", "Токени",
                 Label("ДекорацияТокеныНовыйКлиент", "Запишіть клієнта, щоб видати йому токен.", hstretch=True,
                       visible=False),
+                Label("ДекорацияТокеныОтИмениПользователя", "Клієнт працює від імені користувача ІБ (модель A): "
+                      "персональні токени йому не видаються, підключення - через OAuth (вкладка «OAuth»).",
+                      hstretch=True, visible=False),
                 Table(
                     "Токены", "Токены",
                     column("Токены", "Идентификатор", "Ідентифікатор", width=14),
@@ -210,5 +223,9 @@ FORM = Form(
         Command("ОтозватьПодключениеOAuth", "Відкликати", "Відкликати вибране підключення: його токени перестають "
                 "діяти з наступного запиту"),
         Command("ОбновитьПодключенияOAuth", "Оновити", "Оновити список підключень OAuth", picture="StdPicture.Refresh"),
+        Command("РазрешитьАутентификациюТокеном", "Підготувати користувача ІБ до моделі A",
+                "Увімкнути користувачу ІБ «Автентифікацію токеном доступу» і, якщо бракує права на виклик "
+                "HTTP-сервісу, додати роль «MCP: клієнт від імені користувача ІБ (модель A)» (потрібне право "
+                "«Адміністрування»). У конфігураціях на БСП роль надійніше включити в профіль групи доступу"),
     ],
 )
