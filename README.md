@@ -188,6 +188,7 @@ exts/mcp1c/                    проєкт розширення 1C:EDT
   src/Subsystems/, src/CommonCommands/   підсистема «MCP-сервер», команди токенів, пісочниці, аналізу й обміну
   src/CommonForms/             робоче місце MCP-сервера (форми генеруються з описів tools/forms)
 deploy/                        шаблони: публікація 1С, nginx, IIS, налаштування MCP-клієнтів, профілі доступу
+skills/mcp1c/                  скіл для AI-клієнтів: як відповідати на запитання з даних 1С через сервер
 tests/                         модульні тести OneScript для модулів чистої логіки
 tools/                         перевірки метаданих, синтаксису й текстів запитів, звіт BSL LS, smoke-тести сервера й OAuth,
                                збирання й встановлення .cfe, генератор керованих форм (tools/forms)
@@ -302,6 +303,13 @@ claude mcp add --transport http onec https://mcp.company.ua/mcp \
 | ChatGPT | `https://chatgpt.com/oauth/client.json` | `https://chatgpt.com/connector_platform_oauth_redirect` |
 
 Інший клієнт без документа метаданих адміністратор реєструє в робочому місці (вкладка «OAuth» → «Зареєструвати клієнта...») і вводить отримані `client_id` і секрет у налаштування OAuth-клієнта (у claude.ai — **Use your own OAuth client**).
+
+#### Скіл для AI-клієнта
+
+Скіл [`skills/mcp1c`](skills/mcp1c/SKILL.md) пояснює моделі, як відповідати на запитання з даних 1С через сервер: порядок інструментів, формати аргументів, де шукати дані в типових конфігураціях BAS, обмеження профілю, типові помилки й підключення. Сервер працює й без нього, бо головні правила є в інструкціях сервера й описах інструментів; скіл додає порядок роботи, приклади й підказки, де шукати дані.
+
+- **claude.ai** (і Claude Desktop): **Customize → Skills** → **+** → **Create skill** → **Upload a skill**, архів `mcp1c-skill.zip` з [релізу](https://github.com/andreyemets-lab/mcp1c/releases) або заархівована тека `skills/mcp1c` (тека в архіві має називатися `mcp1c`, як скіл). Потрібне увімкнене виконання коду й створення файлів. На Team і Enterprise власник може роздати скіл усім: **Organization settings → Plugins & skills**.
+- **Claude Code**: скопіюйте теку `skills/mcp1c` у `~/.claude/skills/` (для всіх проєктів) або в `.claude/skills/` проєкту.
 
 ### 6. Перевірка
 
