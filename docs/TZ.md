@@ -682,18 +682,27 @@ MCP публікується окремою публікацією за реве
 - Технічний користувач — без інтерактивних прав, з довгим випадковим паролем; файл vrd доступний лише обліковому запису веб-сервера.
 - Синтаксис звірити з документацією версії платформи.
 
-Модель A (п. 7.2): у публікацію додається елемент `accessTokenAuthentication` (усередину `point`). Фрагмент будує робоче місце (вкладка «OAuth», «Фрагмент vrd»):
+Модель A (п. 7.2): у публікацію додається елемент `accessTokenAuthentication` усередину елемента `service` сервісу `mcp1c_Сервер`. Фрагмент будує робоче місце (вкладка «OAuth», «Фрагмент vrd»):
 
 ```xml
-<accessTokenAuthentication>
-	<accessTokenRecepientName>https://mcp.company.ua/mcp</accessTokenRecepientName>
-	<issuers>
-		<issuer name="mcp1c" authenticationClaimName="sub" authenticationUserPropertyName="name"
-			keyInformation="<ключ HS256 у base64 або відкритий ключ RS256, переводи рядків — &#10;>"/>
-	</issuers>
-</accessTokenAuthentication>
+  <httpServices publishByDefault="false" publishExtensionsByDefault="false">
+    <service name="mcp1c_Сервер" rootUrl="mcp1c" enable="true"
+             reuseSessions="autouse" sessionMaxAge="300"
+             poolSize="10" poolTimeout="5">
+      <accessTokenAuthentication>
+        <issuers>
+          <issuer name="mcp1c" authenticationClaimName="sub" authenticationUserPropertyName="name"
+                  keyInformation="<ключ HS256 або відкритий ключ RS256, переводи рядків — &#10;>"/>
+        </issuers>
+        <accessTokenRecepientName>https://mcp.company.ua/mcp</accessTokenRecepientName>
+      </accessTokenAuthentication>
+    </service>
+  </httpServices>
 ```
 
+- Поза `service`, наприклад прямо в `point`, платформа елемент не читає: запит із JWT вона перевіряє як облікові дані 1С (стандартна автентифікація) і відповідає 401 `Basic` (перевірено на 8.3.27 з IIS 10).
+- Ключ HS256 у `keyInformation` — той самий рядок, яким розширення підписує JWT (його показує фрагмент). За відкритими описами платформа бере текст атрибута як є, без декодування base64.
+- За відкритими описами платформа відхиляє JWT ще до коду сервісу: 402, якщо не збігаються підпис, `iss` чи `aud` або минув строк, і 500, якщо користувача немає або йому не дозволено автентифікацію токеном. MCP-клієнт оновлює токен після 401, тож 402 проксі перетворює на 401 з `WWW-Authenticate: Bearer`. Перевіряється на прототипі.
 - Для HS256 файл vrd містить ключ підпису, тож доступ до нього — як до пароля технічного користувача. Вкраденим ключем можна підписати JWT, але розширення прийме лише токен, який видало саме (SHA-256 `jti`).
 - Після зміни видавця, отримувача чи ключа фрагмент переноситься у vrd, а публікація перезапускається.
 - Чи обслуговує одна публікація (технічний користувач у рядку з'єднання і `accessTokenAuthentication`) і модель A, і OAuth з моделлю B, перевіряється на прототипі. Якщо ні — модель A публікується окремо, а проксі спрямовує до неї запити з JWT.

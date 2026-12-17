@@ -78,6 +78,10 @@
 	Утв.Содержит(Фрагмент, "<issuer name=""mcp1c"" authenticationClaimName=""sub"" "
 		+ "authenticationUserPropertyName=""name""");
 	Утв.Содержит(Фрагмент, "keyInformation=""MDEyMzQ1Njc4OWFi""/>");
+	Утв.Истинно(СтрНайти(Фрагмент, "</issuers>") < СтрНайти(Фрагмент, "<accessTokenRecepientName>"),
+		"issuers перед accessTokenRecepientName, как в примерах, проверенных на платформе");
+	Утв.Истинно(СтрНачинаетсяС(Фрагмент, "<accessTokenAuthentication>")
+		И СтрЗаканчиваетсяНа(Фрагмент, "</accessTokenAuthentication>"), "один элемент без обертки");
 
 	Ключ = "-----BEGIN PUBLIC KEY-----" + Символы.ВК + Символы.ПС + "MIIB" + Символы.ВК + Символы.ПС
 		+ "-----END PUBLIC KEY-----" + Символы.ПС;

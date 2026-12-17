@@ -113,7 +113,10 @@
 
 КонецФункции
 
-// Фрагмент accessTokenAuthentication для default.vrd публикации модели A: вставляется внутрь элемента point.
+// Фрагмент accessTokenAuthentication для default.vrd публикации модели A. Платформа читает его только внутри
+// элемента service HTTP-сервиса (httpServices -> service name="mcp1c_Сервер"): в point он не действует, и запрос
+// с JWT публикация проверяет как учетные данные 1С (401, стандартная аутентификация). Порядок элементов - как
+// в примерах, проверенных на платформе: issuers, затем accessTokenRecepientName.
 //
 // Параметры:
 //  Получатель - Строка - имя получателя (aud).
@@ -127,13 +130,13 @@
 
 	Строки = Новый Массив;
 	Строки.Добавить("<accessTokenAuthentication>");
-	Строки.Добавить(СтрШаблон("	<accessTokenRecepientName>%1</accessTokenRecepientName>",
-		ЭкранироватьXML(Получатель)));
 	Строки.Добавить("	<issuers>");
 	Строки.Добавить(СтрШаблон("		<issuer name=""%1"" authenticationClaimName=""sub"" "
 		+ "authenticationUserPropertyName=""name""", ЭкранироватьXML(Издатель)));
 	Строки.Добавить(СтрШаблон("			keyInformation=""%1""/>", ЭкранироватьXML(НормализованныйPEM(ИнформацияОКлюче))));
 	Строки.Добавить("	</issuers>");
+	Строки.Добавить(СтрШаблон("	<accessTokenRecepientName>%1</accessTokenRecepientName>",
+		ЭкранироватьXML(Получатель)));
 	Строки.Добавить("</accessTokenAuthentication>");
 	Возврат СтрСоединить(Строки, Символы.ПС);
 

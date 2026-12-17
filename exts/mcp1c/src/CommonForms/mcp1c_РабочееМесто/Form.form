@@ -3693,11 +3693,11 @@
           <id>272</id>
           <title>
             <key>ru</key>
-            <value>Фрагмент default.vrd (усередину елемента point)</value>
+            <value>Фрагмент default.vrd (усередину елемента service сервісу mcp1c_Сервер)</value>
           </title>
           <title>
             <key>uk</key>
-            <value>Фрагмент default.vrd (усередину елемента point)</value>
+            <value>Фрагмент default.vrd (усередину елемента service сервісу mcp1c_Сервер)</value>
           </title>
           <enabled>true</enabled>
           <userVisible>
@@ -6036,11 +6036,11 @@
     <id>14</id>
     <toolTip>
       <key>ru</key>
-      <value>Показати фрагмент accessTokenAuthentication для default.vrd публікації моделі A</value>
+      <value>Показати фрагмент accessTokenAuthentication для default.vrd публікації моделі A: він вставляється в елемент service сервісу mcp1c_Сервер</value>
     </toolTip>
     <toolTip>
       <key>uk</key>
-      <value>Показати фрагмент accessTokenAuthentication для default.vrd публікації моделі A</value>
+      <value>Показати фрагмент accessTokenAuthentication для default.vrd публікації моделі A: він вставляється в елемент service сервісу mcp1c_Сервер</value>
     </toolTip>
     <use>
       <common>true</common>

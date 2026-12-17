@@ -180,7 +180,7 @@ FORM = Form(
                         Button("КнопкаПоказатьФрагментVRD", "ПоказатьФрагментVRD"),
                         group="Horizontal",
                     ),
-                    Field("ФрагментVRD", "ФрагментVRD", title="Фрагмент default.vrd (усередину елемента point)",
+                    Field("ФрагментVRD", "ФрагментVRD", title="Фрагмент default.vrd (усередину елемента service сервісу mcp1c_Сервер)",
                           title_location="Top", read_only=True, multiline=True, height=8, hstretch=True,
                           vstretch=False, auto_max_width=False, visible=False),
                     title="Модель A: від імені користувача ІБ (JWT)",
@@ -309,7 +309,7 @@ FORM = Form(
         Command("ЗагрузитьКлючиJWT", "Завантажити ключі RS256...", "Завантажити закритий (PKCS#8) і відкритий ключі "
                 "RS256: у vrd потрапляє лише відкритий"),
         Command("ПоказатьФрагментVRD", "Фрагмент vrd", "Показати фрагмент accessTokenAuthentication для default.vrd "
-                "публікації моделі A"),
+                "публікації моделі A: він вставляється в елемент service сервісу mcp1c_Сервер"),
         Command("ОткрытьМастер", "Майстер налаштування",
                 "Публікація і проксі, чутливі поля, профіль «Тільки метадані» і перший клієнт"),
     ],
