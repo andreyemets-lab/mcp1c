@@ -19,6 +19,9 @@
     <value>Клієнти, профілі й токени доступу AI-клієнтів, інструменти і промпти, журнал викликів</value>
   </explanation>
   <content>CommonForm.mcp1c_РабочееМесто</content>
+  <content>CommonForm.mcp1c_ЧатAI</content>
+  <content>Catalog.mcp1c_ПровайдерыAI</content>
+  <content>CommonCommand.mcp1c_КлючПровайдераAI</content>
   <content>Catalog.mcp1c_КлиентыДоступа</content>
   <content>Catalog.mcp1c_ПрофилиДоступа</content>
   <content>Catalog.mcp1c_ТокеныДоступа</content>

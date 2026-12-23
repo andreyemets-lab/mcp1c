@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonCommand xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="60000ef6-f35f-4e1d-86fc-de3e5d20481e">
+  <name>mcp1c_КлючПровайдераAI</name>
+  <synonym>
+    <key>ru</key>
+    <value>Задать ключ API</value>
+  </synonym>
+  <synonym>
+    <key>uk</key>
+    <value>Задати ключ API</value>
+  </synonym>
+  <group>FormCommandBarImportant</group>
+  <commandParameterType>
+    <types>CatalogRef.mcp1c_ПровайдерыAI</types>
+  </commandParameterType>
+  <parameterUseMode>Single</parameterUseMode>
+  <representation>Auto</representation>
+  <toolTip>
+    <key>ru</key>
+    <value>Задать или удалить ключ API провайдера: ключ хранится на сервере и не показывается</value>
+  </toolTip>
+  <toolTip>
+    <key>uk</key>
+    <value>Задати або видалити ключ API провайдера: ключ зберігається на сервері й не показується</value>
+  </toolTip>
+</mdclass:CommonCommand>

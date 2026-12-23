@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Enum xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:core="http://g5.1c.ru/v8/dt/mcore" xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="a605c113-f03c-4f00-93d7-4532d3a2411d">
+  <producedTypes>
+    <refType typeId="bbf25a66-999c-47e1-b6b6-68d4be4e09bc" valueTypeId="1b98e466-0c4f-4d0d-94e0-f4947175eb44"/>
+    <listType typeId="0273b44b-3ad0-4085-a834-4a92e172625f" valueTypeId="aaa4bc1a-3ab9-46a3-ac9b-336c37545d78"/>
+    <managerType typeId="5e224c55-f3e8-49bb-af49-f803564dae82" valueTypeId="6890eda8-a5dd-432c-a106-e969c7f1183e"/>
+  </producedTypes>
+  <name>mcp1c_ВидыПровайдеровAI</name>
+  <synonym>
+    <key>ru</key>
+    <value>Виды провайдеров моделей (MCP)</value>
+  </synonym>
+  <synonym>
+    <key>uk</key>
+    <value>Види провайдерів моделей (MCP)</value>
+  </synonym>
+  <useStandardCommands>true</useStandardCommands>
+  <quickChoice>true</quickChoice>
+  <choiceMode>BothWays</choiceMode>
+  <enumValues uuid="2ce35d1b-c3f8-4c66-af23-2b7e5925e8a1">
+    <name>Anthropic</name>
+    <synonym>
+      <key>ru</key>
+      <value>Anthropic (Claude)</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Anthropic (Claude)</value>
+    </synonym>
+  </enumValues>
+  <enumValues uuid="196da05d-e2db-4240-8a40-7a46599d5da5">
+    <name>OpenAI</name>
+    <synonym>
+      <key>ru</key>
+      <value>OpenAI (ChatGPT)</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>OpenAI (ChatGPT)</value>
+    </synonym>
+  </enumValues>
+  <enumValues uuid="86aeadf6-a8d9-43a5-ab63-b86f980996ad">
+    <name>Gemini</name>
+    <synonym>
+      <key>ru</key>
+      <value>Google Gemini</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Google Gemini</value>
+    </synonym>
+  </enumValues>
+  <enumValues uuid="f6ca0420-1f5d-4d2d-8b8f-700c3200a215">
+    <name>OpenAIСовместимый</name>
+    <synonym>
+      <key>ru</key>
+      <value>OpenAI-совместимый (Ollama, LM Studio, OpenRouter)</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>OpenAI-сумісний (Ollama, LM Studio, OpenRouter)</value>
+    </synonym>
+  </enumValues>
+</mdclass:Enum>

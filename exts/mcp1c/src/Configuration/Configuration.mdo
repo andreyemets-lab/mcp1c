@@ -37,6 +37,7 @@
   <roles>Role.mcp1c_Аудитор</roles>
   <roles>Role.mcp1c_Клиент</roles>
   <roles>Role.mcp1c_Сервис</roles>
+  <roles>Role.mcp1c_ЧатAI</roles>
   <commonModules>CommonModule.mcp1c_OAuth</commonModules>
   <commonModules>CommonModule.mcp1c_АдаптерыAI</commonModules>
   <commonModules>CommonModule.mcp1c_Администрирование</commonModules>
@@ -88,6 +89,7 @@
   <commonModules>CommonModule.mcp1c_СхемаJSON</commonModules>
   <commonModules>CommonModule.mcp1c_ФорматОбмена</commonModules>
   <commonModules>CommonModule.mcp1c_ЧувствительныеДанные</commonModules>
+  <commonModules>CommonModule.mcp1c_ЧатAI</commonModules>
   <httpServices>HTTPService.mcp1c_Сервер</httpServices>
   <commonCommands>CommonCommand.mcp1c_АнализРисков</commonCommands>
   <commonCommands>CommonCommand.mcp1c_ВыгрузитьНастройки</commonCommands>
@@ -96,10 +98,13 @@
   <commonCommands>CommonCommand.mcp1c_ОтозватьТокен</commonCommands>
   <commonCommands>CommonCommand.mcp1c_Песочница</commonCommands>
   <commonCommands>CommonCommand.mcp1c_ЧувствительныеПоля</commonCommands>
+  <commonCommands>CommonCommand.mcp1c_КлючПровайдераAI</commonCommands>
   <commonForms>CommonForm.mcp1c_ВыпускТокена</commonForms>
   <commonForms>CommonForm.mcp1c_Песочница</commonForms>
   <commonForms>CommonForm.mcp1c_МастерНастройки</commonForms>
   <commonForms>CommonForm.mcp1c_РабочееМесто</commonForms>
+  <commonForms>CommonForm.mcp1c_ЧатAI</commonForms>
+  <commonForms>CommonForm.mcp1c_КлючПровайдераAI</commonForms>
   <catalogs>Catalog.mcp1c_КлиентыOAuth</catalogs>
   <catalogs>Catalog.mcp1c_КлиентыДоступа</catalogs>
   <catalogs>Catalog.mcp1c_ПодключенияOAuth</catalogs>
@@ -107,6 +112,7 @@
   <catalogs>Catalog.mcp1c_Промпты</catalogs>
   <catalogs>Catalog.mcp1c_ПрофилиДоступа</catalogs>
   <catalogs>Catalog.mcp1c_ТокеныДоступа</catalogs>
+  <catalogs>Catalog.mcp1c_ПровайдерыAI</catalogs>
   <enums>Enum.mcp1c_ВидыМасок</enums>
   <enums>Enum.mcp1c_ВидыПользовательскихИнструментов</enums>
   <enums>Enum.mcp1c_ВидыСравнения</enums>
@@ -115,6 +121,7 @@
   <enums>Enum.mcp1c_РежимыДоступаКОбъектам</enums>
   <enums>Enum.mcp1c_РезультатыВызовов</enums>
   <enums>Enum.mcp1c_ТипыКлиентов</enums>
+  <enums>Enum.mcp1c_ВидыПровайдеровAI</enums>
   <informationRegisters>InformationRegister.mcp1c_Блокировки</informationRegisters>
   <informationRegisters>InformationRegister.mcp1c_ЖурналВызовов</informationRegisters>
   <informationRegisters>InformationRegister.mcp1c_Задачи</informationRegisters>

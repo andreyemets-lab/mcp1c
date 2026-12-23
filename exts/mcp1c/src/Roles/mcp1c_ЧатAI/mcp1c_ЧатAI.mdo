@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Role xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="94799a77-6629-4e89-90c0-b69e22a0b295">
+  <name>mcp1c_ЧатAI</name>
+  <synonym>
+    <key>ru</key>
+    <value>MCP: чат с AI</value>
+  </synonym>
+  <synonym>
+    <key>uk</key>
+    <value>MCP: чат з AI</value>
+  </synonym>
+  <comment>Пользователь чата с AI в 1С: форма чата и выбор провайдера; данные - с правами самого пользователя (п. 9.4 ТЗ)</comment>
+</mdclass:Role>
