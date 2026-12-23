@@ -672,7 +672,8 @@ def check_row_limit(c: Client) -> str:
     if "limits" not in c.cache:
         c.cache["limits"] = tool_data(c, "get_context", {}).get("access", {}).get("limits", {})
     per_call = c.cache["limits"].get("rows_per_call", 0)
-    data = tool_data(c, "query_records", {"object": sample["object"], "limit": 1000})
+    # one narrow field: with all fields of a wide catalog the response size limit is hit before the row limit
+    data = tool_data(c, "query_records", {"object": sample["object"], "fields": ["Ссылка"], "limit": 1000})
     expect(data.get("row_count", 0) <= per_call, f"row_count {data.get('row_count')} > rows_per_call {per_call}")
     if per_call < 1000:
         expect(any("обмежено" in str(note) for note in data.get("notes", [])), "no note about the profile limit")

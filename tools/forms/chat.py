@@ -43,6 +43,7 @@ FORM = Form(
         Attr("Задание", "UUID"),
         Attr("АдресРезультата", "String"),
         Attr("ТокеновВсего", "Number(15,0)"),
+        Attr("ТокеновИзКэша", "Number(15,0)"),
         Attr("ВнешниеПровайдеры", "ValueList"),
     ],
     commands=[
