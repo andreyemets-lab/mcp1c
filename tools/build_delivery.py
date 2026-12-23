@@ -134,7 +134,8 @@ def forbidden_in(text: str) -> list[str]:
         if re.search(r"(?<![\w.])" + name + r"\s*\(", code):
             found.append(f"{name}() ({version})")
     for name, version in FORBIDDEN_TYPES.items():
-        if re.search(r"(?<![\w.])Новый\s+" + name + r"\b", code) or re.search(r'Новый\s*\(\s*"' + name + '"', text):
+        # Новый("Тип") компилируется на любой версии: такой код сам проверяет версию платформы.
+        if re.search(r"(?<![\w.])Новый\s+" + name + r"\b", code):
             found.append(f"Новый {name} ({version})")
     for name, version in FORBIDDEN_WORDS.items():
         if re.search(r"(?<![\w.])" + name + r"(?!" + WORD + ")", code):

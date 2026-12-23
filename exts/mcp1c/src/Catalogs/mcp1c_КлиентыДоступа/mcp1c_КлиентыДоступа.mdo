@@ -168,6 +168,33 @@
     <fullTextSearch>DontUse</fullTextSearch>
     <dataHistory>DontUse</dataHistory>
   </attributes>
+  <attributes uuid="effee5a6-959e-42c5-8c17-d38018d28ca0">
+    <name>ОтИмениПользователя</name>
+    <synonym>
+      <key>ru</key>
+      <value>От имени пользователя ИБ (модель A)</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Від імені користувача ІБ (модель A)</value>
+    </synonym>
+    <type>
+      <types>Boolean</types>
+    </type>
+    <toolTip>
+      <key>ru</key>
+      <value>Данные читаются с правами пользователя ИБ и его ограничениями на уровне записей; подключение - только по OAuth (JWT), нужна публикация с accessTokenAuthentication</value>
+    </toolTip>
+    <toolTip>
+      <key>uk</key>
+      <value>Дані читаються з правами користувача ІБ і його обмеженнями на рівні записів; підключення - лише через OAuth (JWT), потрібна публікація з accessTokenAuthentication</value>
+    </toolTip>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
   <attributes uuid="165b9c99-c577-4f19-af12-8a9a8ab65dac">
     <name>Заблокирован</name>
     <synonym>
