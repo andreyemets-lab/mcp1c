@@ -7,7 +7,7 @@ The extension objects borrow nothing from the configuration, so they are copied 
 
 - turns the extension root (Configuration.mdo) into a configuration root with compatibility mode 8.3.6;
 - replaces calls of platform functions newer than 8.3.6 with the compatibility module
-  delivery/src/CommonModules/mcp1c_Совместимость (only in code, not in strings and comments);
+  delivery/src/CommonModules/mcp1c_СовместимостьКлиентСервер (only in code, not in strings and comments);
 - adds the files of delivery/src (the overlay) and checks that no forbidden platform API is left.
 
 Usage: python tools/build_delivery.py [--out build/delivery/mcp1c]
@@ -27,7 +27,7 @@ EXTENSION = ROOT / "exts" / "mcp1c"
 OVERLAY = ROOT / "delivery" / "src"
 COMPATIBILITY_MODE = "8.3.6"
 RUNTIME_VERSION = "8.3.22"
-COMPAT = "mcp1c_Совместимость"
+COMPAT = "mcp1c_СовместимостьКлиентСервер"
 NAMESPACE = uuid.UUID("6b1d4f0e-3c55-4c1e-9a8e-6d2a0e1c8306")
 WORD = r"[\wЁёІіЇїЄєҐґ]"
 
@@ -39,8 +39,8 @@ FUNCTIONS = {
     "ПолучитьДвоичныеДанныеИзHexСтроки": "ДвоичныеДанныеИзHexСтроки",
     "ПолучитьBase64СтрокуИзДвоичныхДанных": "Base64СтрокаИзДвоичныхДанных",
     "ПолучитьДвоичныеДанныеИзBase64Строки": "ДвоичныеДанныеИзBase64Строки",
-    "КраткоеПредставлениеОшибки": "КраткоеПредставлениеОшибки",
-    "ПодробноеПредставлениеОшибки": "ПодробноеПредставлениеОшибки",
+    "КраткоеПредставлениеОшибки": "ПредставлениеОшибкиКратко",
+    "ПодробноеПредставлениеОшибки": "ПредставлениеОшибкиПодробно",
 }
 REWRITES = [
     # Size of a string in UTF-8 without building binary data.

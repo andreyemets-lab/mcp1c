@@ -97,7 +97,8 @@ try {
         -not (Test-Path $issues)) {
         throw 'EDT CLI не перевірив проєкт'
     }
-    $found = @(Get-Content $issues -Encoding UTF8 | Where-Object { $_.Trim() })
+    # EDT підтримує режим сумісності від 8.3.8: зауваження про сам режим 8.3.6 очікуване.
+    $found = @(Get-Content $issues -Encoding UTF8 | Where-Object { $_.Trim() -and $_ -notmatch 'configuration-compatibility-mode' })
     foreach ($line in $found) {
         # Колонки: час, важливість, вид, проєкт, перевірка, об'єкт, місце, текст.
         $columns = $line -split "`t"
