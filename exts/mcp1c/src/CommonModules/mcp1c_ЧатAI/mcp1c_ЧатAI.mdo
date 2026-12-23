@@ -7,4 +7,6 @@
   </synonym>
   <comment>Чат с моделью провайдера в 1С: фоновое задание ответа, вызовы инструментов, ключи API (п. 9.4 ТЗ)</comment>
   <server>true</server>
+  <externalConnection>true</externalConnection>
+  <clientOrdinaryApplication>true</clientOrdinaryApplication>
 </mdclass:CommonModule>
