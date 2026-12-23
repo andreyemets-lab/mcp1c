@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Catalog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:core="http://g5.1c.ru/v8/dt/mcore" xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="93361f8f-21d9-4050-8a04-da0c13f70bde">
+  <producedTypes>
+    <objectType typeId="bcf74a5d-5334-45d4-a8e2-94c9efbc83d0" valueTypeId="41ed7884-7015-4d62-86a3-6c7098880a2f"/>
+    <refType typeId="1c7a4a4b-4962-4182-9eb9-8668dd885b2f" valueTypeId="d72cf9a9-c5b1-450f-b17c-e6de7cfc5144"/>
+    <selectionType typeId="943ee8f4-1576-494b-aa42-561449aa0b17" valueTypeId="4e981b10-f435-47d1-8bf1-e1e2f764e05a"/>
+    <listType typeId="5949b911-16fc-4901-8a5f-f4fb0f7ff254" valueTypeId="2e4ed4e2-4e72-4069-b765-9771d0eaffc7"/>
+    <managerType typeId="22f6d718-51e9-46f6-8145-11af6326958d" valueTypeId="af49a0c4-652d-4926-a840-180899adf1f6"/>
+  </producedTypes>
+  <name>mcp1c_ПровайдерыAI</name>
+  <synonym>
+    <key>ru</key>
+    <value>Провайдеры моделей (MCP)</value>
+  </synonym>
+  <synonym>
+    <key>uk</key>
+    <value>Провайдери моделей (MCP)</value>
+  </synonym>
+  <comment>Провайдеры моделей для чата в 1С (п. 9.4 ТЗ); ключи API - в регистре mcp1c_НастройкиСервера</comment>
+  <useStandardCommands>true</useStandardCommands>
+  <inputByString>Catalog.mcp1c_ПровайдерыAI.StandardAttribute.Description</inputByString>
+  <fullTextSearchOnInputByString>DontUse</fullTextSearchOnInputByString>
+  <createOnInput>DontUse</createOnInput>
+  <dataLockControlMode>Managed</dataLockControlMode>
+  <fullTextSearch>DontUse</fullTextSearch>
+  <objectPresentation>
+    <key>ru</key>
+    <value>Провайдер модели</value>
+  </objectPresentation>
+  <objectPresentation>
+    <key>uk</key>
+    <value>Провайдер моделі</value>
+  </objectPresentation>
+  <listPresentation>
+    <key>ru</key>
+    <value>Провайдеры моделей</value>
+  </listPresentation>
+  <listPresentation>
+    <key>uk</key>
+    <value>Провайдери моделей</value>
+  </listPresentation>
+  <codeLength>0</codeLength>
+  <descriptionLength>100</descriptionLength>
+  <codeType>String</codeType>
+  <codeAllowedLength>Variable</codeAllowedLength>
+  <checkUnique>false</checkUnique>
+  <autonumbering>false</autonumbering>
+  <defaultPresentation>AsDescription</defaultPresentation>
+  <editType>InDialog</editType>
+  <choiceMode>BothWays</choiceMode>
+  <attributes uuid="afc82dd1-cba9-4fd0-ad81-2e6582ed54f4">
+    <name>ВидПровайдера</name>
+    <synonym>
+      <key>ru</key>
+      <value>Вид провайдера</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Вид провайдера</value>
+    </synonym>
+    <type>
+      <types>EnumRef.mcp1c_ВидыПровайдеровAI</types>
+    </type>
+    <toolTip>
+      <key>ru</key>
+      <value>Формат API: Anthropic, OpenAI, Gemini или OpenAI-совместимый сервер</value>
+    </toolTip>
+    <toolTip>
+      <key>uk</key>
+      <value>Формат API: Anthropic, OpenAI, Gemini або OpenAI-сумісний сервер</value>
+    </toolTip>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="220f1285-03cb-45fe-81fd-a0b5cf2dc0f7">
+    <name>Адрес</name>
+    <synonym>
+      <key>ru</key>
+      <value>Адрес API</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Адреса API</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>500</length>
+      </stringQualifiers>
+    </type>
+    <toolTip>
+      <key>ru</key>
+      <value>Базовый адрес API; пусто - адрес провайдера по умолчанию. Для OpenAI-совместимых - обязателен, например http://localhost:11434/v1</value>
+    </toolTip>
+    <toolTip>
+      <key>uk</key>
+      <value>Базова адреса API; порожньо - адреса провайдера за замовчуванням. Для OpenAI-сумісних - обов'язкова, наприклад http://localhost:11434/v1</value>
+    </toolTip>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="3df39c70-717f-47c9-b87d-55faa14908db">
+    <name>Модель</name>
+    <synonym>
+      <key>ru</key>
+      <value>Модель</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Модель</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>200</length>
+      </stringQualifiers>
+    </type>
+    <toolTip>
+      <key>ru</key>
+      <value>Идентификатор модели провайдера, например claude-sonnet-4-5, gpt-5, gemini-2.5-pro, qwen3:14b</value>
+    </toolTip>
+    <toolTip>
+      <key>uk</key>
+      <value>Ідентифікатор моделі провайдера, наприклад claude-sonnet-4-5, gpt-5, gemini-2.5-pro, qwen3:14b</value>
+    </toolTip>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="d4b36651-5da6-4931-9b7e-b03cb3a18cf2">
+    <name>МаксимумТокенов</name>
+    <synonym>
+      <key>ru</key>
+      <value>Максимум токенов ответа</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Максимум токенів відповіді</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>6</precision>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <toolTip>
+      <key>ru</key>
+      <value>Наибольшая длина одного ответа модели; 0 - 4096</value>
+    </toolTip>
+    <toolTip>
+      <key>uk</key>
+      <value>Найбільша довжина однієї відповіді моделі; 0 - 4096</value>
+    </toolTip>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="595db824-3f99-46fa-9d7f-d1cd1a57094f">
+    <name>Внешний</name>
+    <synonym>
+      <key>ru</key>
+      <value>Внешний провайдер</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Зовнішній провайдер</value>
+    </synonym>
+    <type>
+      <types>Boolean</types>
+    </type>
+    <toolTip>
+      <key>ru</key>
+      <value>Данные из ответов инструментов передаются за пределы организации; такой провайдер доступен только клиентам с признаком «Внешний AI-провайдер»</value>
+    </toolTip>
+    <toolTip>
+      <key>uk</key>
+      <value>Дані з відповідей інструментів передаються за межі організації; такий провайдер доступний лише клієнтам з ознакою «Зовнішній AI-провайдер»</value>
+    </toolTip>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="df524e59-a49f-4d41-a850-a0a5068a8a30">
+    <name>Комментарий</name>
+    <synonym>
+      <key>ru</key>
+      <value>Комментарий</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Коментар</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers/>
+    </type>
+    <toolTip>
+      <key>ru</key>
+      <value>Комментарий администратора</value>
+    </toolTip>
+    <toolTip>
+      <key>uk</key>
+      <value>Коментар адміністратора</value>
+    </toolTip>
+    <multiLine>true</multiLine>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+</mdclass:Catalog>

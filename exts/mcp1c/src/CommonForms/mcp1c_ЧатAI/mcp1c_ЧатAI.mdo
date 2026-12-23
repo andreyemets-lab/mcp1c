@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonForm xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="fd59cc1a-a3aa-49e4-9f54-4e3b851ad79c">
+  <name>mcp1c_ЧатAI</name>
+  <synonym>
+    <key>ru</key>
+    <value>Чат с AI</value>
+  </synonym>
+  <synonym>
+    <key>uk</key>
+    <value>Чат з AI</value>
+  </synonym>
+  <comment>Вопросы к модели провайдера по данным ИБ с правами пользователя и профилем MCP (п. 9.4 ТЗ)</comment>
+  <usePurposes>PersonalComputer</usePurposes>
+  <usePurposes>MobileDevice</usePurposes>
+  <useStandardCommands>true</useStandardCommands>
+</mdclass:CommonForm>

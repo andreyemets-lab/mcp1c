@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="c1520ae6-9c3f-4748-b109-e5564ba7ffd0">
+  <name>mcp1c_ЧатAI</name>
+  <synonym>
+    <key>ru</key>
+    <value>MCP: чат с AI</value>
+  </synonym>
+  <comment>Чат с моделью провайдера в 1С: фоновое задание ответа, вызовы инструментов, ключи API (п. 9.4 ТЗ)</comment>
+  <server>true</server>
+  <externalConnection>true</externalConnection>
+  <clientOrdinaryApplication>true</clientOrdinaryApplication>
+</mdclass:CommonModule>

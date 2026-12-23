@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonForm xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="5245ae49-722b-4436-9e7b-471ab75bb28c">
+  <name>mcp1c_КлючПровайдераAI</name>
+  <synonym>
+    <key>ru</key>
+    <value>Ключ API провайдера</value>
+  </synonym>
+  <synonym>
+    <key>uk</key>
+    <value>Ключ API провайдера</value>
+  </synonym>
+  <comment>Ввод ключа API провайдера модели: хранится в регистре mcp1c_НастройкиСервера, не показывается (п. 9.4 ТЗ)</comment>
+  <usePurposes>PersonalComputer</usePurposes>
+  <usePurposes>MobileDevice</usePurposes>
+</mdclass:CommonForm>
