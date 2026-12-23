@@ -604,6 +604,19 @@
       <common>true</common>
     </edit>
   </attributes>
+  <attributes>
+    <name>ВнешниеПровайдеры</name>
+    <id>8</id>
+    <valueType>
+      <types>ValueList</types>
+    </valueType>
+    <view>
+      <common>true</common>
+    </view>
+    <edit>
+      <common>true</common>
+    </edit>
+  </attributes>
   <formCommands>
     <name>Отправить</name>
     <title>
