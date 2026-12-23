@@ -23,7 +23,7 @@ jobs:
         run: python tools/check_metadata.py exts/mcp1c
 
       - name: Скрипти Python компілюються
-        run: python -m py_compile tools/check_metadata.py tools/mcp_smoke_test.py tools/oauth_smoke_test.py tools/mcp_load_test.py tools/bsl_ls_report.py tools/run_unit_tests.py tools/forms/*.py
+        run: python -m py_compile tools/check_metadata.py tools/mcp_smoke_test.py tools/oauth_smoke_test.py tools/mcp_load_test.py tools/bsl_ls_report.py tools/run_unit_tests.py tools/build_delivery.py tools/forms/*.py
 
       - name: Форми збігаються з описами tools/forms
         run: python tools/forms/build.py --check
@@ -39,6 +39,11 @@ jobs:
         run: |
           npm ci --no-audit --no-fund
           node check.mjs ../../exts/mcp1c/src
+
+      - name: Поставка для 8.3.6 генерується без API новішого за 8.3.6
+        run: |
+          python tools/build_delivery.py
+          node tools/bsl-syntax/check.mjs build/delivery/mcp1c/src
 
   unit-tests:
     name: Модульні тести (OneScript)
