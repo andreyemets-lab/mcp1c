@@ -38,6 +38,7 @@
   <roles>Role.mcp1c_Клиент</roles>
   <roles>Role.mcp1c_Сервис</roles>
   <commonModules>CommonModule.mcp1c_OAuth</commonModules>
+  <commonModules>CommonModule.mcp1c_АдаптерыAI</commonModules>
   <commonModules>CommonModule.mcp1c_Администрирование</commonModules>
   <commonModules>CommonModule.mcp1c_АдминистрированиеВызовСервера</commonModules>
   <commonModules>CommonModule.mcp1c_АдминистрированиеКлиент</commonModules>

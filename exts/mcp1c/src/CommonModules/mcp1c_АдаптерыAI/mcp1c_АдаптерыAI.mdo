@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="1cd0452a-a7d8-4de0-9bf7-38d0778b0750">
+  <name>mcp1c_АдаптерыAI</name>
+  <synonym>
+    <key>ru</key>
+    <value>MCP: адаптеры API провайдеров моделей</value>
+  </synonym>
+  <comment>Чистая логика без обращений к данным; покрыта тестами OneScript</comment>
+  <server>true</server>
+  <externalConnection>true</externalConnection>
+  <clientOrdinaryApplication>true</clientOrdinaryApplication>
+</mdclass:CommonModule>
