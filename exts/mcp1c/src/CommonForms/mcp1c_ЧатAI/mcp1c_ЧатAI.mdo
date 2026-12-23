@@ -12,4 +12,5 @@
   <comment>Вопросы к модели провайдера по данным ИБ с правами пользователя и профилем MCP (п. 9.4 ТЗ)</comment>
   <usePurposes>PersonalComputer</usePurposes>
   <usePurposes>MobileDevice</usePurposes>
+  <useStandardCommands>true</useStandardCommands>
 </mdclass:CommonForm>
