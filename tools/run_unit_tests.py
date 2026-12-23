@@ -2,6 +2,7 @@
 """Runs OneScript unit tests for the pure-logic modules of the mcp1c extension.
 
 The modules listed in tests/modules.txt are copied from exts/mcp1c/src/CommonModules
+(or delivery/src/CommonModules for the modules of the 8.3.6 delivery)
 into build/oslib as <ModuleName>.os together with tests/lib/*.os; OneScript loads
 the folder as a library (`#Использовать "../build/oslib"`) so the tests call the
 modules exactly like 1C code does (mcp1c_Сеть.АдресВСписке(...)).
@@ -32,6 +33,8 @@ def prepare(lib: Path) -> list[str]:
     ]
     for name in modules:
         source = ROOT / "exts" / "mcp1c" / "src" / "CommonModules" / name / "Module.bsl"
+        if not source.is_file():  # modules of the 8.3.6 delivery only (tools/build_delivery.py)
+            source = ROOT / "delivery" / "src" / "CommonModules" / name / "Module.bsl"
         if not source.is_file():
             raise SystemExit(f"{source}: module not found")
         shutil.copyfile(source, lib / f"{name}.os")
