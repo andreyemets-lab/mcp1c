@@ -2,7 +2,7 @@
 
 Версії нумеруються за [семантичним версіонуванням](https://semver.org/lang/uk/). Готовий `.cfe` кожної версії — у [Releases](https://github.com/andreyemets-lab/mcp1c/releases).
 
-## 1.3.0 — не випущено
+## 1.3.0 — 2026-12-24
 
 Чат з AI у 1С (ТЗ п. 9.4).
 
