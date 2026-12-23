@@ -458,6 +458,10 @@ def check_mcp_calls(s: Session) -> str:
         expect(call.status == 200 and call.data.get("result", {}).get("isError") is False,
                f"get_context: HTTP {call.status} {call.text[:200]}")
     tampered = s.mcp("tools/list", {}, s.access[:-2] + ("xx" if not s.access.endswith("xx") else "yy"))
+    if s.access.count(".") == 2:
+        # JWT of model A: the publication checks the signature before the extension and answers 402
+        expect(tampered.status in (401, 402), f"tampered JWT: HTTP {tampered.status}")
+        return f"{len(tools)} tools, tampered JWT refused by the platform ({tampered.status})"
     expect(tampered.status == 401 and 'error="invalid_token"' in tampered.header("WWW-Authenticate"),
            f"tampered token: HTTP {tampered.status} {tampered.header('WWW-Authenticate')}")
     return f"{len(tools)} tools, tampered token 401 invalid_token"
