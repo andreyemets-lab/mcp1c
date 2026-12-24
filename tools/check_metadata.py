@@ -7,8 +7,8 @@ Checks:
     (BAS) does not fall back to "ru" and shows object or item names instead;
   * every object referenced in Configuration.mdo has a folder and an .mdo with the same name,
     and every object folder is referenced in Configuration.mdo;
-  * the extension version in Configuration.mdo looks like 1.2.3 and matches the server version that
-    <prefix>Служебный.ВерсияСервера() reports to clients;
+  * the extension version in Configuration.mdo looks like 1.2.3 and, in an extension with HTTP services,
+    matches the server version that <prefix>Служебный.ВерсияСервера() reports to clients;
   * own objects use the extension name prefix;
   * identifiers (uuid, typeId, valueTypeId, objectId) are well-formed and unique;
   * common modules and HTTP services have Module.bsl; HTTP handlers exist in the module;
@@ -173,6 +173,8 @@ class Checker:
         if not re.fullmatch(r"\d+\.\d+\.\d+", version):
             self.error(f"{self.rel(path)}: <version> {version!r} must look like 1.2.3")
             return
+        if root.find("httpServices") is None:
+            return  # not a server: nobody asks for its version (exts/mcp1c_schedule)
         module = self.src / "CommonModules" / f"{self.prefix}Служебный" / "Module.bsl"
         if not module.is_file():
             self.error(f"{self.rel(module)}: not found (server version)")

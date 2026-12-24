@@ -20,7 +20,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 SRC = HERE.parent.parent / "exts" / "mcp1c" / "src"
 FORMS = ["workplace", "token_issue", "client", "sandbox", "profile", "custom_tool", "wizard", "chat", "ai_key",
-         "change_log"]
+         "change_log", "control_recipient", "control_recipients", "control_log", "control_settings"]
 
 METHOD = re.compile(r"^[ \t]*(?:&\S+[ \t]+)?(?:Процедура|Функция)[ \t]+([^\s(]+)", re.IGNORECASE | re.MULTILINE)
 

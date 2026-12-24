@@ -70,11 +70,20 @@ class Tool:
 
 @dataclass
 class Check(Tool):
-    """Tool that looks for problems; the summary tool counts the rows of its issues table."""
+    """Tool that looks for problems; the summary tool counts the rows of its issues table, and the daily controller
+    (docs/controller.md) runs the check itself and compares its rows with the previous report."""
 
     issues: str = ""  # temporary table created by the @issues part
     amount: str = ""  # its field to sum up; empty - the check has no amount
     advice: str = ""  # what to do: a column of the summary
+    keys: list[str] = field(default_factory=list)  # columns that identify a row in the next report
+    show: list[str] = field(default_factory=list)  # columns in a message; "?" - only when the values differ
+    total: list[str] = field(default_factory=list)  # number columns whose sum the report shows
+    arguments: dict = field(default_factory=dict)  # constant arguments of the controller
+
+    def controller(self) -> dict:
+        return {"arguments": self.arguments, "keys": self.keys, "show": self.show, "total": self.total,
+                "advice": self.advice}
 
     def issues_text(self) -> str:
         return section(self.text, "issues")
@@ -148,6 +157,7 @@ class Pack:
                     "description": tool.description,
                     "query": tool.query(),
                     "rowLimit": tool.row_limit,
+                    **({"check": tool.controller()} if isinstance(tool, Check) else {}),
                     "parameters": [param.document() for param in tool.params],
                     "profiles": profiles,
                 }
@@ -249,4 +259,15 @@ def tool_problems(tool: Tool) -> list[str]:
             found.append(f"the @issues part does not create the table {tool.issues or '?'}")
         if not tool.advice:
             found.append("no advice for the summary")
+        if not tool.keys or not tool.show:
+            found.append("no key columns or columns of a message for the controller")
+        if bool(tool.amount) != bool(tool.total):
+            found.append("the summary and the controller must both have an amount or both have none")
+        columns = set(re.findall(r"\bКАК\s+(\w+)", section(tool.text, "result")))
+        for name in [*tool.keys, *tool.show, *tool.total]:
+            if name.rstrip("?") not in columns:
+                found.append(f"the controller uses unknown column {name}")
+        for name in tool.arguments:
+            if name not in {param.name for param in tool.params}:
+                found.append(f"the controller passes unknown argument {name}")
     return found

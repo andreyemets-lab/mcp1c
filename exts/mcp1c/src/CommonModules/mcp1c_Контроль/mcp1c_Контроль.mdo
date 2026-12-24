@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="157085ba-961a-41ed-bd0d-0965302544be">
+  <name>mcp1c_Контроль</name>
+  <synonym>
+    <key>ru</key>
+    <value>MCP: контролер</value>
+  </synonym>
+  <comment>Ежедневные отчеты: выполнение проверок, сравнение с прошлым отчетом, отправка (п. 9.8 ТЗ)</comment>
+  <server>true</server>
+  <externalConnection>true</externalConnection>
+  <clientOrdinaryApplication>true</clientOrdinaryApplication>
+</mdclass:CommonModule>

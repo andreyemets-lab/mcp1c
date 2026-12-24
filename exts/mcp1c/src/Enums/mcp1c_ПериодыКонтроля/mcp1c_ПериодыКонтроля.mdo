@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Enum xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:core="http://g5.1c.ru/v8/dt/mcore" xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="a40c5f5d-8fc9-42b0-bcd7-93b7dee423d5">
+  <producedTypes>
+    <refType typeId="bc8d0034-6709-47be-a641-ae52c7591057" valueTypeId="c0a884a7-a41e-4370-b0e3-f07f898736cd"/>
+    <listType typeId="99ac2868-5835-4489-9d4a-b21569faabb0" valueTypeId="178a71b2-0c0b-40db-a46b-4ddfd28d2ea8"/>
+    <managerType typeId="66200cfe-8411-4b00-9df2-123e5cb89ff4" valueTypeId="39a5a308-fced-4176-a728-9acf169d8f77"/>
+  </producedTypes>
+  <name>mcp1c_ПериодыКонтроля</name>
+  <synonym>
+    <key>ru</key>
+    <value>Периоды контролера (MCP)</value>
+  </synonym>
+  <synonym>
+    <key>uk</key>
+    <value>Періоди контролера (MCP)</value>
+  </synonym>
+  <useStandardCommands>true</useStandardCommands>
+  <quickChoice>true</quickChoice>
+  <choiceMode>BothWays</choiceMode>
+  <enumValues uuid="68e2e4ee-26d5-4754-b339-3263dad80548">
+    <name>ЗакрываемыйМесяц</name>
+    <synonym>
+      <key>ru</key>
+      <value>Закрываемый месяц: прошлый до указанного числа, потом текущий</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Місяць, що закривається: минулий до вказаного числа, потім поточний</value>
+    </synonym>
+  </enumValues>
+  <enumValues uuid="c01d80f4-60c7-48de-a31a-3dbf178b475a">
+    <name>ТекущийМесяц</name>
+    <synonym>
+      <key>ru</key>
+      <value>Текущий месяц</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Поточний місяць</value>
+    </synonym>
+  </enumValues>
+  <enumValues uuid="50bc2b5b-4c9b-41dc-b525-b18133259de1">
+    <name>ПрошлыйМесяц</name>
+    <synonym>
+      <key>ru</key>
+      <value>Прошлый месяц</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Минулий місяць</value>
+    </synonym>
+  </enumValues>
+  <enumValues uuid="fbc43802-9a4a-4688-ad71-7670d5889bf4">
+    <name>ПоследниеСемьДней</name>
+    <synonym>
+      <key>ru</key>
+      <value>Последние 7 дней</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Останні 7 днів</value>
+    </synonym>
+  </enumValues>
+  <enumValues uuid="e8ff8585-c3a6-42e8-b708-82a7fa8e2cde">
+    <name>ПослеПрошлогоОтчета</name>
+    <synonym>
+      <key>ru</key>
+      <value>Дни после прошлого отчета: вчера, а в понедельник - и выходные</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Дні після попереднього звіту: учора, а в понеділок - і вихідні</value>
+    </synonym>
+  </enumValues>
+</mdclass:Enum>

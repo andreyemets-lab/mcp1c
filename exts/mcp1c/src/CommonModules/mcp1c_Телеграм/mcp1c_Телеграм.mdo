@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="f28e12f9-411a-4cb0-9db5-4983c73cf4d4">
+  <name>mcp1c_Телеграм</name>
+  <synonym>
+    <key>ru</key>
+    <value>MCP: Telegram</value>
+  </synonym>
+  <comment>Запросы к Bot API: сообщения, файлы, поиск чата по коду (п. 9.8 ТЗ)</comment>
+  <server>true</server>
+  <externalConnection>true</externalConnection>
+  <clientOrdinaryApplication>true</clientOrdinaryApplication>
+</mdclass:CommonModule>
