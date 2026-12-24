@@ -292,7 +292,10 @@ def _context_menu(x: Xml, ids: Ids, name: str) -> None:
 def _visibility(x: Xml, item: "Item") -> None:
     x.leaf("visible", item.visible)
     x.leaf("enabled", item.enabled)
-    x.common("userVisible")
+    if getattr(item, "user_visible", True):
+        x.common("userVisible")
+    else:
+        x.empty("userVisible")
 
 
 class Item:
@@ -343,8 +346,9 @@ class Field(Item):
                  input_hint: str | None = None, hyperlink: bool = False, format: str | None = None,
                  columns_count: int | None = None, spin_button: bool | None = None,
                  min_value: int | None = None, max_value: int | None = None,
-                 auto_max_width: bool | None = None) -> None:
+                 auto_max_width: bool | None = None, user_visible: bool = True) -> None:
         super().__init__(name, title, tooltip, visible, enabled)
+        self.user_visible = user_visible  # False - hidden, but the user can turn it on in the form settings
         if type not in self.EXT:
             raise ValueError(f"{name}: unknown field type {type}")
         self.path = path

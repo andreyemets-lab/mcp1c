@@ -51,7 +51,7 @@ FORM = Form(
             column("Состояние", "Стан", 12),
             column("Проблем", "Перевірок з проблемами", 10),
             column("Клиент", "Клієнт доступу", 18),
-            Field("СписокСсылка", "Список.Ref", title="Посилання", visible=False),
+            Field("СписокСсылка", "Список.Ref", title="Посилання", user_visible=False),
             dynamic=True, command_bar=False,
         ),
     ],
