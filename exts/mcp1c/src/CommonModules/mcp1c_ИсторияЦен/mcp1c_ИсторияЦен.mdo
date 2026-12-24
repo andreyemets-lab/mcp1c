@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="059eb8cb-aa50-4521-b6ea-46a25cb96f95">
+  <name>mcp1c_ИсторияЦен</name>
+  <synonym>
+    <key>ru</key>
+    <value>MCP: история цен</value>
+  </synonym>
+  <comment>Регистры цен конкурентов: текущие, предложения, история (п. 9.10 ТЗ)</comment>
+  <server>true</server>
+  <externalConnection>true</externalConnection>
+  <clientOrdinaryApplication>true</clientOrdinaryApplication>
+</mdclass:CommonModule>

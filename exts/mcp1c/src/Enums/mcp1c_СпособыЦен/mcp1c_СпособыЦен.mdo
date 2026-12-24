@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Enum xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:core="http://g5.1c.ru/v8/dt/mcore" xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="edad887f-a74e-45fd-a50c-4b1941fe67f1">
+  <producedTypes>
+    <refType typeId="61785759-f43d-4835-93be-551bc7e267b0" valueTypeId="892181bb-1ae0-445f-8005-d54bcdf9ce85"/>
+    <listType typeId="7763e30a-e97e-4a35-9639-5dfc9a146767" valueTypeId="88bbf1a0-cd6c-4a69-909b-51b9d0277eda"/>
+    <managerType typeId="ebef525c-d752-438d-bbdc-980070d73f5c" valueTypeId="f0c3c1aa-76b7-4f5b-b7a9-715db737be99"/>
+  </producedTypes>
+  <name>mcp1c_СпособыЦен</name>
+  <synonym>
+    <key>ru</key>
+    <value>Способы выбора цены (MCP)</value>
+  </synonym>
+  <synonym>
+    <key>uk</key>
+    <value>Способи вибору ціни (MCP)</value>
+  </synonym>
+  <useStandardCommands>true</useStandardCommands>
+  <quickChoice>true</quickChoice>
+  <choiceMode>BothWays</choiceMode>
+  <enumValues uuid="06a3db4b-6184-466f-89eb-64d5fd0560da">
+    <name>Минимум</name>
+    <synonym>
+      <key>ru</key>
+      <value>Наименьшая</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Найменша</value>
+    </synonym>
+  </enumValues>
+  <enumValues uuid="76cd40a6-e532-4361-927f-0e9101c774b6">
+    <name>Медиана</name>
+    <synonym>
+      <key>ru</key>
+      <value>Медиана</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Медіана</value>
+    </synonym>
+  </enumValues>
+  <enumValues uuid="a585141a-b121-4ca8-b598-878de3b7bffa">
+    <name>ПорядокСайтов</name>
+    <synonym>
+      <key>ru</key>
+      <value>Первый сайт из списка</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Перший сайт зі списку</value>
+    </synonym>
+  </enumValues>
+</mdclass:Enum>

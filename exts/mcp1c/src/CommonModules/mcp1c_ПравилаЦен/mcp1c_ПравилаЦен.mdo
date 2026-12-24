@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="296c3892-641e-4e2f-af04-91836a4d7f8e">
+  <name>mcp1c_ПравилаЦен</name>
+  <synonym>
+    <key>ru</key>
+    <value>MCP: правила цен конкурентов</value>
+  </synonym>
+  <comment>Чистая логика: схема, инструкции, отбор предложений, выбор цены; покрыта тестами OneScript</comment>
+  <server>true</server>
+  <externalConnection>true</externalConnection>
+  <clientOrdinaryApplication>true</clientOrdinaryApplication>
+</mdclass:CommonModule>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonForm xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="c6ed979f-e865-484e-9fdc-fcbfa48c9eda">
+  <name>mcp1c_ЦеныКонкурентов</name>
+  <synonym>
+    <key>ru</key>
+    <value>Цены конкурентов</value>
+  </synonym>
+  <synonym>
+    <key>uk</key>
+    <value>Ціни конкурентів</value>
+  </synonym>
+  <comment>Поиск цен, предложения магазинов, утверждение и история (п. 9.10 ТЗ)</comment>
+  <usePurposes>PersonalComputer</usePurposes>
+  <useStandardCommands>true</useStandardCommands>
+</mdclass:CommonForm>

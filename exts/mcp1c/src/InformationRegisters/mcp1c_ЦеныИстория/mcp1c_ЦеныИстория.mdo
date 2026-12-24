@@ -1,0 +1,338 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:InformationRegister xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:core="http://g5.1c.ru/v8/dt/mcore" xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="5f942dfe-9b32-4a66-b87e-fc26f8843975">
+  <producedTypes>
+    <selectionType typeId="f17505e1-810a-4480-bd48-9844320b5cf7" valueTypeId="d87710d5-92e1-4d22-a219-6d6354d954ce"/>
+    <listType typeId="a0a56402-d208-430c-9b3f-c284f6cdfbb2" valueTypeId="3fe14da5-5c24-4104-9d48-1f084074d6d1"/>
+    <managerType typeId="4eb5867c-6de8-4169-99ea-fc8b39371f3a" valueTypeId="f4f9dd72-2a68-46e8-82de-470b71a582bc"/>
+    <recordSetType typeId="596883be-7741-4892-936e-368584bfb8df" valueTypeId="ff734d5c-b51b-4a5c-850e-bfa18a4b232b"/>
+    <recordKeyType typeId="41bf64a3-fdc5-4f6c-9d1e-63b4c26381d0" valueTypeId="9245e406-e59c-4636-8045-cc06b0b55638"/>
+    <recordType typeId="d57120fd-0ba5-4213-a3f4-430a6d477454" valueTypeId="d60126c1-d7f9-4c67-8967-88d6d7034b5f"/>
+    <recordManagerType typeId="bdc5b289-6539-41ba-9bda-0aa7e8534ef0" valueTypeId="1f77f9a3-91d7-49ed-9f74-42ee2b4785a8"/>
+  </producedTypes>
+  <name>mcp1c_ЦеныИстория</name>
+  <synonym>
+    <key>ru</key>
+    <value>Цены конкурентов: история (MCP)</value>
+  </synonym>
+  <synonym>
+    <key>uk</key>
+    <value>Ціни конкурентів: історія (MCP)</value>
+  </synonym>
+  <comment>Что нашли при каждом поиске и что из этого утвердили (п. 9.10 ТЗ)</comment>
+  <useStandardCommands>true</useStandardCommands>
+  <editType>InDialog</editType>
+  <dataLockControlMode>Managed</dataLockControlMode>
+  <recordPresentation>
+    <key>ru</key>
+    <value>Поиск цены</value>
+  </recordPresentation>
+  <recordPresentation>
+    <key>uk</key>
+    <value>Пошук ціни</value>
+  </recordPresentation>
+  <listPresentation>
+    <key>ru</key>
+    <value>Цены конкурентов: история</value>
+  </listPresentation>
+  <listPresentation>
+    <key>uk</key>
+    <value>Ціни конкурентів: історія</value>
+  </listPresentation>
+  <resources uuid="758bfdb4-43a7-4a58-93dc-6cb541f4dd09">
+    <name>Цена</name>
+    <synonym>
+      <key>ru</key>
+      <value>Найденная цена</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Знайдена ціна</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>15</precision>
+        <scale>2</scale>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </resources>
+  <resources uuid="778b91ee-0ac8-4cc6-b74f-9c168a83362c">
+    <name>УтвержденнаяЦена</name>
+    <synonym>
+      <key>ru</key>
+      <value>Утвержденная цена</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Затверджена ціна</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>15</precision>
+        <scale>2</scale>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </resources>
+  <attributes uuid="604732b8-e0fa-4c96-bce8-1366225e4211">
+    <name>Валюта</name>
+    <synonym>
+      <key>ru</key>
+      <value>Валюта</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Валюта</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>3</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="63b548f0-9521-4e68-a092-0ecfcc2d0bdc">
+    <name>Сайт</name>
+    <synonym>
+      <key>ru</key>
+      <value>Сайт</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Сайт</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>100</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="5b3db3b4-5995-49e6-80fd-b8b2b0e6e9fa">
+    <name>Минимальная</name>
+    <synonym>
+      <key>ru</key>
+      <value>Наименьшая</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Найменша</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>15</precision>
+        <scale>2</scale>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="689268d8-9761-4b0d-952c-c1edd13200a3">
+    <name>Медиана</name>
+    <synonym>
+      <key>ru</key>
+      <value>Медиана</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Медіана</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>15</precision>
+        <scale>2</scale>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="d75dc1c7-f376-45ca-afc0-5f60f01e9606">
+    <name>Предложений</name>
+    <synonym>
+      <key>ru</key>
+      <value>Предложений</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Пропозицій</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>3</precision>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="5a34eeb3-f55c-4c9a-b3cb-61c64ecc4bf7">
+    <name>НашаЦена</name>
+    <synonym>
+      <key>ru</key>
+      <value>Наша цена</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Наша ціна</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>15</precision>
+        <scale>2</scale>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="9d229338-d1be-43de-b690-4ed72f298961">
+    <name>Утверждена</name>
+    <synonym>
+      <key>ru</key>
+      <value>Утверждена</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Затверджено</value>
+    </synonym>
+    <type>
+      <types>Date</types>
+      <dateQualifiers>
+        <dateFractions>DateTime</dateFractions>
+      </dateQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="4ec8e73e-1775-4791-811a-e739bb98a710">
+    <name>Утвердил</name>
+    <synonym>
+      <key>ru</key>
+      <value>Утвердил</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Затвердив</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>150</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <dimensions uuid="19214460-0071-4c43-9402-e298f730a6a5">
+    <name>Задание</name>
+    <synonym>
+      <key>ru</key>
+      <value>Задание</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Завдання</value>
+    </synonym>
+    <type>
+      <types>CatalogRef.mcp1c_ЗаданияЦен</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+    <master>true</master>
+    <mainFilter>true</mainFilter>
+    <denyIncompleteValues>true</denyIncompleteValues>
+  </dimensions>
+  <dimensions uuid="a25042f3-dc83-4eab-810b-bc8cb5bafc23">
+    <name>Идентификатор</name>
+    <synonym>
+      <key>ru</key>
+      <value>Идентификатор элемента</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Ідентифікатор елемента</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>36</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </dimensions>
+  <dimensions uuid="93212889-12ba-44b4-b291-dc7ee60acf98">
+    <name>Найдено</name>
+    <synonym>
+      <key>ru</key>
+      <value>Найдено</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Знайдено</value>
+    </synonym>
+    <type>
+      <types>Date</types>
+      <dateQualifiers>
+        <dateFractions>DateTime</dateFractions>
+      </dateQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </dimensions>
+</mdclass:InformationRegister>

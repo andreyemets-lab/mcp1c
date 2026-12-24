@@ -23,7 +23,7 @@
   <configurationExtensionCompatibilityMode>8.3.12</configurationExtensionCompatibilityMode>
   <configurationExtensionPurpose>AddOn</configurationExtensionPurpose>
   <scriptVariant>Russian</scriptVariant>
-  <version>1.6.0</version>
+  <version>1.7.0</version>
   <languages uuid="2d8968da-e83c-409b-8523-783a5f15adf1">
     <name>Русский</name>
     <objectBelonging>Adopted</objectBelonging>
@@ -39,6 +39,7 @@
   <roles>Role.mcp1c_Сервис</roles>
   <roles>Role.mcp1c_ЧатAI</roles>
   <roles>Role.mcp1c_Наполнение</roles>
+  <roles>Role.mcp1c_ЦеныКонкурентов</roles>
   <commonModules>CommonModule.mcp1c_OAuth</commonModules>
   <commonModules>CommonModule.mcp1c_АдаптерыAI</commonModules>
   <commonModules>CommonModule.mcp1c_Администрирование</commonModules>
@@ -59,6 +60,7 @@
   <commonModules>CommonModule.mcp1c_Инструменты</commonModules>
   <commonModules>CommonModule.mcp1c_ИнструментыДанных</commonModules>
   <commonModules>CommonModule.mcp1c_ИнструментыОтчетов</commonModules>
+  <commonModules>CommonModule.mcp1c_ИсторияЦен</commonModules>
   <commonModules>CommonModule.mcp1c_ИсходящиеЗапросы</commonModules>
   <commonModules>CommonModule.mcp1c_КонструкторЗапросов</commonModules>
   <commonModules>CommonModule.mcp1c_Контроль</commonModules>
@@ -88,6 +90,7 @@
   <commonModules>CommonModule.mcp1c_ПравилаИзменений</commonModules>
   <commonModules>CommonModule.mcp1c_ПравилаКонтроля</commonModules>
   <commonModules>CommonModule.mcp1c_ПравилаНаполнения</commonModules>
+  <commonModules>CommonModule.mcp1c_ПравилаЦен</commonModules>
   <commonModules>CommonModule.mcp1c_РазметкаЧата</commonModules>
   <commonModules>CommonModule.mcp1c_ТокеныJWT</commonModules>
   <commonModules>CommonModule.mcp1c_ПодписьJWT</commonModules>
@@ -100,11 +103,14 @@
   <commonModules>CommonModule.mcp1c_Сеть</commonModules>
   <commonModules>CommonModule.mcp1c_Служебный</commonModules>
   <commonModules>CommonModule.mcp1c_Статистика</commonModules>
+  <commonModules>CommonModule.mcp1c_СтраницыТоваров</commonModules>
   <commonModules>CommonModule.mcp1c_СхемаJSON</commonModules>
   <commonModules>CommonModule.mcp1c_ТекстыНаполнения</commonModules>
   <commonModules>CommonModule.mcp1c_Телеграм</commonModules>
   <commonModules>CommonModule.mcp1c_ФоноваяПодготовка</commonModules>
   <commonModules>CommonModule.mcp1c_ФорматОбмена</commonModules>
+  <commonModules>CommonModule.mcp1c_ЦеныБазы</commonModules>
+  <commonModules>CommonModule.mcp1c_ЦеныКонкурентов</commonModules>
   <commonModules>CommonModule.mcp1c_ЧувствительныеДанные</commonModules>
   <commonModules>CommonModule.mcp1c_ЧатAI</commonModules>
   <commonModules>CommonModule.mcp1c_ЭлементыСправочников</commonModules>
@@ -125,6 +131,7 @@
   <commonForms>CommonForm.mcp1c_КлючПровайдераAI</commonForms>
   <commonForms>CommonForm.mcp1c_НастройкиКонтроля</commonForms>
   <commonForms>CommonForm.mcp1c_НаполнениеДанных</commonForms>
+  <commonForms>CommonForm.mcp1c_ЦеныКонкурентов</commonForms>
   <catalogs>Catalog.mcp1c_КлиентыOAuth</catalogs>
   <catalogs>Catalog.mcp1c_КлиентыДоступа</catalogs>
   <catalogs>Catalog.mcp1c_ПодключенияOAuth</catalogs>
@@ -135,6 +142,7 @@
   <catalogs>Catalog.mcp1c_ПровайдерыAI</catalogs>
   <catalogs>Catalog.mcp1c_ПолучателиКонтроля</catalogs>
   <catalogs>Catalog.mcp1c_ЗаданияНаполнения</catalogs>
+  <catalogs>Catalog.mcp1c_ЗаданияЦен</catalogs>
   <enums>Enum.mcp1c_ВидыМасок</enums>
   <enums>Enum.mcp1c_ВидыПользовательскихИнструментов</enums>
   <enums>Enum.mcp1c_ВидыСравнения</enums>
@@ -149,6 +157,7 @@
   <enums>Enum.mcp1c_СостоянияОтправкиКонтроля</enums>
   <enums>Enum.mcp1c_СостоянияЭлементов</enums>
   <enums>Enum.mcp1c_ФорматыНаполнения</enums>
+  <enums>Enum.mcp1c_СпособыЦен</enums>
   <informationRegisters>InformationRegister.mcp1c_Блокировки</informationRegisters>
   <informationRegisters>InformationRegister.mcp1c_ЖурналВызовов</informationRegisters>
   <informationRegisters>InformationRegister.mcp1c_ЖурналИзменений</informationRegisters>
@@ -159,4 +168,7 @@
   <informationRegisters>InformationRegister.mcp1c_ОтправкиКонтроля</informationRegisters>
   <informationRegisters>InformationRegister.mcp1c_ОчередьЭлементов</informationRegisters>
   <informationRegisters>InformationRegister.mcp1c_НаполнениеЗначения</informationRegisters>
+  <informationRegisters>InformationRegister.mcp1c_ЦеныЭлементов</informationRegisters>
+  <informationRegisters>InformationRegister.mcp1c_ЦеныПредложения</informationRegisters>
+  <informationRegisters>InformationRegister.mcp1c_ЦеныИстория</informationRegisters>
 </mdclass:Configuration>
