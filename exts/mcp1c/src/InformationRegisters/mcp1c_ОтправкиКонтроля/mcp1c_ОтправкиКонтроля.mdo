@@ -22,6 +22,7 @@
   <useStandardCommands>true</useStandardCommands>
   <editType>InDialog</editType>
   <defaultListForm>InformationRegister.mcp1c_ОтправкиКонтроля.Form.ФормаСписка</defaultListForm>
+  <informationRegisterPeriodicity>Second</informationRegisterPeriodicity>
   <dataLockControlMode>Managed</dataLockControlMode>
   <recordPresentation>
     <key>ru</key>
@@ -232,29 +233,6 @@
     <master>true</master>
     <mainFilter>true</mainFilter>
     <denyIncompleteValues>true</denyIncompleteValues>
-  </dimensions>
-  <dimensions uuid="1e5d2958-55ce-4dd7-95c8-6a0e657a369b">
-    <name>Момент</name>
-    <synonym>
-      <key>ru</key>
-      <value>Момент</value>
-    </synonym>
-    <synonym>
-      <key>uk</key>
-      <value>Момент</value>
-    </synonym>
-    <type>
-      <types>Date</types>
-      <dateQualifiers>
-        <dateFractions>DateTime</dateFractions>
-      </dateQualifiers>
-    </type>
-    <minValue xsi:type="core:UndefinedValue"/>
-    <maxValue xsi:type="core:UndefinedValue"/>
-    <fillValue xsi:type="core:UndefinedValue"/>
-    <fullTextSearch>DontUse</fullTextSearch>
-    <dataHistory>DontUse</dataHistory>
-    <mainFilter>true</mainFilter>
   </dimensions>
   <forms uuid="aa6cf163-dccc-4fb3-ab24-f1f4b53039ce">
     <name>ФормаСписка</name>

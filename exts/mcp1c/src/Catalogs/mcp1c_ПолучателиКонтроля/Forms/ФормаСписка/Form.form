@@ -570,18 +570,27 @@
         <textEdit>true</textEdit>
       </extInfo>
     </items>
-    <commandBarLocation>None</commandBarLocation>
-    <autoCommandBar>
-      <name>СписокКоманднаяПанель</name>
+    <items xsi:type="form:FormField">
+      <name>СписокСсылка</name>
       <id>37</id>
-      <horizontalAlign>Left</horizontalAlign>
-    </autoCommandBar>
-    <searchStringAddition>
-      <name>СписокСтрокаПоиска</name>
-      <id>38</id>
+      <title>
+        <key>ru</key>
+        <value>Посилання</value>
+      </title>
+      <title>
+        <key>uk</key>
+        <value>Посилання</value>
+      </title>
+      <enabled>true</enabled>
+      <userVisible>
+        <common>true</common>
+      </userVisible>
+      <dataPath xsi:type="form:DataPath">
+        <segments>Список.Ref</segments>
+      </dataPath>
       <extendedTooltip>
-        <name>СписокСтрокаПоискаРасширеннаяПодсказка</name>
-        <id>39</id>
+        <name>СписокСсылкаРасширеннаяПодсказка</name>
+        <id>38</id>
         <type>Label</type>
         <autoMaxWidth>true</autoMaxWidth>
         <autoMaxHeight>true</autoMaxHeight>
@@ -590,20 +599,35 @@
         </extInfo>
       </extendedTooltip>
       <contextMenu>
-        <name>СписокСтрокаПоискаКонтекстноеМеню</name>
-        <id>40</id>
+        <name>СписокСсылкаКонтекстноеМеню</name>
+        <id>39</id>
         <autoFill>true</autoFill>
       </contextMenu>
-      <source>Список</source>
-      <extInfo xsi:type="form:SearchStringAdditionExtInfo">
+      <type>InputField</type>
+      <editMode>Enter</editMode>
+      <showInHeader>true</showInHeader>
+      <headerHorizontalAlign>Left</headerHorizontalAlign>
+      <showInFooter>true</showInFooter>
+      <extInfo xsi:type="form:InputFieldExtInfo">
         <autoMaxWidth>true</autoMaxWidth>
+        <autoMaxHeight>true</autoMaxHeight>
+        <wrap>true</wrap>
+        <chooseType>true</chooseType>
+        <typeDomainEnabled>true</typeDomainEnabled>
+        <textEdit>true</textEdit>
       </extInfo>
-    </searchStringAddition>
-    <viewStatusAddition>
-      <name>СписокСостояниеПросмотра</name>
+    </items>
+    <commandBarLocation>None</commandBarLocation>
+    <autoCommandBar>
+      <name>СписокКоманднаяПанель</name>
+      <id>40</id>
+      <horizontalAlign>Left</horizontalAlign>
+    </autoCommandBar>
+    <searchStringAddition>
+      <name>СписокСтрокаПоиска</name>
       <id>41</id>
       <extendedTooltip>
-        <name>СписокСостояниеПросмотраРасширеннаяПодсказка</name>
+        <name>СписокСтрокаПоискаРасширеннаяПодсказка</name>
         <id>42</id>
         <type>Label</type>
         <autoMaxWidth>true</autoMaxWidth>
@@ -613,8 +637,31 @@
         </extInfo>
       </extendedTooltip>
       <contextMenu>
-        <name>СписокСостояниеПросмотраКонтекстноеМеню</name>
+        <name>СписокСтрокаПоискаКонтекстноеМеню</name>
         <id>43</id>
+        <autoFill>true</autoFill>
+      </contextMenu>
+      <source>Список</source>
+      <extInfo xsi:type="form:SearchStringAdditionExtInfo">
+        <autoMaxWidth>true</autoMaxWidth>
+      </extInfo>
+    </searchStringAddition>
+    <viewStatusAddition>
+      <name>СписокСостояниеПросмотра</name>
+      <id>44</id>
+      <extendedTooltip>
+        <name>СписокСостояниеПросмотраРасширеннаяПодсказка</name>
+        <id>45</id>
+        <type>Label</type>
+        <autoMaxWidth>true</autoMaxWidth>
+        <autoMaxHeight>true</autoMaxHeight>
+        <extInfo xsi:type="form:LabelDecorationExtInfo">
+          <horizontalAlign>Left</horizontalAlign>
+        </extInfo>
+      </extendedTooltip>
+      <contextMenu>
+        <name>СписокСостояниеПросмотраКонтекстноеМеню</name>
+        <id>46</id>
         <autoFill>true</autoFill>
       </contextMenu>
       <type>ViewStatusAddition</type>
@@ -625,10 +672,10 @@
     </viewStatusAddition>
     <searchControlAddition>
       <name>СписокУправлениеПоиском</name>
-      <id>44</id>
+      <id>47</id>
       <extendedTooltip>
         <name>СписокУправлениеПоискомРасширеннаяПодсказка</name>
-        <id>45</id>
+        <id>48</id>
         <type>Label</type>
         <autoMaxWidth>true</autoMaxWidth>
         <autoMaxHeight>true</autoMaxHeight>
@@ -638,7 +685,7 @@
       </extendedTooltip>
       <contextMenu>
         <name>СписокУправлениеПоискомКонтекстноеМеню</name>
-        <id>46</id>
+        <id>49</id>
         <autoFill>true</autoFill>
       </contextMenu>
       <type>SearchControlAddition</type>
@@ -649,7 +696,7 @@
     </searchControlAddition>
     <extendedTooltip>
       <name>СписокРасширеннаяПодсказка</name>
-      <id>47</id>
+      <id>50</id>
       <type>Label</type>
       <autoMaxWidth>true</autoMaxWidth>
       <autoMaxHeight>true</autoMaxHeight>
@@ -659,7 +706,7 @@
     </extendedTooltip>
     <contextMenu>
       <name>СписокКонтекстноеМеню</name>
-      <id>48</id>
+      <id>51</id>
       <autoFill>true</autoFill>
     </contextMenu>
     <autoMaxWidth>true</autoMaxWidth>
@@ -696,7 +743,7 @@
     <id>-1</id>
     <items xsi:type="form:Button">
       <name>ФормаНастройки</name>
-      <id>49</id>
+      <id>52</id>
       <visible>true</visible>
       <enabled>true</enabled>
       <userVisible>
@@ -704,7 +751,7 @@
       </userVisible>
       <extendedTooltip>
         <name>ФормаНастройкиРасширеннаяПодсказка</name>
-        <id>50</id>
+        <id>53</id>
         <type>Label</type>
         <autoMaxWidth>true</autoMaxWidth>
         <autoMaxHeight>true</autoMaxHeight>
@@ -721,7 +768,7 @@
     </items>
     <items xsi:type="form:Button">
       <name>ФормаЖурнал</name>
-      <id>51</id>
+      <id>54</id>
       <visible>true</visible>
       <enabled>true</enabled>
       <userVisible>
@@ -729,7 +776,7 @@
       </userVisible>
       <extendedTooltip>
         <name>ФормаЖурналРасширеннаяПодсказка</name>
-        <id>52</id>
+        <id>55</id>
         <type>Label</type>
         <autoMaxWidth>true</autoMaxWidth>
         <autoMaxHeight>true</autoMaxHeight>
@@ -772,6 +819,9 @@
     <edit>
       <common>true</common>
     </edit>
+    <notDefaultUseAlwaysAttributes xsi:type="form:DataPath">
+      <segments>Список.Ref</segments>
+    </notDefaultUseAlwaysAttributes>
     <main>true</main>
     <extInfo xsi:type="form:DynamicListExtInfo">
       <queryText>ВЫБРАТЬ
@@ -784,22 +834,13 @@
 	Получатели.УсловиеОтправки КАК УсловиеОтправки,
 	Получатели.Период КАК Период,
 	Получатели.Клиент КАК Клиент,
-	Последние.Момент КАК ПоследнийОтчет,
+	Отправки.Период КАК ПоследнийОтчет,
 	Отправки.Состояние КАК Состояние,
 	Отправки.Проблем КАК Проблем
 ИЗ
 	Справочник.mcp1c_ПолучателиКонтроля КАК Получатели
-		ЛЕВОЕ СОЕДИНЕНИЕ (ВЫБРАТЬ
-			Отправки.Получатель КАК Получатель,
-			МАКСИМУМ(Отправки.Момент) КАК Момент
-		ИЗ
-			РегистрСведений.mcp1c_ОтправкиКонтроля КАК Отправки
-		СГРУППИРОВАТЬ ПО
-			Отправки.Получатель) КАК Последние
-		ПО Получатели.Ссылка = Последние.Получатель
-		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.mcp1c_ОтправкиКонтроля КАК Отправки
-		ПО (Последние.Получатель = Отправки.Получатель)
-			И (Последние.Момент = Отправки.Момент)</queryText>
+		ЛЕВОЕ СОЕДИНЕНИЕ РегистрСведений.mcp1c_ОтправкиКонтроля.СрезПоследних КАК Отправки
+		ПО Получатели.Ссылка = Отправки.Получатель</queryText>
       <mainTable>Catalog.mcp1c_ПолучателиКонтроля</mainTable>
       <dynamicDataRead>true</dynamicDataRead>
       <autoFillAvailableFields>true</autoFillAvailableFields>

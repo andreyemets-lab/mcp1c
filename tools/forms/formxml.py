@@ -174,7 +174,8 @@ class Col:
 
 
 class Attr:
-    """Form attribute. dynamic_list: dict with query, main_table and optional flags for a DynamicList."""
+    """Form attribute. dynamic_list: dict with query, main_table and optional flags for a DynamicList; its use_always
+    names the fields that the client gets even when the table does not show them ("Ref")."""
 
     def __init__(self, name: str, type: str | Sequence[str] | None = "String", title: str | None = None,
                  columns: Iterable[Col] = (), main: bool = False, saved: bool = False,
@@ -195,6 +196,8 @@ class Attr:
         write_type(x, "valueType", self.type)
         x.common("view")
         x.common("edit")
+        for field in (self.dynamic_list or {}).get("use_always", ()):
+            x.data_path("notDefaultUseAlwaysAttributes", f"{self.name}.{field}")
         x.leaf("main", self.main)
         x.leaf("savedData", self.saved)
         if self.dynamic_list is not None:

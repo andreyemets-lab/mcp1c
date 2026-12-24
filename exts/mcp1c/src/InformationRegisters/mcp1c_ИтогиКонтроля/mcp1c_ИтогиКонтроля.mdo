@@ -21,6 +21,7 @@
   <comment>Найденное проверками на момент отчета: с ним сравнивается следующий отчет получателя (п. 9.8 ТЗ)</comment>
   <useStandardCommands>true</useStandardCommands>
   <editType>InDialog</editType>
+  <informationRegisterPeriodicity>Second</informationRegisterPeriodicity>
   <dataLockControlMode>Managed</dataLockControlMode>
   <recordPresentation>
     <key>ru</key>
@@ -293,29 +294,6 @@
     <master>true</master>
     <mainFilter>true</mainFilter>
     <denyIncompleteValues>true</denyIncompleteValues>
-  </dimensions>
-  <dimensions uuid="4ea46d4c-c2ca-4dc0-9219-19f469186834">
-    <name>Момент</name>
-    <synonym>
-      <key>ru</key>
-      <value>Момент</value>
-    </synonym>
-    <synonym>
-      <key>uk</key>
-      <value>Момент</value>
-    </synonym>
-    <type>
-      <types>Date</types>
-      <dateQualifiers>
-        <dateFractions>DateTime</dateFractions>
-      </dateQualifiers>
-    </type>
-    <minValue xsi:type="core:UndefinedValue"/>
-    <maxValue xsi:type="core:UndefinedValue"/>
-    <fillValue xsi:type="core:UndefinedValue"/>
-    <fullTextSearch>DontUse</fullTextSearch>
-    <dataHistory>DontUse</dataHistory>
-    <mainFilter>true</mainFilter>
   </dimensions>
   <dimensions uuid="4262f1fd-1607-406e-8c71-1aef32677dc9">
     <name>Проверка</name>
