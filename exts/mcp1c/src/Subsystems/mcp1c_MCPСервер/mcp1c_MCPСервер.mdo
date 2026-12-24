@@ -22,6 +22,7 @@
   <content>CommonForm.mcp1c_ЧатAI</content>
   <content>Catalog.mcp1c_ПровайдерыAI</content>
   <content>CommonCommand.mcp1c_КлючПровайдераAI</content>
+  <content>InformationRegister.mcp1c_РасходМоделей</content>
   <content>Catalog.mcp1c_КлиентыДоступа</content>
   <content>Catalog.mcp1c_ПрофилиДоступа</content>
   <content>Catalog.mcp1c_ТокеныДоступа</content>
