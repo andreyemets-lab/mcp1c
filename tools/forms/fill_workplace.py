@@ -108,7 +108,7 @@ FORM = Form(
         Attr("Показывать", "String(20)", title="Показувати"),
         Attr("Список", "DynamicList", dynamic_list={
             "main_table": "InformationRegister.mcp1c_НаполнениеЭлементы",
-            "use_always": ["Идентификатор", "Состояние"]}),
+            "use_always": ["Идентификатор", "Состояние"], "order": ["Представление"]}),
         Attr("Тексты", "ValueTable", columns=[
             Col("Ключ", "String(10)"),
             Col("Название", "String(100)"),

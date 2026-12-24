@@ -97,7 +97,7 @@ class Checker:
     def check_xml_files(self) -> None:
         """Parses every XML file once and checks that identifiers are unique."""
         seen: dict[str, str] = {}
-        for pattern in ("*.mdo", "*.rights", "*.form", "*.cmi", ".project"):
+        for pattern in ("*.mdo", "*.rights", "*.form", "*.cmi", "*.dcss", ".project"):
             for path in sorted(self.project.rglob(pattern)):
                 root = self.parse(path)
                 if root is None:
