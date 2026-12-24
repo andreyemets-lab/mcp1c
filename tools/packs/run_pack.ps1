@@ -59,7 +59,10 @@ foreach ($item in $document.tools) {
             elseif ($p.name -eq 'account') { $value = $Account }
             elseif ($p.default) {
                 $value = $p.default | ConvertFrom-Json
-                if ($value -is [string]) { $value = [string]$value }
+                # Значення з JSON приводяться до свого типу: обгортку PowerShell COM передає як об'єкт.
+                if ($p.types -eq 'Булево') { $value = [bool]$value }
+                elseif ($p.types -eq 'Число') { $value = [double]$value }
+                else { $value = [string]$value }
             }
             [void](Call $query 'УстановитьПараметр' @([string]$p.queryParameter, $value))
         }
