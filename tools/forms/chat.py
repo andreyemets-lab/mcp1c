@@ -31,7 +31,7 @@ FORM = Form(
             group="Horizontal",
         ),
         Label("ДекорацияПредупреждение", "", hstretch=True, color="SpecialTextColor"),
-        Field("Переписка", "Переписка", title_location="None", read_only=True, multiline=True, height=20,
+        Field("Переписка", "Переписка", title_location="None", read_only=True, multiline=True, height=8,
               hstretch=True, vstretch=True),
         Group(
             "ГруппаИзменения",
@@ -44,7 +44,7 @@ FORM = Form(
                 change("Стало", "Стане", 16),
                 change("Источник", "Звідки", 24),
                 change("Состояние", "Стан", 20),
-                height_rows=8,
+                height_rows=5,
                 buttons=[
                     Button("ИзмененияЗаписать", "ЗаписатьИзменения", representation="Text"),
                     Button("ИзмененияОтклонить", "ОтклонитьИзменения"),

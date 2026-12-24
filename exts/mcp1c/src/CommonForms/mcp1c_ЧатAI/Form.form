@@ -252,7 +252,7 @@
     <headerHorizontalAlign>Left</headerHorizontalAlign>
     <showInFooter>true</showInFooter>
     <extInfo xsi:type="form:InputFieldExtInfo">
-      <height>20</height>
+      <height>8</height>
       <autoMaxHeight>true</autoMaxHeight>
       <horizontalStretch>true</horizontalStretch>
       <verticalStretch>true</verticalStretch>
@@ -816,7 +816,7 @@
       </contextMenu>
       <autoMaxWidth>true</autoMaxWidth>
       <autoMaxHeight>true</autoMaxHeight>
-      <heightInTableRows>8</heightInTableRows>
+      <heightInTableRows>5</heightInTableRows>
       <autoMaxRowsCount>true</autoMaxRowsCount>
       <selectionMode>SingleRow</selectionMode>
       <header>true</header>
