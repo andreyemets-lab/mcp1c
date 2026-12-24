@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="d372998f-c77b-473f-8bfc-709631578ef3">
+  <name>mcp1c_ИзмененияДанных</name>
+  <synonym>
+    <key>ru</key>
+    <value>MCP: изменения данных из чата</value>
+  </synonym>
+  <comment>Предложения изменений от модели, запись с правами пользователя после подтверждения, журнал и откат (п. 9.6 ТЗ)</comment>
+  <server>true</server>
+  <externalConnection>true</externalConnection>
+  <clientOrdinaryApplication>true</clientOrdinaryApplication>
+</mdclass:CommonModule>

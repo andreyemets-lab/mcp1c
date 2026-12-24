@@ -3502,11 +3502,341 @@
       </extInfo>
     </items>
     <items xsi:type="form:FormGroup">
-      <name>СтраницаЛимиты</name>
+      <name>СтраницаИзменения</name>
       <id>260</id>
       <items xsi:type="form:Decoration">
-        <name>ДекорацияЛимиты</name>
+        <name>ДекорацияИзменения</name>
         <id>261</id>
+        <title>
+          <key>ru</key>
+          <value>Поля довідників, зміни яких може пропонувати «Чат з AI». Сама модель нічого не записує: користувач бачить таблицю «було - стане», вибирає потрібне й натискає «Записати». Запис іде з його правами і з перевірками конфігурації, попередні значення зберігаються, тож зміни можна відкотити. Порожня таблиця - чат лише читає. Довідник і поля профіль має показувати без маски. MCP-клієнти даних не змінюють ніколи.</value>
+        </title>
+        <title>
+          <key>uk</key>
+          <value>Поля довідників, зміни яких може пропонувати «Чат з AI». Сама модель нічого не записує: користувач бачить таблицю «було - стане», вибирає потрібне й натискає «Записати». Запис іде з його правами і з перевірками конфігурації, попередні значення зберігаються, тож зміни можна відкотити. Порожня таблиця - чат лише читає. Довідник і поля профіль має показувати без маски. MCP-клієнти даних не змінюють ніколи.</value>
+        </title>
+        <visible>true</visible>
+        <enabled>true</enabled>
+        <userVisible>
+          <common>true</common>
+        </userVisible>
+        <extendedTooltip>
+          <name>ДекорацияИзмененияРасширеннаяПодсказка</name>
+          <id>262</id>
+          <type>Label</type>
+          <autoMaxWidth>true</autoMaxWidth>
+          <autoMaxHeight>true</autoMaxHeight>
+          <extInfo xsi:type="form:LabelDecorationExtInfo">
+            <horizontalAlign>Left</horizontalAlign>
+          </extInfo>
+        </extendedTooltip>
+        <contextMenu>
+          <name>ДекорацияИзмененияКонтекстноеМеню</name>
+          <id>263</id>
+          <autoFill>true</autoFill>
+        </contextMenu>
+        <type>Label</type>
+        <autoMaxHeight>true</autoMaxHeight>
+        <horizontalStretch>true</horizontalStretch>
+        <extInfo xsi:type="form:LabelDecorationExtInfo">
+          <horizontalAlign>Left</horizontalAlign>
+        </extInfo>
+      </items>
+      <items xsi:type="form:Table">
+        <name>ИзменяемыеПоля</name>
+        <id>264</id>
+        <visible>true</visible>
+        <enabled>true</enabled>
+        <userVisible>
+          <common>true</common>
+        </userVisible>
+        <dataPath xsi:type="form:DataPath">
+          <segments>Объект.ИзменяемыеПоля</segments>
+        </dataPath>
+        <titleLocation>None</titleLocation>
+        <items xsi:type="form:FormField">
+          <name>ИзменяемыеПоляОбъект</name>
+          <id>265</id>
+          <title>
+            <key>ru</key>
+            <value>Довідник</value>
+          </title>
+          <title>
+            <key>uk</key>
+            <value>Довідник</value>
+          </title>
+          <visible>true</visible>
+          <enabled>true</enabled>
+          <userVisible>
+            <common>true</common>
+          </userVisible>
+          <dataPath xsi:type="form:DataPath">
+            <segments>Объект.ИзменяемыеПоля.Объект</segments>
+          </dataPath>
+          <extendedTooltip>
+            <name>ИзменяемыеПоляОбъектРасширеннаяПодсказка</name>
+            <id>266</id>
+            <type>Label</type>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <extInfo xsi:type="form:LabelDecorationExtInfo">
+              <horizontalAlign>Left</horizontalAlign>
+            </extInfo>
+          </extendedTooltip>
+          <contextMenu>
+            <name>ИзменяемыеПоляОбъектКонтекстноеМеню</name>
+            <id>267</id>
+            <autoFill>true</autoFill>
+          </contextMenu>
+          <type>InputField</type>
+          <editMode>Enter</editMode>
+          <showInHeader>true</showInHeader>
+          <headerHorizontalAlign>Left</headerHorizontalAlign>
+          <showInFooter>true</showInFooter>
+          <extInfo xsi:type="form:InputFieldExtInfo">
+            <handlers>
+              <event>StartChoice</event>
+              <name>ИзменяемыеПоляОбъектНачалоВыбора</name>
+            </handlers>
+            <width>34</width>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <wrap>true</wrap>
+            <choiceButton>true</choiceButton>
+            <chooseType>true</chooseType>
+            <typeDomainEnabled>true</typeDomainEnabled>
+            <textEdit>true</textEdit>
+          </extInfo>
+        </items>
+        <items xsi:type="form:FormField">
+          <name>ИзменяемыеПоляПоле</name>
+          <id>268</id>
+          <title>
+            <key>ru</key>
+            <value>Поле</value>
+          </title>
+          <title>
+            <key>uk</key>
+            <value>Поле</value>
+          </title>
+          <visible>true</visible>
+          <enabled>true</enabled>
+          <userVisible>
+            <common>true</common>
+          </userVisible>
+          <dataPath xsi:type="form:DataPath">
+            <segments>Объект.ИзменяемыеПоля.Поле</segments>
+          </dataPath>
+          <extendedTooltip>
+            <name>ИзменяемыеПоляПолеРасширеннаяПодсказка</name>
+            <id>269</id>
+            <type>Label</type>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <extInfo xsi:type="form:LabelDecorationExtInfo">
+              <horizontalAlign>Left</horizontalAlign>
+            </extInfo>
+          </extendedTooltip>
+          <contextMenu>
+            <name>ИзменяемыеПоляПолеКонтекстноеМеню</name>
+            <id>270</id>
+            <autoFill>true</autoFill>
+          </contextMenu>
+          <type>InputField</type>
+          <editMode>Enter</editMode>
+          <showInHeader>true</showInHeader>
+          <headerHorizontalAlign>Left</headerHorizontalAlign>
+          <showInFooter>true</showInFooter>
+          <extInfo xsi:type="form:InputFieldExtInfo">
+            <handlers>
+              <event>StartChoice</event>
+              <name>ИзменяемыеПоляПолеНачалоВыбора</name>
+            </handlers>
+            <width>30</width>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <wrap>true</wrap>
+            <choiceButton>true</choiceButton>
+            <chooseType>true</chooseType>
+            <typeDomainEnabled>true</typeDomainEnabled>
+            <textEdit>true</textEdit>
+          </extInfo>
+        </items>
+        <autoCommandBar>
+          <name>ИзменяемыеПоляКоманднаяПанель</name>
+          <id>271</id>
+          <items xsi:type="form:Button">
+            <name>ИзменяемыеПоляПодобрать</name>
+            <id>272</id>
+            <visible>true</visible>
+            <enabled>true</enabled>
+            <userVisible>
+              <common>true</common>
+            </userVisible>
+            <extendedTooltip>
+              <name>ИзменяемыеПоляПодобратьРасширеннаяПодсказка</name>
+              <id>273</id>
+              <type>Label</type>
+              <autoMaxWidth>true</autoMaxWidth>
+              <autoMaxHeight>true</autoMaxHeight>
+              <extInfo xsi:type="form:LabelDecorationExtInfo">
+                <horizontalAlign>Left</horizontalAlign>
+              </extInfo>
+            </extendedTooltip>
+            <commandName>Form.Command.ПодобратьИзменяемыеПоля</commandName>
+            <representation>Auto</representation>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <placementArea>UserCmds</placementArea>
+            <representationInContextMenu>Auto</representationInContextMenu>
+          </items>
+          <horizontalAlign>Left</horizontalAlign>
+          <autoFill>true</autoFill>
+        </autoCommandBar>
+        <searchStringAddition>
+          <name>ИзменяемыеПоляСтрокаПоиска</name>
+          <id>274</id>
+          <extendedTooltip>
+            <name>ИзменяемыеПоляСтрокаПоискаРасширеннаяПодсказка</name>
+            <id>275</id>
+            <type>Label</type>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <extInfo xsi:type="form:LabelDecorationExtInfo">
+              <horizontalAlign>Left</horizontalAlign>
+            </extInfo>
+          </extendedTooltip>
+          <contextMenu>
+            <name>ИзменяемыеПоляСтрокаПоискаКонтекстноеМеню</name>
+            <id>276</id>
+            <autoFill>true</autoFill>
+          </contextMenu>
+          <source>ИзменяемыеПоля</source>
+          <extInfo xsi:type="form:SearchStringAdditionExtInfo">
+            <autoMaxWidth>true</autoMaxWidth>
+          </extInfo>
+        </searchStringAddition>
+        <viewStatusAddition>
+          <name>ИзменяемыеПоляСостояниеПросмотра</name>
+          <id>277</id>
+          <extendedTooltip>
+            <name>ИзменяемыеПоляСостояниеПросмотраРасширеннаяПодсказка</name>
+            <id>278</id>
+            <type>Label</type>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <extInfo xsi:type="form:LabelDecorationExtInfo">
+              <horizontalAlign>Left</horizontalAlign>
+            </extInfo>
+          </extendedTooltip>
+          <contextMenu>
+            <name>ИзменяемыеПоляСостояниеПросмотраКонтекстноеМеню</name>
+            <id>279</id>
+            <autoFill>true</autoFill>
+          </contextMenu>
+          <type>ViewStatusAddition</type>
+          <source>ИзменяемыеПоля</source>
+          <extInfo xsi:type="form:ViewStatusAdditionExtInfo">
+            <autoMaxWidth>true</autoMaxWidth>
+          </extInfo>
+        </viewStatusAddition>
+        <searchControlAddition>
+          <name>ИзменяемыеПоляУправлениеПоиском</name>
+          <id>280</id>
+          <extendedTooltip>
+            <name>ИзменяемыеПоляУправлениеПоискомРасширеннаяПодсказка</name>
+            <id>281</id>
+            <type>Label</type>
+            <autoMaxWidth>true</autoMaxWidth>
+            <autoMaxHeight>true</autoMaxHeight>
+            <extInfo xsi:type="form:LabelDecorationExtInfo">
+              <horizontalAlign>Left</horizontalAlign>
+            </extInfo>
+          </extendedTooltip>
+          <contextMenu>
+            <name>ИзменяемыеПоляУправлениеПоискомКонтекстноеМеню</name>
+            <id>282</id>
+            <autoFill>true</autoFill>
+          </contextMenu>
+          <type>SearchControlAddition</type>
+          <source>ИзменяемыеПоля</source>
+          <extInfo xsi:type="form:SearchControlAdditionExtInfo">
+            <autoMaxWidth>true</autoMaxWidth>
+          </extInfo>
+        </searchControlAddition>
+        <extendedTooltip>
+          <name>ИзменяемыеПоляРасширеннаяПодсказка</name>
+          <id>283</id>
+          <type>Label</type>
+          <autoMaxWidth>true</autoMaxWidth>
+          <autoMaxHeight>true</autoMaxHeight>
+          <extInfo xsi:type="form:LabelDecorationExtInfo">
+            <horizontalAlign>Left</horizontalAlign>
+          </extInfo>
+        </extendedTooltip>
+        <contextMenu>
+          <name>ИзменяемыеПоляКонтекстноеМеню</name>
+          <id>284</id>
+          <autoFill>true</autoFill>
+        </contextMenu>
+        <changeRowSet>true</changeRowSet>
+        <changeRowOrder>true</changeRowOrder>
+        <autoMaxWidth>true</autoMaxWidth>
+        <autoMaxHeight>true</autoMaxHeight>
+        <heightInTableRows>12</heightInTableRows>
+        <autoMaxRowsCount>true</autoMaxRowsCount>
+        <selectionMode>SingleRow</selectionMode>
+        <header>true</header>
+        <headerHeight>1</headerHeight>
+        <footerHeight>1</footerHeight>
+        <horizontalScrollBar>AutoUse</horizontalScrollBar>
+        <verticalScrollBar>AutoUse</verticalScrollBar>
+        <horizontalLines>true</horizontalLines>
+        <verticalLines>true</verticalLines>
+        <searchOnInput>Auto</searchOnInput>
+        <initialListView>Auto</initialListView>
+        <horizontalStretch>true</horizontalStretch>
+        <verticalStretch>true</verticalStretch>
+        <searchStringLocation>None</searchStringLocation>
+        <viewStatusLocation>None</viewStatusLocation>
+        <searchControlLocation>None</searchControlLocation>
+        <rowFilter xsi:type="core:UndefinedValue"/>
+      </items>
+      <visible>true</visible>
+      <enabled>true</enabled>
+      <userVisible>
+        <common>true</common>
+      </userVisible>
+      <title>
+        <key>ru</key>
+        <value>Зміни з чату</value>
+      </title>
+      <title>
+        <key>uk</key>
+        <value>Зміни з чату</value>
+      </title>
+      <extendedTooltip>
+        <name>СтраницаИзмененияРасширеннаяПодсказка</name>
+        <id>285</id>
+        <type>Label</type>
+        <autoMaxWidth>true</autoMaxWidth>
+        <autoMaxHeight>true</autoMaxHeight>
+        <extInfo xsi:type="form:LabelDecorationExtInfo">
+          <horizontalAlign>Left</horizontalAlign>
+        </extInfo>
+      </extendedTooltip>
+      <type>Page</type>
+      <extInfo xsi:type="form:PageGroupExtInfo">
+        <group>Vertical</group>
+        <showTitle>true</showTitle>
+      </extInfo>
+    </items>
+    <items xsi:type="form:FormGroup">
+      <name>СтраницаЛимиты</name>
+      <id>286</id>
+      <items xsi:type="form:Decoration">
+        <name>ДекорацияЛимиты</name>
+        <id>287</id>
         <title>
           <key>ru</key>
           <value>0 - значення за замовчуванням; ліміти клієнта можуть лише зменшити ліміти профілю.</value>
@@ -3522,7 +3852,7 @@
         </userVisible>
         <extendedTooltip>
           <name>ДекорацияЛимитыРасширеннаяПодсказка</name>
-          <id>262</id>
+          <id>288</id>
           <type>Label</type>
           <autoMaxWidth>true</autoMaxWidth>
           <autoMaxHeight>true</autoMaxHeight>
@@ -3532,7 +3862,7 @@
         </extendedTooltip>
         <contextMenu>
           <name>ДекорацияЛимитыКонтекстноеМеню</name>
-          <id>263</id>
+          <id>289</id>
           <autoFill>true</autoFill>
         </contextMenu>
         <type>Label</type>
@@ -3544,10 +3874,10 @@
       </items>
       <items xsi:type="form:FormGroup">
         <name>ГруппаЛимитСтрок</name>
-        <id>264</id>
+        <id>290</id>
         <items xsi:type="form:FormField">
           <name>ЛимитСтрок</name>
-          <id>265</id>
+          <id>291</id>
           <title>
             <key>ru</key>
             <value>Рядків за виклик</value>
@@ -3566,7 +3896,7 @@
           </dataPath>
           <extendedTooltip>
             <name>ЛимитСтрокРасширеннаяПодсказка</name>
-            <id>266</id>
+            <id>292</id>
             <type>Label</type>
             <autoMaxWidth>true</autoMaxWidth>
             <autoMaxHeight>true</autoMaxHeight>
@@ -3576,7 +3906,7 @@
           </extendedTooltip>
           <contextMenu>
             <name>ЛимитСтрокКонтекстноеМеню</name>
-            <id>267</id>
+            <id>293</id>
             <autoFill>true</autoFill>
           </contextMenu>
           <type>InputField</type>
@@ -3600,7 +3930,7 @@
         </items>
         <items xsi:type="form:Decoration">
           <name>ПодсказкаЛимитСтрок</name>
-          <id>268</id>
+          <id>294</id>
           <title>
             <key>ru</key>
             <value></value>
@@ -3616,7 +3946,7 @@
           </userVisible>
           <extendedTooltip>
             <name>ПодсказкаЛимитСтрокРасширеннаяПодсказка</name>
-            <id>269</id>
+            <id>295</id>
             <type>Label</type>
             <autoMaxWidth>true</autoMaxWidth>
             <autoMaxHeight>true</autoMaxHeight>
@@ -3626,7 +3956,7 @@
           </extendedTooltip>
           <contextMenu>
             <name>ПодсказкаЛимитСтрокКонтекстноеМеню</name>
-            <id>270</id>
+            <id>296</id>
             <autoFill>true</autoFill>
           </contextMenu>
           <type>Label</type>
@@ -3643,7 +3973,7 @@
         </userVisible>
         <extendedTooltip>
           <name>ГруппаЛимитСтрокРасширеннаяПодсказка</name>
-          <id>271</id>
+          <id>297</id>
           <type>Label</type>
           <autoMaxWidth>true</autoMaxWidth>
           <autoMaxHeight>true</autoMaxHeight>
@@ -3663,10 +3993,10 @@
       </items>
       <items xsi:type="form:FormGroup">
         <name>ГруппаВызововВМинуту</name>
-        <id>272</id>
+        <id>298</id>
         <items xsi:type="form:FormField">
           <name>ВызововВМинуту</name>
-          <id>273</id>
+          <id>299</id>
           <title>
             <key>ru</key>
             <value>Викликів за хвилину</value>
@@ -3685,7 +4015,7 @@
           </dataPath>
           <extendedTooltip>
             <name>ВызововВМинутуРасширеннаяПодсказка</name>
-            <id>274</id>
+            <id>300</id>
             <type>Label</type>
             <autoMaxWidth>true</autoMaxWidth>
             <autoMaxHeight>true</autoMaxHeight>
@@ -3695,7 +4025,7 @@
           </extendedTooltip>
           <contextMenu>
             <name>ВызововВМинутуКонтекстноеМеню</name>
-            <id>275</id>
+            <id>301</id>
             <autoFill>true</autoFill>
           </contextMenu>
           <type>InputField</type>
@@ -3719,7 +4049,7 @@
         </items>
         <items xsi:type="form:Decoration">
           <name>ПодсказкаВызововВМинуту</name>
-          <id>276</id>
+          <id>302</id>
           <title>
             <key>ru</key>
             <value></value>
@@ -3735,7 +4065,7 @@
           </userVisible>
           <extendedTooltip>
             <name>ПодсказкаВызововВМинутуРасширеннаяПодсказка</name>
-            <id>277</id>
+            <id>303</id>
             <type>Label</type>
             <autoMaxWidth>true</autoMaxWidth>
             <autoMaxHeight>true</autoMaxHeight>
@@ -3745,7 +4075,7 @@
           </extendedTooltip>
           <contextMenu>
             <name>ПодсказкаВызововВМинутуКонтекстноеМеню</name>
-            <id>278</id>
+            <id>304</id>
             <autoFill>true</autoFill>
           </contextMenu>
           <type>Label</type>
@@ -3762,7 +4092,7 @@
         </userVisible>
         <extendedTooltip>
           <name>ГруппаВызововВМинутуРасширеннаяПодсказка</name>
-          <id>279</id>
+          <id>305</id>
           <type>Label</type>
           <autoMaxWidth>true</autoMaxWidth>
           <autoMaxHeight>true</autoMaxHeight>
@@ -3782,10 +4112,10 @@
       </items>
       <items xsi:type="form:FormGroup">
         <name>ГруппаСтрокВСутки</name>
-        <id>280</id>
+        <id>306</id>
         <items xsi:type="form:FormField">
           <name>СтрокВСутки</name>
-          <id>281</id>
+          <id>307</id>
           <title>
             <key>ru</key>
             <value>Рядків за добу</value>
@@ -3804,7 +4134,7 @@
           </dataPath>
           <extendedTooltip>
             <name>СтрокВСуткиРасширеннаяПодсказка</name>
-            <id>282</id>
+            <id>308</id>
             <type>Label</type>
             <autoMaxWidth>true</autoMaxWidth>
             <autoMaxHeight>true</autoMaxHeight>
@@ -3814,7 +4144,7 @@
           </extendedTooltip>
           <contextMenu>
             <name>СтрокВСуткиКонтекстноеМеню</name>
-            <id>283</id>
+            <id>309</id>
             <autoFill>true</autoFill>
           </contextMenu>
           <type>InputField</type>
@@ -3838,7 +4168,7 @@
         </items>
         <items xsi:type="form:Decoration">
           <name>ПодсказкаСтрокВСутки</name>
-          <id>284</id>
+          <id>310</id>
           <title>
             <key>ru</key>
             <value></value>
@@ -3854,7 +4184,7 @@
           </userVisible>
           <extendedTooltip>
             <name>ПодсказкаСтрокВСуткиРасширеннаяПодсказка</name>
-            <id>285</id>
+            <id>311</id>
             <type>Label</type>
             <autoMaxWidth>true</autoMaxWidth>
             <autoMaxHeight>true</autoMaxHeight>
@@ -3864,7 +4194,7 @@
           </extendedTooltip>
           <contextMenu>
             <name>ПодсказкаСтрокВСуткиКонтекстноеМеню</name>
-            <id>286</id>
+            <id>312</id>
             <autoFill>true</autoFill>
           </contextMenu>
           <type>Label</type>
@@ -3881,7 +4211,7 @@
         </userVisible>
         <extendedTooltip>
           <name>ГруппаСтрокВСуткиРасширеннаяПодсказка</name>
-          <id>287</id>
+          <id>313</id>
           <type>Label</type>
           <autoMaxWidth>true</autoMaxWidth>
           <autoMaxHeight>true</autoMaxHeight>
@@ -3901,10 +4231,10 @@
       </items>
       <items xsi:type="form:FormGroup">
         <name>ГруппаГлубинаПериодаДней</name>
-        <id>288</id>
+        <id>314</id>
         <items xsi:type="form:FormField">
           <name>ГлубинаПериодаДней</name>
-          <id>289</id>
+          <id>315</id>
           <title>
             <key>ru</key>
             <value>Глибина періоду, днів</value>
@@ -3923,7 +4253,7 @@
           </dataPath>
           <extendedTooltip>
             <name>ГлубинаПериодаДнейРасширеннаяПодсказка</name>
-            <id>290</id>
+            <id>316</id>
             <type>Label</type>
             <autoMaxWidth>true</autoMaxWidth>
             <autoMaxHeight>true</autoMaxHeight>
@@ -3933,7 +4263,7 @@
           </extendedTooltip>
           <contextMenu>
             <name>ГлубинаПериодаДнейКонтекстноеМеню</name>
-            <id>291</id>
+            <id>317</id>
             <autoFill>true</autoFill>
           </contextMenu>
           <type>InputField</type>
@@ -3957,7 +4287,7 @@
         </items>
         <items xsi:type="form:Decoration">
           <name>ПодсказкаГлубинаПериодаДней</name>
-          <id>292</id>
+          <id>318</id>
           <title>
             <key>ru</key>
             <value></value>
@@ -3973,7 +4303,7 @@
           </userVisible>
           <extendedTooltip>
             <name>ПодсказкаГлубинаПериодаДнейРасширеннаяПодсказка</name>
-            <id>293</id>
+            <id>319</id>
             <type>Label</type>
             <autoMaxWidth>true</autoMaxWidth>
             <autoMaxHeight>true</autoMaxHeight>
@@ -3983,7 +4313,7 @@
           </extendedTooltip>
           <contextMenu>
             <name>ПодсказкаГлубинаПериодаДнейКонтекстноеМеню</name>
-            <id>294</id>
+            <id>320</id>
             <autoFill>true</autoFill>
           </contextMenu>
           <type>Label</type>
@@ -4000,7 +4330,7 @@
         </userVisible>
         <extendedTooltip>
           <name>ГруппаГлубинаПериодаДнейРасширеннаяПодсказка</name>
-          <id>295</id>
+          <id>321</id>
           <type>Label</type>
           <autoMaxWidth>true</autoMaxWidth>
           <autoMaxHeight>true</autoMaxHeight>
@@ -4020,10 +4350,10 @@
       </items>
       <items xsi:type="form:FormGroup">
         <name>ГруппаРазмерОтветаКБ</name>
-        <id>296</id>
+        <id>322</id>
         <items xsi:type="form:FormField">
           <name>РазмерОтветаКБ</name>
-          <id>297</id>
+          <id>323</id>
           <title>
             <key>ru</key>
             <value>Розмір відповіді, КБ</value>
@@ -4042,7 +4372,7 @@
           </dataPath>
           <extendedTooltip>
             <name>РазмерОтветаКБРасширеннаяПодсказка</name>
-            <id>298</id>
+            <id>324</id>
             <type>Label</type>
             <autoMaxWidth>true</autoMaxWidth>
             <autoMaxHeight>true</autoMaxHeight>
@@ -4052,7 +4382,7 @@
           </extendedTooltip>
           <contextMenu>
             <name>РазмерОтветаКБКонтекстноеМеню</name>
-            <id>299</id>
+            <id>325</id>
             <autoFill>true</autoFill>
           </contextMenu>
           <type>InputField</type>
@@ -4076,7 +4406,7 @@
         </items>
         <items xsi:type="form:Decoration">
           <name>ПодсказкаРазмерОтветаКБ</name>
-          <id>300</id>
+          <id>326</id>
           <title>
             <key>ru</key>
             <value></value>
@@ -4092,7 +4422,7 @@
           </userVisible>
           <extendedTooltip>
             <name>ПодсказкаРазмерОтветаКБРасширеннаяПодсказка</name>
-            <id>301</id>
+            <id>327</id>
             <type>Label</type>
             <autoMaxWidth>true</autoMaxWidth>
             <autoMaxHeight>true</autoMaxHeight>
@@ -4102,7 +4432,7 @@
           </extendedTooltip>
           <contextMenu>
             <name>ПодсказкаРазмерОтветаКБКонтекстноеМеню</name>
-            <id>302</id>
+            <id>328</id>
             <autoFill>true</autoFill>
           </contextMenu>
           <type>Label</type>
@@ -4119,7 +4449,7 @@
         </userVisible>
         <extendedTooltip>
           <name>ГруппаРазмерОтветаКБРасширеннаяПодсказка</name>
-          <id>303</id>
+          <id>329</id>
           <type>Label</type>
           <autoMaxWidth>true</autoMaxWidth>
           <autoMaxHeight>true</autoMaxHeight>
@@ -4139,10 +4469,10 @@
       </items>
       <items xsi:type="form:FormGroup">
         <name>ГруппаГлубинаРазыменования</name>
-        <id>304</id>
+        <id>330</id>
         <items xsi:type="form:FormField">
           <name>ГлубинаРазыменования</name>
-          <id>305</id>
+          <id>331</id>
           <title>
             <key>ru</key>
             <value>Глибина розіменування</value>
@@ -4161,7 +4491,7 @@
           </dataPath>
           <extendedTooltip>
             <name>ГлубинаРазыменованияРасширеннаяПодсказка</name>
-            <id>306</id>
+            <id>332</id>
             <type>Label</type>
             <autoMaxWidth>true</autoMaxWidth>
             <autoMaxHeight>true</autoMaxHeight>
@@ -4171,7 +4501,7 @@
           </extendedTooltip>
           <contextMenu>
             <name>ГлубинаРазыменованияКонтекстноеМеню</name>
-            <id>307</id>
+            <id>333</id>
             <autoFill>true</autoFill>
           </contextMenu>
           <type>InputField</type>
@@ -4195,7 +4525,7 @@
         </items>
         <items xsi:type="form:Decoration">
           <name>ПодсказкаГлубинаРазыменования</name>
-          <id>308</id>
+          <id>334</id>
           <title>
             <key>ru</key>
             <value></value>
@@ -4211,7 +4541,7 @@
           </userVisible>
           <extendedTooltip>
             <name>ПодсказкаГлубинаРазыменованияРасширеннаяПодсказка</name>
-            <id>309</id>
+            <id>335</id>
             <type>Label</type>
             <autoMaxWidth>true</autoMaxWidth>
             <autoMaxHeight>true</autoMaxHeight>
@@ -4221,7 +4551,7 @@
           </extendedTooltip>
           <contextMenu>
             <name>ПодсказкаГлубинаРазыменованияКонтекстноеМеню</name>
-            <id>310</id>
+            <id>336</id>
             <autoFill>true</autoFill>
           </contextMenu>
           <type>Label</type>
@@ -4238,7 +4568,7 @@
         </userVisible>
         <extendedTooltip>
           <name>ГруппаГлубинаРазыменованияРасширеннаяПодсказка</name>
-          <id>311</id>
+          <id>337</id>
           <type>Label</type>
           <autoMaxWidth>true</autoMaxWidth>
           <autoMaxHeight>true</autoMaxHeight>
@@ -4258,7 +4588,7 @@
       </items>
       <items xsi:type="form:FormField">
         <name>РазрешитьПомеченныеНаУдаление</name>
-        <id>312</id>
+        <id>338</id>
         <visible>true</visible>
         <enabled>true</enabled>
         <userVisible>
@@ -4270,7 +4600,7 @@
         <titleLocation>Right</titleLocation>
         <extendedTooltip>
           <name>РазрешитьПомеченныеНаУдалениеРасширеннаяПодсказка</name>
-          <id>313</id>
+          <id>339</id>
           <type>Label</type>
           <autoMaxWidth>true</autoMaxWidth>
           <autoMaxHeight>true</autoMaxHeight>
@@ -4280,7 +4610,7 @@
         </extendedTooltip>
         <contextMenu>
           <name>РазрешитьПомеченныеНаУдалениеКонтекстноеМеню</name>
-          <id>314</id>
+          <id>340</id>
           <autoFill>true</autoFill>
         </contextMenu>
         <type>CheckBoxField</type>
@@ -4305,7 +4635,7 @@
       </title>
       <extendedTooltip>
         <name>СтраницаЛимитыРасширеннаяПодсказка</name>
-        <id>315</id>
+        <id>341</id>
         <type>Label</type>
         <autoMaxWidth>true</autoMaxWidth>
         <autoMaxHeight>true</autoMaxHeight>
@@ -4326,7 +4656,7 @@
     </userVisible>
     <extendedTooltip>
       <name>СтраницыРасширеннаяПодсказка</name>
-      <id>316</id>
+      <id>342</id>
       <type>Label</type>
       <autoMaxWidth>true</autoMaxWidth>
       <autoMaxHeight>true</autoMaxHeight>
@@ -4953,6 +5283,35 @@
     <action xsi:type="form:FormCommandHandlerContainer">
       <handler>
         <name>ОбновитьДерево</name>
+      </handler>
+    </action>
+    <currentRowUse>DontUse</currentRowUse>
+  </formCommands>
+  <formCommands>
+    <name>ПодобратьИзменяемыеПоля</name>
+    <title>
+      <key>ru</key>
+      <value>Підібрати поля</value>
+    </title>
+    <title>
+      <key>uk</key>
+      <value>Підібрати поля</value>
+    </title>
+    <id>3</id>
+    <toolTip>
+      <key>ru</key>
+      <value>Вибрати довідник і позначити поля, зміни яких може пропонувати чат</value>
+    </toolTip>
+    <toolTip>
+      <key>uk</key>
+      <value>Вибрати довідник і позначити поля, зміни яких може пропонувати чат</value>
+    </toolTip>
+    <use>
+      <common>true</common>
+    </use>
+    <action xsi:type="form:FormCommandHandlerContainer">
+      <handler>
+        <name>ПодобратьИзменяемыеПоля</name>
       </handler>
     </action>
     <currentRowUse>DontUse</currentRowUse>

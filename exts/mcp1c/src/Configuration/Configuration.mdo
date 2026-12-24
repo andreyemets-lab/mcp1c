@@ -53,6 +53,7 @@
   <commonModules>CommonModule.mcp1c_ЗадачиMCP</commonModules>
   <commonModules>CommonModule.mcp1c_ЗапросыДанных</commonModules>
   <commonModules>CommonModule.mcp1c_Значения</commonModules>
+  <commonModules>CommonModule.mcp1c_ИзмененияДанных</commonModules>
   <commonModules>CommonModule.mcp1c_Инструменты</commonModules>
   <commonModules>CommonModule.mcp1c_ИнструментыДанных</commonModules>
   <commonModules>CommonModule.mcp1c_ИнструментыОтчетов</commonModules>
@@ -76,6 +77,7 @@
   <commonModules>CommonModule.mcp1c_ПравилаOAuth</commonModules>
   <commonModules>CommonModule.mcp1c_ПравилаДоступа</commonModules>
   <commonModules>CommonModule.mcp1c_ПравилаЗадач</commonModules>
+  <commonModules>CommonModule.mcp1c_ПравилаИзменений</commonModules>
   <commonModules>CommonModule.mcp1c_ТокеныJWT</commonModules>
   <commonModules>CommonModule.mcp1c_ПодписьJWT</commonModules>
   <commonModules>CommonModule.mcp1c_ПроверкаЗапросов</commonModules>
@@ -125,6 +127,7 @@
   <enums>Enum.mcp1c_ВидыПровайдеровAI</enums>
   <informationRegisters>InformationRegister.mcp1c_Блокировки</informationRegisters>
   <informationRegisters>InformationRegister.mcp1c_ЖурналВызовов</informationRegisters>
+  <informationRegisters>InformationRegister.mcp1c_ЖурналИзменений</informationRegisters>
   <informationRegisters>InformationRegister.mcp1c_Задачи</informationRegisters>
   <informationRegisters>InformationRegister.mcp1c_НастройкиСервера</informationRegisters>
   <informationRegisters>InformationRegister.mcp1c_РасходМоделей</informationRegisters>

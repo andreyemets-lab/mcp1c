@@ -31,6 +31,7 @@
   <content>Catalog.mcp1c_Промпты</content>
   <content>Catalog.mcp1c_ПользовательскиеИнструменты</content>
   <content>InformationRegister.mcp1c_ЖурналВызовов</content>
+  <content>InformationRegister.mcp1c_ЖурналИзменений</content>
   <content>InformationRegister.mcp1c_Блокировки</content>
   <content>CommonCommand.mcp1c_ЧувствительныеПоля</content>
   <content>CommonCommand.mcp1c_ВыгрузитьНастройки</content>
