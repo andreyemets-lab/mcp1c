@@ -9,7 +9,6 @@ def column(name: str, title: str, width: int, type: str = "InputField") -> Field
 
 
 FORM = Form(
-    events={"OnCreateAtServer": "ПриСозданииНаСервере"},
     items=[
         Table(
             "Список", "Список",
@@ -28,6 +27,8 @@ FORM = Form(
     ],
     attributes=[
         Attr("Список", "DynamicList", main=True, dynamic_list={
-            "main_table": "InformationRegister.mcp1c_ЖурналИзменений"}),
+            "main_table": "InformationRegister.mcp1c_ЖурналИзменений",
+            # Останні зміни згори, всередині пакета - як у таблиці чату.
+            "order": ["Момент desc", "НомерИзменения"]}),
     ],
 )

@@ -209,7 +209,7 @@ FORM = Form(
             Col("Автор", "String(100)"),
         ]),
         Attr("Журнал", "DynamicList", dynamic_list={
-            "query": JOURNAL_QUERY, "main_table": "InformationRegister.mcp1c_ЖурналВызовов"}),
+            "query": JOURNAL_QUERY, "main_table": "InformationRegister.mcp1c_ЖурналВызовов", "order": ["Момент desc"]}),
     ],
     commands=[
         Command("ВыпуститьТокен", "Видати токен...", "Видати клієнту новий токен: термін, область, фрагменти "

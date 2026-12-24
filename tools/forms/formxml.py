@@ -175,7 +175,8 @@ class Col:
 
 class Attr:
     """Form attribute. dynamic_list: dict with query, main_table and optional flags for a DynamicList; its use_always
-    names the fields that the client gets even when the table does not show them ("Ref")."""
+    names the fields that the client gets even when the table does not show them ("Ref"), order - the fields of the
+    default sorting ("Момент desc")."""
 
     def __init__(self, name: str, type: str | Sequence[str] | None = "String", title: str | None = None,
                  columns: Iterable[Col] = (), main: bool = False, saved: bool = False,
@@ -215,6 +216,31 @@ class Attr:
         for number, column in enumerate(self.columns, start=1):
             column.write(x, number)
         x.close("attributes")
+
+
+def list_settings(order: Sequence[str]) -> str:
+    """ListSettings.dcss of a dynamic list with the default sorting; the identifiers of the user settings are the ones
+    that the platform gives to every dynamic list."""
+    lines = ['<?xml version="1.0" encoding="UTF-8"?>',
+             '<Settings xmlns="http://v8.1c.ru/8.1/data-composition-system/settings" '
+             'xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xs="http://www.w3.org/2001/XMLSchema" '
+             'xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" '
+             'xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" '
+             'xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" '
+             'xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core">']
+    items = []
+    for field in order:
+        name, _, direction = field.partition(" ")
+        items += ['\t\t<item xsi:type="OrderItemField">', f"\t\t\t<field>{name}</field>",
+                  f"\t\t\t<orderType>{'Desc' if direction == 'desc' else 'Asc'}</orderType>", "\t\t</item>"]
+    for tag, content, ident in (("filter", [], "dfcece9d-5077-440b-b6b3-45a5cb4538eb"),
+                                ("order", items, "88619765-ccb3-46c6-ac52-38e9c992ebd4"),
+                                ("conditionalAppearance", [], "b75fecce-942b-4aed-abc9-e6a02e460fb3")):
+        lines += [f"\t<{tag}>", *content, "\t\t<viewMode>Normal</viewMode>",
+                  f"\t\t<userSettingID>{ident}</userSettingID>", f"\t</{tag}>"]
+    lines += ["\t<itemsViewMode>Normal</itemsViewMode>",
+              "\t<itemsUserSettingID>911b6018-f537-43e8-a417-da56b22f9aec</itemsUserSettingID>", "</Settings>", ""]
+    return "\r\n".join(lines)
 
 
 class Param:
@@ -874,6 +900,12 @@ class Form:
             names.extend(item.handlers())
         names.extend(command.handler for command in self.commands)
         return names
+
+    def list_settings(self) -> dict[str, str]:
+        """Files with the default sorting of dynamic lists, relative to the form folder, as EDT keeps them. The order is
+        not set in the form module: user settings, which the platform creates before it, would override it."""
+        return {f"Attributes/{attr.name}/ExtInfo/ListSettings.dcss": list_settings(attr.dynamic_list["order"])
+                for attr in self.attributes if attr.dynamic_list and attr.dynamic_list.get("order")}
 
     def validate(self) -> None:
         names = [item.name for item in self.all_items()]
