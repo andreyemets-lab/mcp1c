@@ -32,8 +32,8 @@ FORM = Form(
         ),
         Label("ДекорацияВнешняяМодель", "", hstretch=True, color="SpecialTextColor"),
         Label("ДекорацияСвояМодель", "", hstretch=True),
-        Field("Переписка", "Переписка", title_location="None", read_only=True, multiline=True, height=8,
-              hstretch=True, vstretch=True),
+        Field("СтраницаПереписки", "СтраницаПереписки", type="HTMLDocumentField", title_location="None", height=8,
+              hstretch=True, vstretch=True, events={"OnClick": "СтраницаПерепискиПриНажатии"}),
         Group(
             "ГруппаИзменения",
             Table(
@@ -60,7 +60,7 @@ FORM = Form(
         Group(
             "ГруппаСообщение",
             Field("Сообщение", "Сообщение", title_location="None", multiline=True, height=3, hstretch=True,
-                  input_hint="Запитайте про дані бази: залишки, продажі, борги, документи..."),
+                  vstretch=False, input_hint="Запитайте про дані бази: залишки, продажі, борги, документи..."),
             Group(
                 "ГруппаКнопки",
                 Button("КнопкаОтправить", "Отправить", default=True),
@@ -73,7 +73,8 @@ FORM = Form(
     attributes=[
         Attr("Провайдер", "CatalogRef.mcp1c_ПровайдерыAI", title="Модель"),
         Attr("ИскатьВИнтернете", "Boolean", title="Шукати в інтернеті"),
-        Attr("Переписка", "String", title="Переписка"),
+        Attr("Переписка", "String"),
+        Attr("СтраницаПереписки", "String", title="Переписка"),
         Attr("Сообщение", "String", title="Повідомлення"),
         Attr("Изменения", "ValueTable", columns=[
             Col("Пометка", "Boolean"),

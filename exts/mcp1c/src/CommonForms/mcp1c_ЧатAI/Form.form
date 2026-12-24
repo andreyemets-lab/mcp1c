@@ -257,7 +257,7 @@
     </extInfo>
   </items>
   <items xsi:type="form:FormField">
-    <name>Переписка</name>
+    <name>СтраницаПереписки</name>
     <id>18</id>
     <visible>true</visible>
     <enabled>true</enabled>
@@ -265,11 +265,11 @@
       <common>true</common>
     </userVisible>
     <dataPath xsi:type="form:DataPath">
-      <segments>Переписка</segments>
+      <segments>СтраницаПереписки</segments>
     </dataPath>
     <titleLocation>None</titleLocation>
     <extendedTooltip>
-      <name>ПерепискаРасширеннаяПодсказка</name>
+      <name>СтраницаПерепискиРасширеннаяПодсказка</name>
       <id>19</id>
       <type>Label</type>
       <autoMaxWidth>true</autoMaxWidth>
@@ -279,26 +279,25 @@
       </extInfo>
     </extendedTooltip>
     <contextMenu>
-      <name>ПерепискаКонтекстноеМеню</name>
+      <name>СтраницаПерепискиКонтекстноеМеню</name>
       <id>20</id>
       <autoFill>true</autoFill>
     </contextMenu>
-    <type>InputField</type>
-    <readOnly>true</readOnly>
+    <type>HTMLDocumentField</type>
     <editMode>Enter</editMode>
     <showInHeader>true</showInHeader>
     <headerHorizontalAlign>Left</headerHorizontalAlign>
     <showInFooter>true</showInFooter>
-    <extInfo xsi:type="form:InputFieldExtInfo">
+    <extInfo xsi:type="form:HtmlFieldExtInfo">
+      <handlers>
+        <event>OnClick</event>
+        <name>СтраницаПерепискиПриНажатии</name>
+      </handlers>
+      <autoMaxWidth>true</autoMaxWidth>
       <height>8</height>
       <autoMaxHeight>true</autoMaxHeight>
       <horizontalStretch>true</horizontalStretch>
       <verticalStretch>true</verticalStretch>
-      <wrap>true</wrap>
-      <multiLine>true</multiLine>
-      <chooseType>true</chooseType>
-      <typeDomainEnabled>true</typeDomainEnabled>
-      <textEdit>true</textEdit>
     </extInfo>
   </items>
   <items xsi:type="form:FormGroup">
@@ -948,6 +947,7 @@
         <height>3</height>
         <autoMaxHeight>true</autoMaxHeight>
         <horizontalStretch>true</horizontalStretch>
+        <verticalStretch>false</verticalStretch>
         <wrap>true</wrap>
         <multiLine>true</multiLine>
         <chooseType>true</chooseType>
@@ -1249,6 +1249,20 @@
   </attributes>
   <attributes>
     <name>Переписка</name>
+    <id>3</id>
+    <valueType>
+      <types>String</types>
+      <stringQualifiers/>
+    </valueType>
+    <view>
+      <common>true</common>
+    </view>
+    <edit>
+      <common>true</common>
+    </edit>
+  </attributes>
+  <attributes>
+    <name>СтраницаПереписки</name>
     <title>
       <key>ru</key>
       <value>Переписка</value>
@@ -1257,7 +1271,7 @@
       <key>uk</key>
       <value>Переписка</value>
     </title>
-    <id>3</id>
+    <id>4</id>
     <valueType>
       <types>String</types>
       <stringQualifiers/>
@@ -1279,7 +1293,7 @@
       <key>uk</key>
       <value>Повідомлення</value>
     </title>
-    <id>4</id>
+    <id>5</id>
     <valueType>
       <types>String</types>
       <stringQualifiers/>
@@ -1293,7 +1307,7 @@
   </attributes>
   <attributes>
     <name>Изменения</name>
-    <id>5</id>
+    <id>6</id>
     <valueType>
       <types>ValueTable</types>
     </valueType>
@@ -1443,7 +1457,7 @@
   </attributes>
   <attributes>
     <name>ИсторияJSON</name>
-    <id>6</id>
+    <id>7</id>
     <valueType>
       <types>String</types>
       <stringQualifiers/>
@@ -1457,7 +1471,7 @@
   </attributes>
   <attributes>
     <name>Задание</name>
-    <id>7</id>
+    <id>8</id>
     <valueType>
       <types>UUID</types>
     </valueType>
@@ -1470,7 +1484,7 @@
   </attributes>
   <attributes>
     <name>АдресРезультата</name>
-    <id>8</id>
+    <id>9</id>
     <valueType>
       <types>String</types>
       <stringQualifiers/>
@@ -1484,22 +1498,6 @@
   </attributes>
   <attributes>
     <name>ТокеновВсего</name>
-    <id>9</id>
-    <valueType>
-      <types>Number</types>
-      <numberQualifiers>
-        <precision>15</precision>
-      </numberQualifiers>
-    </valueType>
-    <view>
-      <common>true</common>
-    </view>
-    <edit>
-      <common>true</common>
-    </edit>
-  </attributes>
-  <attributes>
-    <name>ТокеновИзКэша</name>
     <id>10</id>
     <valueType>
       <types>Number</types>
@@ -1515,10 +1513,13 @@
     </edit>
   </attributes>
   <attributes>
-    <name>ВнешниеПровайдеры</name>
+    <name>ТокеновИзКэша</name>
     <id>11</id>
     <valueType>
-      <types>ValueList</types>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>15</precision>
+      </numberQualifiers>
     </valueType>
     <view>
       <common>true</common>
@@ -1528,7 +1529,7 @@
     </edit>
   </attributes>
   <attributes>
-    <name>ПровайдерыСПоиском</name>
+    <name>ВнешниеПровайдеры</name>
     <id>12</id>
     <valueType>
       <types>ValueList</types>
@@ -1541,11 +1542,10 @@
     </edit>
   </attributes>
   <attributes>
-    <name>АдресИзменений</name>
+    <name>ПровайдерыСПоиском</name>
     <id>13</id>
     <valueType>
-      <types>String</types>
-      <stringQualifiers/>
+      <types>ValueList</types>
     </valueType>
     <view>
       <common>true</common>
@@ -1555,7 +1555,7 @@
     </edit>
   </attributes>
   <attributes>
-    <name>АдресОчереди</name>
+    <name>АдресИзменений</name>
     <id>14</id>
     <valueType>
       <types>String</types>
@@ -1569,8 +1569,22 @@
     </edit>
   </attributes>
   <attributes>
-    <name>ПоследнийНомер</name>
+    <name>АдресОчереди</name>
     <id>15</id>
+    <valueType>
+      <types>String</types>
+      <stringQualifiers/>
+    </valueType>
+    <view>
+      <common>true</common>
+    </view>
+    <edit>
+      <common>true</common>
+    </edit>
+  </attributes>
+  <attributes>
+    <name>ПоследнийНомер</name>
+    <id>16</id>
     <valueType>
       <types>Number</types>
       <numberQualifiers>
@@ -1586,19 +1600,6 @@
   </attributes>
   <attributes>
     <name>ИдетЗапись</name>
-    <id>16</id>
-    <valueType>
-      <types>Boolean</types>
-    </valueType>
-    <view>
-      <common>true</common>
-    </view>
-    <edit>
-      <common>true</common>
-    </edit>
-  </attributes>
-  <attributes>
-    <name>ЭтоОткат</name>
     <id>17</id>
     <valueType>
       <types>Boolean</types>
@@ -1611,8 +1612,21 @@
     </edit>
   </attributes>
   <attributes>
-    <name>ИдентификаторПакета</name>
+    <name>ЭтоОткат</name>
     <id>18</id>
+    <valueType>
+      <types>Boolean</types>
+    </valueType>
+    <view>
+      <common>true</common>
+    </view>
+    <edit>
+      <common>true</common>
+    </edit>
+  </attributes>
+  <attributes>
+    <name>ИдентификаторПакета</name>
+    <id>19</id>
     <valueType>
       <types>String</types>
       <stringQualifiers>
@@ -1628,7 +1642,7 @@
   </attributes>
   <attributes>
     <name>МоментПакета</name>
-    <id>19</id>
+    <id>20</id>
     <valueType>
       <types>Date</types>
       <dateQualifiers>
@@ -1644,7 +1658,7 @@
   </attributes>
   <attributes>
     <name>Записано</name>
-    <id>20</id>
+    <id>21</id>
     <valueType>
       <types>Number</types>
       <numberQualifiers>
@@ -1660,7 +1674,7 @@
   </attributes>
   <attributes>
     <name>ОшибкиЗаписи</name>
-    <id>21</id>
+    <id>22</id>
     <valueType>
       <types>ValueList</types>
     </valueType>
@@ -1673,22 +1687,6 @@
   </attributes>
   <attributes>
     <name>ДляМоделиЗаписано</name>
-    <id>22</id>
-    <valueType>
-      <types>Number</types>
-      <numberQualifiers>
-        <precision>10</precision>
-      </numberQualifiers>
-    </valueType>
-    <view>
-      <common>true</common>
-    </view>
-    <edit>
-      <common>true</common>
-    </edit>
-  </attributes>
-  <attributes>
-    <name>ДляМоделиОтклонено</name>
     <id>23</id>
     <valueType>
       <types>Number</types>
@@ -1704,7 +1702,7 @@
     </edit>
   </attributes>
   <attributes>
-    <name>ДляМоделиОтменено</name>
+    <name>ДляМоделиОтклонено</name>
     <id>24</id>
     <valueType>
       <types>Number</types>
@@ -1720,8 +1718,24 @@
     </edit>
   </attributes>
   <attributes>
-    <name>ДляМоделиОшибки</name>
+    <name>ДляМоделиОтменено</name>
     <id>25</id>
+    <valueType>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>10</precision>
+      </numberQualifiers>
+    </valueType>
+    <view>
+      <common>true</common>
+    </view>
+    <edit>
+      <common>true</common>
+    </edit>
+  </attributes>
+  <attributes>
+    <name>ДляМоделиОшибки</name>
+    <id>26</id>
     <valueType>
       <types>ValueList</types>
     </valueType>
@@ -1734,7 +1748,7 @@
   </attributes>
   <attributes>
     <name>ЗакрытьБезВопроса</name>
-    <id>26</id>
+    <id>27</id>
     <valueType>
       <types>Boolean</types>
     </valueType>

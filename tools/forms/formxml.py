@@ -312,7 +312,8 @@ class Item:
 
 
 class Field(Item):
-    """Form field. type: InputField, LabelField, CheckBoxField, RadioButtonField, TextDocumentField.
+    """Form field. type: InputField, LabelField, CheckBoxField, RadioButtonField, TextDocumentField,
+    HTMLDocumentField.
 
     events: {"OnChange": "...", "StartChoice": "...", "Click": "..."}; OnChange is written on the field,
     other events go to the field extension. choice_list: [(value, presentation)], value - str, int or
@@ -324,6 +325,7 @@ class Field(Item):
         "CheckBoxField": "form:CheckBoxFieldExtInfo",
         "RadioButtonField": "form:RadioButtonsFieldExtInfo",
         "TextDocumentField": "form:TextDocFieldExtInfo",
+        "HTMLDocumentField": "form:HtmlFieldExtInfo",
     }
 
     def __init__(self, name: str, path: str, type: str = "InputField", title: str | None = None,

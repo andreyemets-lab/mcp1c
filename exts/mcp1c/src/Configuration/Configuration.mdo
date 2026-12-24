@@ -78,6 +78,7 @@
   <commonModules>CommonModule.mcp1c_ПравилаДоступа</commonModules>
   <commonModules>CommonModule.mcp1c_ПравилаЗадач</commonModules>
   <commonModules>CommonModule.mcp1c_ПравилаИзменений</commonModules>
+  <commonModules>CommonModule.mcp1c_РазметкаЧата</commonModules>
   <commonModules>CommonModule.mcp1c_ТокеныJWT</commonModules>
   <commonModules>CommonModule.mcp1c_ПодписьJWT</commonModules>
   <commonModules>CommonModule.mcp1c_ПроверкаЗапросов</commonModules>
