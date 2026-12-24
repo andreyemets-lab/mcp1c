@@ -346,7 +346,8 @@ class Field(Item):
                  input_hint: str | None = None, hyperlink: bool = False, format: str | None = None,
                  columns_count: int | None = None, spin_button: bool | None = None,
                  min_value: int | None = None, max_value: int | None = None,
-                 auto_max_width: bool | None = None, user_visible: bool = True) -> None:
+                 auto_max_width: bool | None = None, user_visible: bool = True,
+                 edit_format: str | None = None) -> None:
         super().__init__(name, title, tooltip, visible, enabled)
         self.user_visible = user_visible  # False - hidden, but the user can turn it on in the form settings
         if type not in self.EXT:
@@ -375,6 +376,7 @@ class Field(Item):
         self.input_hint = input_hint
         self.hyperlink = hyperlink
         self.format = format
+        self.edit_format = edit_format
         self.columns_count = columns_count
         self.spin_button = spin_button
         self.min_value = min_value
@@ -449,6 +451,7 @@ class Field(Item):
             x.leaf("clearButton", self.clear_button)
             x.leaf("openButton", self.open_button)
             x.leaf("listChoiceMode", self.list_choice)
+            x.mls("editFormat", self.edit_format)
             x.leaf("chooseType", True)
             x.leaf("typeDomainEnabled", True)
             x.leaf("textEdit", True)

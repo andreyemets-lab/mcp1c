@@ -893,6 +893,14 @@
               <autoMaxWidth>true</autoMaxWidth>
               <autoMaxHeight>true</autoMaxHeight>
               <wrap>true</wrap>
+              <editFormat>
+                <key>ru</key>
+                <value>ДФ=HH:mm</value>
+              </editFormat>
+              <editFormat>
+                <key>uk</key>
+                <value>ДФ=HH:mm</value>
+              </editFormat>
               <chooseType>true</chooseType>
               <typeDomainEnabled>true</typeDomainEnabled>
               <textEdit>true</textEdit>

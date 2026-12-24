@@ -79,7 +79,7 @@ FORM = Form(
                     "ГруппаРасписание",
                     Group(
                         "ГруппаДни",
-                        obj("ВремяОтправки", title="О котрій", width=6, format="ДФ=HH:mm"),
+                        obj("ВремяОтправки", title="О котрій", width=6, format="ДФ=HH:mm", edit_format="ДФ=HH:mm"),
                         *[check(name, title) for name, title in DAYS],
                         group="Horizontal",
                     ),

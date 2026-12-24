@@ -23,7 +23,7 @@ FORM = Form(
             Label("ДекорацияБот", BOT_HINT, hstretch=True),
             Field("Токен", "Токен", title="Новий токен бота", password=True, hstretch=True,
                   input_hint="рядок на кшталт 123456789:AAE..."),
-            Label("ДекорацияСостояниеБота", "", hstretch=True, color="SpecialTextColor"),
+            Label("ДекорацияСостояниеБота", "", hstretch=True),
             title="Бот Telegram", show_title=True, representation="WeakSeparation",
         ),
         Field("НазваниеБазы", "НазваниеБазы", title="Назва бази у звітах", hstretch=True),
