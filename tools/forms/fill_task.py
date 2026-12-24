@@ -56,7 +56,7 @@ FORM = Form(
                     ts("Результаты", "Название", width=20),
                     ts("Результаты", "Реквизит", width=20, choice_button=True,
                        events={"StartChoice": "РезультатыРеквизитНачалоВыбора"}),
-                    ts("Результаты", "Язык", width=11, list_choice=True),
+                    ts("Результаты", "Язык", width=11),
                     ts("Результаты", "Формат", width=11),
                     ts("Результаты", "ПереводПоля", width=16, choice_button=True,
                        events={"StartChoice": "РезультатыПереводПоляНачалоВыбора"}),
