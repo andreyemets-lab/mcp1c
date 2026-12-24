@@ -884,6 +884,89 @@
       <dataHistory>DontUse</dataHistory>
     </attributes>
   </tabularSections>
+  <tabularSections uuid="13a14f0a-6284-496f-9650-7828d5c7ebf8">
+    <producedTypes>
+      <objectType typeId="c20a4d8b-20c8-4d84-af93-7ae27a30dc50" valueTypeId="58637cd9-fb62-4f96-bd48-5c23629e01db"/>
+      <rowType typeId="c79677c7-d090-4842-830c-b0812098c208" valueTypeId="2008c5c5-3da2-4808-aa03-9277dd76a47e"/>
+    </producedTypes>
+    <name>ИзменяемыеПоля</name>
+    <synonym>
+      <key>ru</key>
+      <value>Поля, изменяемые из чата</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Поля, які змінює чат</value>
+    </synonym>
+    <toolTip>
+      <key>ru</key>
+      <value>Реквизиты справочников, изменения которых может предлагать чат с AI; записывает их пользователь своими правами (п. 9.6 ТЗ)</value>
+    </toolTip>
+    <toolTip>
+      <key>uk</key>
+      <value>Реквізити довідників, зміни яких може пропонувати чат з AI; записує їх користувач зі своїми правами (п. 9.6 ТЗ)</value>
+    </toolTip>
+    <attributes uuid="35e2ac22-9142-4d24-a86f-9b52a1fbd40d">
+      <name>Объект</name>
+      <synonym>
+        <key>ru</key>
+        <value>Объект</value>
+      </synonym>
+      <synonym>
+        <key>uk</key>
+        <value>Об'єкт</value>
+      </synonym>
+      <type>
+        <types>String</types>
+        <stringQualifiers>
+          <length>255</length>
+        </stringQualifiers>
+      </type>
+      <toolTip>
+        <key>ru</key>
+        <value>Полное имя справочника: Справочник.Номенклатура</value>
+      </toolTip>
+      <toolTip>
+        <key>uk</key>
+        <value>Повне ім'я довідника: Справочник.Номенклатура</value>
+      </toolTip>
+      <minValue xsi:type="core:UndefinedValue"/>
+      <maxValue xsi:type="core:UndefinedValue"/>
+      <fillValue xsi:type="core:UndefinedValue"/>
+      <fullTextSearch>DontUse</fullTextSearch>
+      <dataHistory>DontUse</dataHistory>
+    </attributes>
+    <attributes uuid="7d4f46da-1b7d-42cd-a47c-2dacdc4edf55">
+      <name>Поле</name>
+      <synonym>
+        <key>ru</key>
+        <value>Поле</value>
+      </synonym>
+      <synonym>
+        <key>uk</key>
+        <value>Поле</value>
+      </synonym>
+      <type>
+        <types>String</types>
+        <stringQualifiers>
+          <length>255</length>
+        </stringQualifiers>
+      </type>
+      <toolTip>
+        <key>ru</key>
+        <value>Имя реквизита, Наименование, Код или Родитель</value>
+      </toolTip>
+      <toolTip>
+        <key>uk</key>
+        <value>Ім'я реквізиту, Наименование, Код або Родитель</value>
+      </toolTip>
+      <minValue xsi:type="core:UndefinedValue"/>
+      <maxValue xsi:type="core:UndefinedValue"/>
+      <fillValue xsi:type="core:UndefinedValue"/>
+      <fullTextSearch>DontUse</fullTextSearch>
+      <dataHistory>DontUse</dataHistory>
+    </attributes>
+  </tabularSections>
   <forms uuid="7303019d-dfe8-4a7a-b4d1-c9c538057554">
     <name>ФормаЭлемента</name>
     <synonym>

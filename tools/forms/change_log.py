@@ -1,0 +1,33 @@
+"""Журнал змін з чату (ТЗ п. 9.6): хто, коли, який елемент і поле змінив, що було й стало, звідки значення."""
+from formxml import Attr, Field, Form, Table
+
+PATH = "InformationRegisters/mcp1c_ЖурналИзменений/Forms/ФормаСписка/Form.form"
+
+
+def column(name: str, title: str, width: int, type: str = "InputField") -> Field:
+    return Field("Список" + name, "Список." + name, title=title, width=width, type=type)
+
+
+FORM = Form(
+    events={"OnCreateAtServer": "ПриСозданииНаСервере"},
+    items=[
+        Table(
+            "Список", "Список",
+            column("Момент", "Коли", 14),
+            column("Пользователь", "Хто", 18),
+            column("ПредставлениеОбъекта", "Елемент", 28),
+            column("Поле", "Поле", 18),
+            column("Было", "Було", 16),
+            column("Стало", "Стало", 16),
+            column("Источник", "Звідки", 24),
+            column("Отменено", "Відкочено", 8, type="CheckBoxField"),
+            column("МоментОтмены", "Коли відкочено", 14),
+            column("Объект", "Довідник", 20),
+            read_only=True, dynamic=True, command_bar=False, events={"Selection": "СписокВыбор"},
+        ),
+    ],
+    attributes=[
+        Attr("Список", "DynamicList", main=True, dynamic_list={
+            "main_table": "InformationRegister.mcp1c_ЖурналИзменений"}),
+    ],
+)

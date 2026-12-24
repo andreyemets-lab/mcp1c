@@ -1,0 +1,405 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:InformationRegister xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:core="http://g5.1c.ru/v8/dt/mcore" xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="2d4d2bfb-9767-4952-996b-29d282047bea">
+  <producedTypes>
+    <selectionType typeId="ef33ef0e-5fd8-4fe0-8074-3f6b660fb39c" valueTypeId="a4570a50-a48d-4c6c-bba5-8549abfe095e"/>
+    <listType typeId="8f204948-b64d-40dd-b9df-ed6fd4d6205f" valueTypeId="94aa4402-229b-4a45-bcea-978342a39662"/>
+    <managerType typeId="94b495a7-1ffa-450e-bc30-89de8f4282c1" valueTypeId="35b27234-572b-46e2-bed8-2acd4f74f8c2"/>
+    <recordSetType typeId="06f43407-da20-4d84-95fd-65419b10fd29" valueTypeId="d7e8f696-87a3-4dd2-a398-36ae552b31b4"/>
+    <recordKeyType typeId="0b96c2c1-277b-4336-9696-3f1b1e5b9b69" valueTypeId="74579a0d-2dae-4d9d-9b3f-e58ad4c6206e"/>
+    <recordType typeId="3bca4782-4ec9-4b5f-a260-88eabf7ff06b" valueTypeId="8ca3929c-e83c-48ad-b909-1fccfbfa93b2"/>
+    <recordManagerType typeId="7c071471-88e6-40f6-9790-15ed217c1bb6" valueTypeId="d62a4158-95de-4428-b74f-c911d08bd079"/>
+  </producedTypes>
+  <name>mcp1c_ЖурналИзменений</name>
+  <synonym>
+    <key>ru</key>
+    <value>Журнал изменений из чата (MCP)</value>
+  </synonym>
+  <synonym>
+    <key>uk</key>
+    <value>Журнал змін з чату (MCP)</value>
+  </synonym>
+  <comment>Значения, записанные пользователями из чата с AI: что было, что стало, откуда; для отката и аудита (п. 9.6 ТЗ)</comment>
+  <useStandardCommands>true</useStandardCommands>
+  <editType>InDialog</editType>
+  <defaultListForm>InformationRegister.mcp1c_ЖурналИзменений.Form.ФормаСписка</defaultListForm>
+  <dataLockControlMode>Managed</dataLockControlMode>
+  <recordPresentation>
+    <key>ru</key>
+    <value>Изменение из чата</value>
+  </recordPresentation>
+  <recordPresentation>
+    <key>uk</key>
+    <value>Зміна з чату</value>
+  </recordPresentation>
+  <listPresentation>
+    <key>ru</key>
+    <value>Журнал изменений из чата</value>
+  </listPresentation>
+  <listPresentation>
+    <key>uk</key>
+    <value>Журнал змін з чату</value>
+  </listPresentation>
+  <resources uuid="3fe7b3a6-a626-4787-9801-8f18d3fba8cf">
+    <name>Было</name>
+    <synonym>
+      <key>ru</key>
+      <value>Было</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Було</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>1000</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </resources>
+  <resources uuid="a2d2bb2a-ac25-4b3b-9c6b-1e9c7e976cf3">
+    <name>Стало</name>
+    <synonym>
+      <key>ru</key>
+      <value>Стало</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Стало</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>1000</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </resources>
+  <attributes uuid="ac42a3d4-576e-4b4f-bd6c-80ac159bc97c">
+    <name>Пользователь</name>
+    <synonym>
+      <key>ru</key>
+      <value>Пользователь</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Користувач</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>150</length>
+      </stringQualifiers>
+    </type>
+    <toolTip>
+      <key>ru</key>
+      <value>Имя пользователя информационной базы</value>
+    </toolTip>
+    <toolTip>
+      <key>uk</key>
+      <value>Ім'я користувача інформаційної бази</value>
+    </toolTip>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <indexing>IndexWithAdditionalOrder</indexing>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="7bdbbf83-4e5f-4725-bddc-049a58de612a">
+    <name>Клиент</name>
+    <synonym>
+      <key>ru</key>
+      <value>Клиент доступа</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Клієнт доступу</value>
+    </synonym>
+    <type>
+      <types>CatalogRef.mcp1c_КлиентыДоступа</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="0b33f94e-40ed-4159-819a-63c4f0fa315a">
+    <name>Объект</name>
+    <synonym>
+      <key>ru</key>
+      <value>Вид объекта</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Вид об'єкта</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>255</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="bdf307d0-d4d3-4662-895a-6499a9d29bdb">
+    <name>Идентификатор</name>
+    <synonym>
+      <key>ru</key>
+      <value>Идентификатор объекта</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Ідентифікатор об'єкта</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>36</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="3ee7672e-2645-4035-884c-92d0fd5a1cd3">
+    <name>ПредставлениеОбъекта</name>
+    <synonym>
+      <key>ru</key>
+      <value>Объект</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Об'єкт</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>255</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="2845c913-331d-43a3-84c0-c4df1bfc39d5">
+    <name>Поле</name>
+    <synonym>
+      <key>ru</key>
+      <value>Поле</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Поле</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>255</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="63bc2faa-9014-41d2-afcf-d1471f07b8f7">
+    <name>Источник</name>
+    <synonym>
+      <key>ru</key>
+      <value>Откуда значение</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Звідки значення</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>500</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="8388f352-f45a-48f0-9ddc-ea963b0b9ac2">
+    <name>Значения</name>
+    <synonym>
+      <key>ru</key>
+      <value>Значения</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Значення</value>
+    </synonym>
+    <type>
+      <types>ValueStorage</types>
+    </type>
+    <toolTip>
+      <key>ru</key>
+      <value>Старое и новое значения для отката</value>
+    </toolTip>
+    <toolTip>
+      <key>uk</key>
+      <value>Старе й нове значення для відкату</value>
+    </toolTip>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="a5988687-4bb4-4c57-8ccc-611aa3628b71">
+    <name>Отменено</name>
+    <synonym>
+      <key>ru</key>
+      <value>Отменено</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Відкочено</value>
+    </synonym>
+    <type>
+      <types>Boolean</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="0e2008a8-a529-4df7-8274-0c6c634b338d">
+    <name>МоментОтмены</name>
+    <synonym>
+      <key>ru</key>
+      <value>Когда отменено</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Коли відкочено</value>
+    </synonym>
+    <type>
+      <types>Date</types>
+      <dateQualifiers>
+        <dateFractions>DateTime</dateFractions>
+      </dateQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <dimensions uuid="90dfc9b8-1671-4309-ab73-926575e1a0df">
+    <name>Момент</name>
+    <synonym>
+      <key>ru</key>
+      <value>Момент</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Момент</value>
+    </synonym>
+    <type>
+      <types>Date</types>
+      <dateQualifiers>
+        <dateFractions>DateTime</dateFractions>
+      </dateQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+    <mainFilter>true</mainFilter>
+  </dimensions>
+  <dimensions uuid="abb0ace1-76d3-4494-ad96-2bba072d5032">
+    <name>Пакет</name>
+    <synonym>
+      <key>ru</key>
+      <value>Пакет</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Пакет</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>36</length>
+      </stringQualifiers>
+    </type>
+    <toolTip>
+      <key>ru</key>
+      <value>Одно нажатие «Записать» в чате</value>
+    </toolTip>
+    <toolTip>
+      <key>uk</key>
+      <value>Одне натискання «Записати» в чаті</value>
+    </toolTip>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+    <mainFilter>true</mainFilter>
+  </dimensions>
+  <dimensions uuid="60929cc5-0400-49eb-9deb-ec6f608d4b6f">
+    <name>НомерИзменения</name>
+    <synonym>
+      <key>ru</key>
+      <value>Номер изменения</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Номер зміни</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>10</precision>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+    <mainFilter>true</mainFilter>
+  </dimensions>
+  <forms uuid="f71bdd58-b793-4e7b-ae4d-8640da7794d0">
+    <name>ФормаСписка</name>
+    <synonym>
+      <key>ru</key>
+      <value>Форма списка</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Форма списку</value>
+    </synonym>
+    <usePurposes>PersonalComputer</usePurposes>
+    <usePurposes>MobileDevice</usePurposes>
+  </forms>
+</mdclass:InformationRegister>
