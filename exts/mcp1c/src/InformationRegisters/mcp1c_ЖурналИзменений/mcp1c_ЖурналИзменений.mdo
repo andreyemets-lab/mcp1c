@@ -311,6 +311,33 @@
     <fullTextSearch>DontUse</fullTextSearch>
     <dataHistory>DontUse</dataHistory>
   </attributes>
+  <attributes uuid="3df69597-bf61-4feb-9bf0-0f6b1c8c9b48">
+    <name>Задание</name>
+    <synonym>
+      <key>ru</key>
+      <value>Задание наполнения</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Завдання наповнення</value>
+    </synonym>
+    <type>
+      <types>CatalogRef.mcp1c_ЗаданияНаполнения</types>
+    </type>
+    <toolTip>
+      <key>ru</key>
+      <value>Заполнено, если записан текст, утвержденный в наполнении справочников; пусто - изменение из чата</value>
+    </toolTip>
+    <toolTip>
+      <key>uk</key>
+      <value>Заповнено, якщо записано текст, затверджений у наповненні довідників; порожньо - зміна з чату</value>
+    </toolTip>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
   <dimensions uuid="90dfc9b8-1671-4309-ab73-926575e1a0df">
     <name>Момент</name>
     <synonym>

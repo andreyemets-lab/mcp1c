@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="08936e1b-1976-435b-bf5b-c54c8c683837">
+  <name>mcp1c_Наполнение</name>
+  <synonym>
+    <key>ru</key>
+    <value>MCP: наполнение справочников</value>
+  </synonym>
+  <comment>Очередь, подготовка текстов моделью, запись утвержденных (п. 9.9 ТЗ)</comment>
+  <server>true</server>
+  <externalConnection>true</externalConnection>
+  <clientOrdinaryApplication>true</clientOrdinaryApplication>
+</mdclass:CommonModule>

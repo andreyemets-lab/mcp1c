@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Role xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="784a5952-05cb-4fd5-9796-d5ccfc30576c">
+  <name>mcp1c_Наполнение</name>
+  <synonym>
+    <key>ru</key>
+    <value>MCP: наполнение справочников</value>
+  </synonym>
+  <synonym>
+    <key>uk</key>
+    <value>MCP: наповнення довідників</value>
+  </synonym>
+  <comment>Подготовка и утверждение текстов по заданиям, которые настроил администратор MCP; справочники - с правами самого пользователя (п. 9.9 ТЗ)</comment>
+</mdclass:Role>

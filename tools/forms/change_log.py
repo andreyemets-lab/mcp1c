@@ -23,6 +23,7 @@ FORM = Form(
             column("Отменено", "Відкочено", 8, type="CheckBoxField"),
             column("МоментОтмены", "Коли відкочено", 14),
             column("Объект", "Довідник", 20),
+            column("Задание", "Завдання наповнення", 18),
             read_only=True, dynamic=True, command_bar=False, events={"Selection": "СписокВыбор"},
         ),
     ],

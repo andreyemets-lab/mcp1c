@@ -23,7 +23,7 @@
   <configurationExtensionCompatibilityMode>8.3.12</configurationExtensionCompatibilityMode>
   <configurationExtensionPurpose>AddOn</configurationExtensionPurpose>
   <scriptVariant>Russian</scriptVariant>
-  <version>1.5.0</version>
+  <version>1.6.0</version>
   <languages uuid="2d8968da-e83c-409b-8523-783a5f15adf1">
     <name>Русский</name>
     <objectBelonging>Adopted</objectBelonging>
@@ -38,6 +38,7 @@
   <roles>Role.mcp1c_Клиент</roles>
   <roles>Role.mcp1c_Сервис</roles>
   <roles>Role.mcp1c_ЧатAI</roles>
+  <roles>Role.mcp1c_Наполнение</roles>
   <commonModules>CommonModule.mcp1c_OAuth</commonModules>
   <commonModules>CommonModule.mcp1c_АдаптерыAI</commonModules>
   <commonModules>CommonModule.mcp1c_Администрирование</commonModules>
@@ -68,11 +69,14 @@
   <commonModules>CommonModule.mcp1c_МетаданныеПовтИсп</commonModules>
   <commonModules>CommonModule.mcp1c_МетодыMCP</commonModules>
   <commonModules>CommonModule.mcp1c_Мониторинг</commonModules>
+  <commonModules>CommonModule.mcp1c_Наполнение</commonModules>
   <commonModules>CommonModule.mcp1c_Настройки</commonModules>
   <commonModules>CommonModule.mcp1c_ОбменНастройками</commonModules>
   <commonModules>CommonModule.mcp1c_ОписанияИнструментов</commonModules>
   <commonModules>CommonModule.mcp1c_ОписанияРесурсов</commonModules>
   <commonModules>CommonModule.mcp1c_ОтчетКонтроля</commonModules>
+  <commonModules>CommonModule.mcp1c_ОчередьНаполнения</commonModules>
+  <commonModules>CommonModule.mcp1c_ОчисткаHTML</commonModules>
   <commonModules>CommonModule.mcp1c_ПодключениеКлиентов</commonModules>
   <commonModules>CommonModule.mcp1c_Песочница</commonModules>
   <commonModules>CommonModule.mcp1c_Политики</commonModules>
@@ -83,6 +87,7 @@
   <commonModules>CommonModule.mcp1c_ПравилаЗадач</commonModules>
   <commonModules>CommonModule.mcp1c_ПравилаИзменений</commonModules>
   <commonModules>CommonModule.mcp1c_ПравилаКонтроля</commonModules>
+  <commonModules>CommonModule.mcp1c_ПравилаНаполнения</commonModules>
   <commonModules>CommonModule.mcp1c_РазметкаЧата</commonModules>
   <commonModules>CommonModule.mcp1c_ТокеныJWT</commonModules>
   <commonModules>CommonModule.mcp1c_ПодписьJWT</commonModules>
@@ -100,6 +105,7 @@
   <commonModules>CommonModule.mcp1c_ФорматОбмена</commonModules>
   <commonModules>CommonModule.mcp1c_ЧувствительныеДанные</commonModules>
   <commonModules>CommonModule.mcp1c_ЧатAI</commonModules>
+  <commonModules>CommonModule.mcp1c_ЭлементыНаполнения</commonModules>
   <httpServices>HTTPService.mcp1c_Сервер</httpServices>
   <commonCommands>CommonCommand.mcp1c_АнализРисков</commonCommands>
   <commonCommands>CommonCommand.mcp1c_ВыгрузитьНастройки</commonCommands>
@@ -116,6 +122,7 @@
   <commonForms>CommonForm.mcp1c_ЧатAI</commonForms>
   <commonForms>CommonForm.mcp1c_КлючПровайдераAI</commonForms>
   <commonForms>CommonForm.mcp1c_НастройкиКонтроля</commonForms>
+  <commonForms>CommonForm.mcp1c_НаполнениеДанных</commonForms>
   <catalogs>Catalog.mcp1c_КлиентыOAuth</catalogs>
   <catalogs>Catalog.mcp1c_КлиентыДоступа</catalogs>
   <catalogs>Catalog.mcp1c_ПодключенияOAuth</catalogs>
@@ -125,6 +132,7 @@
   <catalogs>Catalog.mcp1c_ТокеныДоступа</catalogs>
   <catalogs>Catalog.mcp1c_ПровайдерыAI</catalogs>
   <catalogs>Catalog.mcp1c_ПолучателиКонтроля</catalogs>
+  <catalogs>Catalog.mcp1c_ЗаданияНаполнения</catalogs>
   <enums>Enum.mcp1c_ВидыМасок</enums>
   <enums>Enum.mcp1c_ВидыПользовательскихИнструментов</enums>
   <enums>Enum.mcp1c_ВидыСравнения</enums>
@@ -137,6 +145,8 @@
   <enums>Enum.mcp1c_ПериодыКонтроля</enums>
   <enums>Enum.mcp1c_УсловияОтправкиКонтроля</enums>
   <enums>Enum.mcp1c_СостоянияОтправкиКонтроля</enums>
+  <enums>Enum.mcp1c_СостоянияНаполнения</enums>
+  <enums>Enum.mcp1c_ФорматыНаполнения</enums>
   <informationRegisters>InformationRegister.mcp1c_Блокировки</informationRegisters>
   <informationRegisters>InformationRegister.mcp1c_ЖурналВызовов</informationRegisters>
   <informationRegisters>InformationRegister.mcp1c_ЖурналИзменений</informationRegisters>
@@ -145,4 +155,6 @@
   <informationRegisters>InformationRegister.mcp1c_РасходМоделей</informationRegisters>
   <informationRegisters>InformationRegister.mcp1c_ИтогиКонтроля</informationRegisters>
   <informationRegisters>InformationRegister.mcp1c_ОтправкиКонтроля</informationRegisters>
+  <informationRegisters>InformationRegister.mcp1c_НаполнениеЭлементы</informationRegisters>
+  <informationRegisters>InformationRegister.mcp1c_НаполнениеЗначения</informationRegisters>
 </mdclass:Configuration>

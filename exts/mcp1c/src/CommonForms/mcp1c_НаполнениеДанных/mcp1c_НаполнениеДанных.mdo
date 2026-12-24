@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonForm xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="b8c30f3a-3b87-4fa0-9fd1-336e92b91a59">
+  <name>mcp1c_НаполнениеДанных</name>
+  <synonym>
+    <key>ru</key>
+    <value>Наполнение справочников</value>
+  </synonym>
+  <synonym>
+    <key>uk</key>
+    <value>Наповнення довідників</value>
+  </synonym>
+  <comment>Очередь элементов, проверка и утверждение текстов, которые подготовила модель (п. 9.9 ТЗ)</comment>
+  <usePurposes>PersonalComputer</usePurposes>
+  <useStandardCommands>true</useStandardCommands>
+</mdclass:CommonForm>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="bcddfb8d-b098-4b33-a0d0-63922752b4f7">
+  <name>mcp1c_ОчередьНаполнения</name>
+  <synonym>
+    <key>ru</key>
+    <value>MCP: очередь наполнения справочников</value>
+  </synonym>
+  <comment>Регистры очереди и текстов наполнения (п. 9.9 ТЗ)</comment>
+  <server>true</server>
+  <externalConnection>true</externalConnection>
+  <clientOrdinaryApplication>true</clientOrdinaryApplication>
+</mdclass:CommonModule>

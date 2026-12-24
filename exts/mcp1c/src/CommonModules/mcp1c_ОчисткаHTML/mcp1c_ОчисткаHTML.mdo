@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="c44375ec-700e-4f75-aa1e-258c47f7546d">
+  <name>mcp1c_ОчисткаHTML</name>
+  <synonym>
+    <key>ru</key>
+    <value>MCP: очистка HTML</value>
+  </synonym>
+  <comment>Чистая логика: безопасная разметка текстов модели; покрыта тестами OneScript</comment>
+  <server>true</server>
+  <externalConnection>true</externalConnection>
+  <clientOrdinaryApplication>true</clientOrdinaryApplication>
+</mdclass:CommonModule>

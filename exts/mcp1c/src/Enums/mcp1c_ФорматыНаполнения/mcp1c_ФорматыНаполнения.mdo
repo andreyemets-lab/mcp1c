@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Enum xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:core="http://g5.1c.ru/v8/dt/mcore" xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="eb0397dd-cb0b-4453-b99d-017f374009cc">
+  <producedTypes>
+    <refType typeId="cfcc0bab-e4f8-4656-999e-e11fdc396072" valueTypeId="609d1a5e-aeed-4599-9adb-1bd98d83e62a"/>
+    <listType typeId="ca96b44a-5bae-4760-bb21-05e146c44dec" valueTypeId="c8bd78f2-4d9f-442c-9a42-f04bc4a35981"/>
+    <managerType typeId="f66bd1fb-f4a0-4440-a9e4-0a7ca01f28a3" valueTypeId="22bf1c6c-f18a-4d87-97d3-e8171de75504"/>
+  </producedTypes>
+  <name>mcp1c_ФорматыНаполнения</name>
+  <synonym>
+    <key>ru</key>
+    <value>Форматы текстов наполнения (MCP)</value>
+  </synonym>
+  <synonym>
+    <key>uk</key>
+    <value>Формати текстів наповнення (MCP)</value>
+  </synonym>
+  <useStandardCommands>true</useStandardCommands>
+  <quickChoice>true</quickChoice>
+  <choiceMode>BothWays</choiceMode>
+  <enumValues uuid="2fd15aac-a5db-46c0-ab9a-645a4ce4dc52">
+    <name>Текст</name>
+    <synonym>
+      <key>ru</key>
+      <value>Обычный текст</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Звичайний текст</value>
+    </synonym>
+  </enumValues>
+  <enumValues uuid="bf10d7f8-81f9-458d-ac38-36f7392e0279">
+    <name>HTML</name>
+    <synonym>
+      <key>ru</key>
+      <value>HTML</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>HTML</value>
+    </synonym>
+  </enumValues>
+</mdclass:Enum>

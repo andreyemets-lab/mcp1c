@@ -1,0 +1,347 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:InformationRegister xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:core="http://g5.1c.ru/v8/dt/mcore" xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="21d03c86-ef40-45aa-9b5d-334266e834d3">
+  <producedTypes>
+    <selectionType typeId="45becc37-e562-4b4f-a3f2-37c105cafe8b" valueTypeId="4941cc8c-9e0f-4883-ad3d-5a4da7c1be2a"/>
+    <listType typeId="af40ddeb-667b-4d5d-a55a-a40550def48e" valueTypeId="b95b66a0-31ff-4810-bdb8-d2a22afa15b8"/>
+    <managerType typeId="c175e9e9-31f8-4e0a-a7a9-1c73cc20d92a" valueTypeId="fe542172-bf9c-4554-95ef-eb601f3e66b2"/>
+    <recordSetType typeId="551801af-c1d6-4087-8f26-df653dc1dc6f" valueTypeId="e2c0ac63-2f2f-49e6-acc3-84dff9acab76"/>
+    <recordKeyType typeId="10a2ae54-a881-4ea7-9128-46b0e607b18a" valueTypeId="16a7b75f-5607-44a7-b3d5-0f2d2d7b1f0d"/>
+    <recordType typeId="b85e663c-ce9b-4db6-b3bd-ca35bf4d4516" valueTypeId="5ed7f8b4-4db1-4ffa-ad77-7b25d16e6f56"/>
+    <recordManagerType typeId="ec2d0992-6a00-4feb-b654-24119f0ffeeb" valueTypeId="df46dd2a-b4ee-4f7d-9c12-786f0d3078e1"/>
+  </producedTypes>
+  <name>mcp1c_НаполнениеЭлементы</name>
+  <synonym>
+    <key>ru</key>
+    <value>Наполнение справочников: очередь (MCP)</value>
+  </synonym>
+  <synonym>
+    <key>uk</key>
+    <value>Наповнення довідників: черга (MCP)</value>
+  </synonym>
+  <comment>Элементы заданий наполнения: состояние, замечания, расход. Ссылка хранится идентификатором: справочник задает задание (п. 9.9 ТЗ)</comment>
+  <useStandardCommands>true</useStandardCommands>
+  <editType>InDialog</editType>
+  <dataLockControlMode>Managed</dataLockControlMode>
+  <recordPresentation>
+    <key>ru</key>
+    <value>Элемент задания наполнения</value>
+  </recordPresentation>
+  <recordPresentation>
+    <key>uk</key>
+    <value>Елемент завдання наповнення</value>
+  </recordPresentation>
+  <listPresentation>
+    <key>ru</key>
+    <value>Наполнение справочников: очередь</value>
+  </listPresentation>
+  <listPresentation>
+    <key>uk</key>
+    <value>Наповнення довідників: черга</value>
+  </listPresentation>
+  <resources uuid="4c9efcdd-71a2-46b9-b757-1563b48880c8">
+    <name>Состояние</name>
+    <synonym>
+      <key>ru</key>
+      <value>Состояние</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Стан</value>
+    </synonym>
+    <type>
+      <types>EnumRef.mcp1c_СостоянияНаполнения</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <indexing>IndexWithAdditionalOrder</indexing>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </resources>
+  <resources uuid="6d45324b-9295-47d1-883e-868303ddf838">
+    <name>Замечаний</name>
+    <synonym>
+      <key>ru</key>
+      <value>Замечаний</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Зауважень</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>5</precision>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </resources>
+  <attributes uuid="d57c8e05-f648-4853-b76a-bed9e3474b7a">
+    <name>Представление</name>
+    <synonym>
+      <key>ru</key>
+      <value>Элемент</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Елемент</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>255</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="81d9a102-d20f-458c-8c29-256a6069e183">
+    <name>Ошибка</name>
+    <synonym>
+      <key>ru</key>
+      <value>Почему не готово</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Чому не готово</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>1000</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="787632ed-5f7b-4305-8c4d-3b2bf20bef61">
+    <name>Указание</name>
+    <synonym>
+      <key>ru</key>
+      <value>Указание к элементу</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Вказівка до елемента</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>1000</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="3a03ebe1-6ec8-4602-b580-d72ce111bbe1">
+    <name>ХешДанных</name>
+    <synonym>
+      <key>ru</key>
+      <value>Хеш данных</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Хеш даних</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>64</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="4e8b1a7b-9605-4a15-9f60-097fa9b0347a">
+    <name>Добавлено</name>
+    <synonym>
+      <key>ru</key>
+      <value>Добавлено</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Додано</value>
+    </synonym>
+    <type>
+      <types>Date</types>
+      <dateQualifiers>
+        <dateFractions>DateTime</dateFractions>
+      </dateQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="fe8449a2-a609-4883-be55-b434899df3e6">
+    <name>Обновлено</name>
+    <synonym>
+      <key>ru</key>
+      <value>Изменено</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Змінено</value>
+    </synonym>
+    <type>
+      <types>Date</types>
+      <dateQualifiers>
+        <dateFractions>DateTime</dateFractions>
+      </dateQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="b668a047-5ce5-4e33-bdd2-592f664de1ab">
+    <name>Пользователь</name>
+    <synonym>
+      <key>ru</key>
+      <value>Пользователь</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Користувач</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>150</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="ea9acd4f-2243-490b-8727-9f2314ad3c74">
+    <name>Правлено</name>
+    <synonym>
+      <key>ru</key>
+      <value>Исправлено вручную</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Виправлено вручну</value>
+    </synonym>
+    <type>
+      <types>Boolean</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="56ff0694-dc41-47fa-9c80-d2424fcbeb4b">
+    <name>Токенов</name>
+    <synonym>
+      <key>ru</key>
+      <value>Токенов</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Токенів</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>10</precision>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="cbc9f940-a1bf-45cf-ae96-e46383ab080a">
+    <name>Обработчик</name>
+    <synonym>
+      <key>ru</key>
+      <value>Номер обработчика</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Номер обробника</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>2</precision>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <dimensions uuid="e9f33eff-b099-4877-81d0-4397d5a8bf8c">
+    <name>Задание</name>
+    <synonym>
+      <key>ru</key>
+      <value>Задание</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Завдання</value>
+    </synonym>
+    <type>
+      <types>CatalogRef.mcp1c_ЗаданияНаполнения</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+    <master>true</master>
+    <mainFilter>true</mainFilter>
+    <denyIncompleteValues>true</denyIncompleteValues>
+  </dimensions>
+  <dimensions uuid="dc5f2cbe-5769-4f2e-8722-6cf64834a8eb">
+    <name>Идентификатор</name>
+    <synonym>
+      <key>ru</key>
+      <value>Идентификатор элемента</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Ідентифікатор елемента</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>36</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </dimensions>
+</mdclass:InformationRegister>
