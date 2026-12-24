@@ -32,8 +32,8 @@ FORM = Form(
         ),
         Label("ДекорацияВнешняяМодель", "", hstretch=True, color="SpecialTextColor"),
         Label("ДекорацияСвояМодель", "", hstretch=True),
-        Field("СтраницаПереписки", "СтраницаПереписки", type="HTMLDocumentField", title_location="None", height=8,
-              hstretch=True, vstretch=True, events={"OnClick": "СтраницаПерепискиПриНажатии"}),
+        Field("СтраницаПереписки", "СтраницаПереписки", type="HTMLDocumentField", title_location="None", width=60,
+              height=8, hstretch=True, vstretch=True, events={"OnClick": "СтраницаПерепискиПриНажатии"}),
         Group(
             "ГруппаИзменения",
             Table(

@@ -293,6 +293,7 @@
         <event>OnClick</event>
         <name>СтраницаПерепискиПриНажатии</name>
       </handlers>
+      <width>60</width>
       <autoMaxWidth>true</autoMaxWidth>
       <height>8</height>
       <autoMaxHeight>true</autoMaxHeight>
