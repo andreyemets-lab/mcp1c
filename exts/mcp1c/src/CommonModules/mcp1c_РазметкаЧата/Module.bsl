@@ -115,6 +115,7 @@
 КонецФункции
 
 Функция Стили()
+	// Веб-клиент открывает страницу в режиме совместимости: таблица в нем не наследует шрифт сама.
 
 	Возврат "body{font:10pt Arial,sans-serif;color:#333;margin:8px}.m{margin:0 0 12px}.h{font-size:8.5pt;color:#888}"
 		+ ".user .t{background:#fdf3dc;padding:5px 8px;border-radius:3px}.error .t{color:#c00000}"
@@ -123,8 +124,8 @@
 		+ "pre.c{background:#f5f5f5;padding:6px 8px}code{font:9pt Consolas,monospace;background:#f5f5f5}"
 		+ "p{margin:0 0 6px}h4{font-size:10.5pt;margin:8px 0 4px}hr{border:0;border-top:1px solid #ddd}"
 		+ ".li{margin:0 0 2px;padding-left:16px;text-indent:-12px}.q{border-left:3px solid #ddd;padding-left:8px}"
-		+ "table{border-collapse:collapse;margin:4px 0 8px}td,th{border:1px solid #ccc;padding:3px 7px;text-align:left;"
-		+ "vertical-align:top}th{background:#f5f5f5}.r{text-align:right}";
+		+ "table{font:inherit;color:inherit;border-collapse:collapse;margin:4px 0 8px}td,th{border:1px solid #ccc;"
+		+ "padding:3px 7px;text-align:left;vertical-align:top}th{background:#f5f5f5}.r{text-align:right}";
 
 КонецФункции
 
