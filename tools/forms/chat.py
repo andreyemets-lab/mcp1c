@@ -30,7 +30,8 @@ FORM = Form(
             Label("ДекорацияКлиент", "", hstretch=True),
             group="Horizontal",
         ),
-        Label("ДекорацияПредупреждение", "", hstretch=True, color="SpecialTextColor"),
+        Label("ДекорацияВнешняяМодель", "", hstretch=True, color="SpecialTextColor"),
+        Label("ДекорацияСвояМодель", "", hstretch=True),
         Field("Переписка", "Переписка", title_location="None", read_only=True, multiline=True, height=8,
               hstretch=True, vstretch=True),
         Group(
