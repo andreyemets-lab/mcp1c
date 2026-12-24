@@ -107,7 +107,7 @@ FORM = Form(
         Attr("Задание", "CatalogRef.mcp1c_ЗаданияНаполнения", title="Завдання"),
         Attr("Показывать", "String(20)", title="Показувати"),
         Attr("Список", "DynamicList", dynamic_list={
-            "main_table": "InformationRegister.mcp1c_НаполнениеЭлементы",
+            "main_table": "InformationRegister.mcp1c_ОчередьЭлементов",
             "use_always": ["Идентификатор", "Состояние"], "order": ["Представление"]}),
         Attr("Тексты", "ValueTable", columns=[
             Col("Ключ", "String(10)"),
@@ -124,7 +124,7 @@ FORM = Form(
         Attr("ПросмотрТекущего", "String"),
         Attr("ДанныеЭлемента", "String"),
         Attr("ТекущийИдентификатор", "String(36)"),
-        Attr("ТекущееСостояние", "EnumRef.mcp1c_СостоянияНаполнения"),
+        Attr("ТекущееСостояние", "EnumRef.mcp1c_СостоянияЭлементов"),
         Attr("КлючТекста", "String(10)"),
         Attr("ФоновоеЗадание", "UUID"),
         Attr("АдресИтога", "String"),

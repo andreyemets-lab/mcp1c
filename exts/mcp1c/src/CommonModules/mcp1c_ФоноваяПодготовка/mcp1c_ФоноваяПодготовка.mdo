@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="1b067a0e-362c-4bd6-b695-94ed1cbd4d85">
+  <name>mcp1c_ФоноваяПодготовка</name>
+  <synonym>
+    <key>ru</key>
+    <value>MCP: фоновая подготовка</value>
+  </synonym>
+  <comment>Фоновые задания, которые берут элементы из очереди и спрашивают модель (п. 9.9 ТЗ)</comment>
+  <server>true</server>
+  <externalConnection>true</externalConnection>
+  <clientOrdinaryApplication>true</clientOrdinaryApplication>
+</mdclass:CommonModule>

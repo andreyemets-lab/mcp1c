@@ -19,7 +19,7 @@
 		</right>
 	</object>
 	<object>
-		<name>InformationRegister.mcp1c_НаполнениеЭлементы</name>
+		<name>InformationRegister.mcp1c_ОчередьЭлементов</name>
 		<right>
 			<name>Read</name>
 			<value>true</value>

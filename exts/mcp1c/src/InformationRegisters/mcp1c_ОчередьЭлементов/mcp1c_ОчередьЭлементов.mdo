@@ -9,34 +9,34 @@
     <recordType typeId="b85e663c-ce9b-4db6-b3bd-ca35bf4d4516" valueTypeId="5ed7f8b4-4db1-4ffa-ad77-7b25d16e6f56"/>
     <recordManagerType typeId="ec2d0992-6a00-4feb-b654-24119f0ffeeb" valueTypeId="df46dd2a-b4ee-4f7d-9c12-786f0d3078e1"/>
   </producedTypes>
-  <name>mcp1c_НаполнениеЭлементы</name>
+  <name>mcp1c_ОчередьЭлементов</name>
   <synonym>
     <key>ru</key>
-    <value>Наполнение справочников: очередь (MCP)</value>
+    <value>Очередь элементов заданий (MCP)</value>
   </synonym>
   <synonym>
     <key>uk</key>
-    <value>Наповнення довідників: черга (MCP)</value>
+    <value>Черга елементів завдань (MCP)</value>
   </synonym>
-  <comment>Элементы заданий наполнения: состояние, замечания, расход. Ссылка хранится идентификатором: справочник задает задание (п. 9.9 ТЗ)</comment>
+  <comment>Элементы справочников, которые готовит модель: состояние, замечания, расход. Ссылка хранится идентификатором: справочник задает задание (п. 9.9 ТЗ)</comment>
   <useStandardCommands>true</useStandardCommands>
   <editType>InDialog</editType>
   <dataLockControlMode>Managed</dataLockControlMode>
   <recordPresentation>
     <key>ru</key>
-    <value>Элемент задания наполнения</value>
+    <value>Элемент задания</value>
   </recordPresentation>
   <recordPresentation>
     <key>uk</key>
-    <value>Елемент завдання наповнення</value>
+    <value>Елемент завдання</value>
   </recordPresentation>
   <listPresentation>
     <key>ru</key>
-    <value>Наполнение справочников: очередь</value>
+    <value>Очередь элементов заданий</value>
   </listPresentation>
   <listPresentation>
     <key>uk</key>
-    <value>Наповнення довідників: черга</value>
+    <value>Черга елементів завдань</value>
   </listPresentation>
   <resources uuid="4c9efcdd-71a2-46b9-b757-1563b48880c8">
     <name>Состояние</name>
@@ -49,7 +49,7 @@
       <value>Стан</value>
     </synonym>
     <type>
-      <types>EnumRef.mcp1c_СостоянияНаполнения</types>
+      <types>EnumRef.mcp1c_СостоянияЭлементов</types>
     </type>
     <minValue xsi:type="core:UndefinedValue"/>
     <maxValue xsi:type="core:UndefinedValue"/>
@@ -263,6 +263,29 @@
     <synonym>
       <key>uk</key>
       <value>Токенів</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>10</precision>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="cfadebd8-836f-41c5-94b3-455eebd24ad6">
+    <name>Поисков</name>
+    <synonym>
+      <key>ru</key>
+      <value>Поисков</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Пошуків</value>
     </synonym>
     <type>
       <types>Number</types>

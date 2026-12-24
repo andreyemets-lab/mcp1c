@@ -5,14 +5,14 @@
     <listType typeId="dc6fefb5-2483-4ad0-a5a8-ce3bb5428e24" valueTypeId="11a2c682-d906-4f52-a3b1-08355f0dd805"/>
     <managerType typeId="242618ef-cecd-4273-8bd6-ee99da917732" valueTypeId="65fdcad5-6e04-419d-b779-c3e4b6716def"/>
   </producedTypes>
-  <name>mcp1c_СостоянияНаполнения</name>
+  <name>mcp1c_СостоянияЭлементов</name>
   <synonym>
     <key>ru</key>
-    <value>Состояния наполнения справочников (MCP)</value>
+    <value>Состояния элементов заданий (MCP)</value>
   </synonym>
   <synonym>
     <key>uk</key>
-    <value>Стани наповнення довідників (MCP)</value>
+    <value>Стани елементів завдань (MCP)</value>
   </synonym>
   <useStandardCommands>true</useStandardCommands>
   <quickChoice>true</quickChoice>

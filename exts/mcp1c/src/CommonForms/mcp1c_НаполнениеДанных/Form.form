@@ -2023,7 +2023,7 @@
       <segments>Список.Состояние</segments>
     </notDefaultUseAlwaysAttributes>
     <extInfo xsi:type="form:DynamicListExtInfo">
-      <mainTable>InformationRegister.mcp1c_НаполнениеЭлементы</mainTable>
+      <mainTable>InformationRegister.mcp1c_ОчередьЭлементов</mainTable>
       <dynamicDataRead>true</dynamicDataRead>
       <autoFillAvailableFields>true</autoFillAvailableFields>
       <autoSaveUserSettings>true</autoSaveUserSettings>
@@ -2246,7 +2246,7 @@
     <name>ТекущееСостояние</name>
     <id>10</id>
     <valueType>
-      <types>EnumRef.mcp1c_СостоянияНаполнения</types>
+      <types>EnumRef.mcp1c_СостоянияЭлементов</types>
     </valueType>
     <view>
       <common>true</common>
