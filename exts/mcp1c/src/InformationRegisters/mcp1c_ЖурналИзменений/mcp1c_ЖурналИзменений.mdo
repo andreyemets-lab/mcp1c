@@ -12,32 +12,32 @@
   <name>mcp1c_ЖурналИзменений</name>
   <synonym>
     <key>ru</key>
-    <value>Журнал изменений из чата (MCP)</value>
+    <value>Журнал изменений данных (MCP)</value>
   </synonym>
   <synonym>
     <key>uk</key>
-    <value>Журнал змін з чату (MCP)</value>
+    <value>Журнал змін даних (MCP)</value>
   </synonym>
-  <comment>Значения, записанные пользователями из чата с AI: что было, что стало, откуда; для отката и аудита (п. 9.6 ТЗ)</comment>
+  <comment>Значения, записанные пользователями из чата с AI и из наполнения справочников: что было, что стало, откуда; для отката и аудита (п. 9.6, 9.9 ТЗ)</comment>
   <useStandardCommands>true</useStandardCommands>
   <editType>InDialog</editType>
   <defaultListForm>InformationRegister.mcp1c_ЖурналИзменений.Form.ФормаСписка</defaultListForm>
   <dataLockControlMode>Managed</dataLockControlMode>
   <recordPresentation>
     <key>ru</key>
-    <value>Изменение из чата</value>
+    <value>Изменение данных</value>
   </recordPresentation>
   <recordPresentation>
     <key>uk</key>
-    <value>Зміна з чату</value>
+    <value>Зміна даних</value>
   </recordPresentation>
   <listPresentation>
     <key>ru</key>
-    <value>Журнал изменений из чата</value>
+    <value>Журнал изменений данных</value>
   </listPresentation>
   <listPresentation>
     <key>uk</key>
-    <value>Журнал змін з чату</value>
+    <value>Журнал змін даних</value>
   </listPresentation>
   <resources uuid="3fe7b3a6-a626-4787-9801-8f18d3fba8cf">
     <name>Было</name>
