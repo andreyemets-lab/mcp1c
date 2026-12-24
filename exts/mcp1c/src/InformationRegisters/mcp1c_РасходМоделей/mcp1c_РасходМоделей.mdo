@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:InformationRegister xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:core="http://g5.1c.ru/v8/dt/mcore" xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="0138414d-e808-4fb8-8236-a5adf5c298b0">
+  <producedTypes>
+    <selectionType typeId="ce6d7388-de69-47c6-bacb-6763d76dc7d5" valueTypeId="3f0c52cb-2675-4fc1-aed9-0de3fae0d298"/>
+    <listType typeId="ae6338d1-541a-4628-9ac0-917adc23ba64" valueTypeId="b336d8f1-3505-431e-8cf1-73794dbc2bee"/>
+    <managerType typeId="a3f3d872-394e-4060-9b49-9f7a1c6511b1" valueTypeId="b94b371c-dd37-44ed-a11f-f53f5f2edd57"/>
+    <recordSetType typeId="f7f56146-b1a2-460d-9cfa-6669ea4767df" valueTypeId="e86100ab-9c3c-4099-a379-d07350a0f0f1"/>
+    <recordKeyType typeId="f6830397-1045-461d-8588-bc2ca490b8b4" valueTypeId="6a4de649-ba38-4631-b4e8-60d4241de841"/>
+    <recordType typeId="e23aca07-000c-40b4-b4e0-8f2ca3872079" valueTypeId="2ac5931b-2d6e-4787-afca-e448c78df398"/>
+    <recordManagerType typeId="f6854d4b-5dfc-4867-855e-b26661417eac" valueTypeId="5fb91705-fc2f-40c4-9f48-79416792148f"/>
+  </producedTypes>
+  <name>mcp1c_РасходМоделей</name>
+  <synonym>
+    <key>ru</key>
+    <value>Расход токенов моделей (MCP)</value>
+  </synonym>
+  <synonym>
+    <key>uk</key>
+    <value>Витрати токенів моделей (MCP)</value>
+  </synonym>
+  <comment>Токены и поиски запросов к моделям по дням, провайдерам и назначениям (п. 9.5 ТЗ)</comment>
+  <useStandardCommands>true</useStandardCommands>
+  <editType>InDialog</editType>
+  <dataLockControlMode>Managed</dataLockControlMode>
+  <recordPresentation>
+    <key>ru</key>
+    <value>Расход модели</value>
+  </recordPresentation>
+  <recordPresentation>
+    <key>uk</key>
+    <value>Витрати моделі</value>
+  </recordPresentation>
+  <listPresentation>
+    <key>ru</key>
+    <value>Расход токенов моделей</value>
+  </listPresentation>
+  <listPresentation>
+    <key>uk</key>
+    <value>Витрати токенів моделей</value>
+  </listPresentation>
+  <resources uuid="1c5540db-b88e-47f8-a36e-7c9d829518b7">
+    <name>Обращений</name>
+    <synonym>
+      <key>ru</key>
+      <value>Обращений</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Звернень</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>15</precision>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <toolTip>
+      <key>ru</key>
+      <value>Ответы чата и запросы общего вызова модели; один ответ чата - несколько запросов к провайдеру</value>
+    </toolTip>
+    <toolTip>
+      <key>uk</key>
+      <value>Відповіді чату й запити спільного виклику моделі; одна відповідь чату - кілька запитів до провайдера</value>
+    </toolTip>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </resources>
+  <resources uuid="98364561-8b9a-429d-b136-cb7e917373ae">
+    <name>ТокеновВход</name>
+    <synonym>
+      <key>ru</key>
+      <value>Токенов запросов</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Токенів запитів</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>15</precision>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </resources>
+  <resources uuid="4849cfca-a463-4084-8764-9dedea24af61">
+    <name>ТокеновИзКэша</name>
+    <synonym>
+      <key>ru</key>
+      <value>Из них из кэша</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>З них з кешу</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>15</precision>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <toolTip>
+      <key>ru</key>
+      <value>Токены запросов, прочитанные из кэша провайдера по сниженной цене</value>
+    </toolTip>
+    <toolTip>
+      <key>uk</key>
+      <value>Токени запитів, прочитані з кешу провайдера за зниженою ціною</value>
+    </toolTip>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </resources>
+  <resources uuid="a713cbc8-b8c0-4656-a952-3914b82d03d5">
+    <name>ТокеновВыход</name>
+    <synonym>
+      <key>ru</key>
+      <value>Токенов ответов</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Токенів відповідей</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>15</precision>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <toolTip>
+      <key>ru</key>
+      <value>Токены ответов вместе с размышлениями модели</value>
+    </toolTip>
+    <toolTip>
+      <key>uk</key>
+      <value>Токени відповідей разом з міркуваннями моделі</value>
+    </toolTip>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </resources>
+  <resources uuid="241c5fa6-bd26-43cc-9c93-22434520834b">
+    <name>Поисков</name>
+    <synonym>
+      <key>ru</key>
+      <value>Поисков в интернете</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Пошуків в інтернеті</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>15</precision>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </resources>
+  <dimensions uuid="129a2a45-1e96-45ce-9604-ef52296b77da">
+    <name>Дата</name>
+    <synonym>
+      <key>ru</key>
+      <value>Дата</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Дата</value>
+    </synonym>
+    <type>
+      <types>Date</types>
+      <dateQualifiers>
+        <dateFractions>Date</dateFractions>
+      </dateQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+    <mainFilter>true</mainFilter>
+  </dimensions>
+  <dimensions uuid="f5855843-15bc-4bd9-bf54-7676a16f93f7">
+    <name>Провайдер</name>
+    <synonym>
+      <key>ru</key>
+      <value>Провайдер</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Провайдер</value>
+    </synonym>
+    <type>
+      <types>CatalogRef.mcp1c_ПровайдерыAI</types>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+    <mainFilter>true</mainFilter>
+  </dimensions>
+  <dimensions uuid="7251bdd5-d9fe-4934-b890-89eeb0f3e215">
+    <name>Назначение</name>
+    <synonym>
+      <key>ru</key>
+      <value>Назначение</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Призначення</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>100</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+    <mainFilter>true</mainFilter>
+  </dimensions>
+</mdclass:InformationRegister>

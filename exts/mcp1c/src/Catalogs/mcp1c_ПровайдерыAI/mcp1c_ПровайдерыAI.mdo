@@ -16,7 +16,7 @@
     <key>uk</key>
     <value>Провайдери моделей (MCP)</value>
   </synonym>
-  <comment>Провайдеры моделей для чата в 1С (п. 9.4 ТЗ); ключи API - в регистре mcp1c_НастройкиСервера</comment>
+  <comment>Провайдеры моделей для чата в 1С и общего вызова модели (п. 9.4, 9.5 ТЗ); ключи API - в регистре mcp1c_НастройкиСервера</comment>
   <useStandardCommands>true</useStandardCommands>
   <inputByString>Catalog.mcp1c_ПровайдерыAI.StandardAttribute.Description</inputByString>
   <fullTextSearchOnInputByString>DontUse</fullTextSearchOnInputByString>
@@ -123,11 +123,11 @@
     </type>
     <toolTip>
       <key>ru</key>
-      <value>Идентификатор модели провайдера, например claude-sonnet-4-5, gpt-5, gemini-2.5-pro, qwen3:14b</value>
+      <value>Идентификатор модели провайдера, например claude-sonnet-5-6, gpt-6.3-astra, gemini-3.8-flash, qwen3.5:9b</value>
     </toolTip>
     <toolTip>
       <key>uk</key>
-      <value>Ідентифікатор моделі провайдера, наприклад claude-sonnet-4-5, gpt-5, gemini-2.5-pro, qwen3:14b</value>
+      <value>Ідентифікатор моделі провайдера, наприклад claude-sonnet-5-6, gpt-6.3-astra, gemini-3.8-flash, qwen3.5:9b</value>
     </toolTip>
     <minValue xsi:type="core:UndefinedValue"/>
     <maxValue xsi:type="core:UndefinedValue"/>
@@ -154,11 +154,42 @@
     </type>
     <toolTip>
       <key>ru</key>
-      <value>Наибольшая длина одного ответа модели; 0 - 4096</value>
+      <value>Наибольшая длина одного ответа модели вместе с размышлениями; 0 - по умолчанию: 16000 у облачных провайдеров, 4096 у OpenAI-совместимых</value>
     </toolTip>
     <toolTip>
       <key>uk</key>
-      <value>Найбільша довжина однієї відповіді моделі; 0 - 4096</value>
+      <value>Найбільша довжина однієї відповіді моделі разом з міркуваннями; 0 - за замовчуванням: 16000 у хмарних провайдерів, 4096 в OpenAI-сумісних</value>
+    </toolTip>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="fca2c6a9-9434-427e-98bc-4a213444d29f">
+    <name>ЛимитТокеновВМесяц</name>
+    <synonym>
+      <key>ru</key>
+      <value>Лимит токенов в месяц</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Ліміт токенів на місяць</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>12</precision>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <toolTip>
+      <key>ru</key>
+      <value>Токены запросов и ответов с начала месяца, после которых запросы к провайдеру не отправляются; 0 - без лимита</value>
+    </toolTip>
+    <toolTip>
+      <key>uk</key>
+      <value>Токени запитів і відповідей з початку місяця, після яких запити до провайдера не надсилаються; 0 - без ліміту</value>
     </toolTip>
     <minValue xsi:type="core:UndefinedValue"/>
     <maxValue xsi:type="core:UndefinedValue"/>

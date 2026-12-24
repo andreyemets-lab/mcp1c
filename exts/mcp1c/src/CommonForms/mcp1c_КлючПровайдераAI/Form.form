@@ -175,7 +175,7 @@
       <representationInContextMenu>Auto</representationInContextMenu>
     </items>
     <items xsi:type="form:Button">
-      <name>ФормаУдалить</name>
+      <name>ФормаПроверить</name>
       <id>12</id>
       <visible>true</visible>
       <enabled>true</enabled>
@@ -183,8 +183,33 @@
         <common>true</common>
       </userVisible>
       <extendedTooltip>
-        <name>ФормаУдалитьРасширеннаяПодсказка</name>
+        <name>ФормаПроверитьРасширеннаяПодсказка</name>
         <id>13</id>
+        <type>Label</type>
+        <autoMaxWidth>true</autoMaxWidth>
+        <autoMaxHeight>true</autoMaxHeight>
+        <extInfo xsi:type="form:LabelDecorationExtInfo">
+          <horizontalAlign>Left</horizontalAlign>
+        </extInfo>
+      </extendedTooltip>
+      <commandName>Form.Command.Проверить</commandName>
+      <representation>Auto</representation>
+      <autoMaxWidth>true</autoMaxWidth>
+      <autoMaxHeight>true</autoMaxHeight>
+      <placementArea>UserCmds</placementArea>
+      <representationInContextMenu>Auto</representationInContextMenu>
+    </items>
+    <items xsi:type="form:Button">
+      <name>ФормаУдалить</name>
+      <id>14</id>
+      <visible>true</visible>
+      <enabled>true</enabled>
+      <userVisible>
+        <common>true</common>
+      </userVisible>
+      <extendedTooltip>
+        <name>ФормаУдалитьРасширеннаяПодсказка</name>
+        <id>15</id>
         <type>Label</type>
         <autoMaxWidth>true</autoMaxWidth>
         <autoMaxHeight>true</autoMaxHeight>
@@ -201,7 +226,7 @@
     </items>
     <items xsi:type="form:Button">
       <name>ФормаЗакрыть</name>
-      <id>14</id>
+      <id>16</id>
       <visible>true</visible>
       <enabled>true</enabled>
       <userVisible>
@@ -209,7 +234,7 @@
       </userVisible>
       <extendedTooltip>
         <name>ФормаЗакрытьРасширеннаяПодсказка</name>
-        <id>15</id>
+        <id>17</id>
         <type>Label</type>
         <autoMaxWidth>true</autoMaxWidth>
         <autoMaxHeight>true</autoMaxHeight>
@@ -306,6 +331,35 @@
     <currentRowUse>DontUse</currentRowUse>
   </formCommands>
   <formCommands>
+    <name>Проверить</name>
+    <title>
+      <key>ru</key>
+      <value>Перевірити</value>
+    </title>
+    <title>
+      <key>uk</key>
+      <value>Перевірити</value>
+    </title>
+    <id>2</id>
+    <toolTip>
+      <key>ru</key>
+      <value>Зберегти введений ключ і надіслати провайдеру короткий пробний запит</value>
+    </toolTip>
+    <toolTip>
+      <key>uk</key>
+      <value>Зберегти введений ключ і надіслати провайдеру короткий пробний запит</value>
+    </toolTip>
+    <use>
+      <common>true</common>
+    </use>
+    <action xsi:type="form:FormCommandHandlerContainer">
+      <handler>
+        <name>Проверить</name>
+      </handler>
+    </action>
+    <currentRowUse>DontUse</currentRowUse>
+  </formCommands>
+  <formCommands>
     <name>УдалитьКлюч</name>
     <title>
       <key>ru</key>
@@ -315,7 +369,7 @@
       <key>uk</key>
       <value>Видалити ключ</value>
     </title>
-    <id>2</id>
+    <id>3</id>
     <toolTip>
       <key>ru</key>
       <value>Видалити ключ API провайдера</value>
