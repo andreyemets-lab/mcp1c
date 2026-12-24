@@ -12,6 +12,7 @@
 import argparse
 import json
 import pathlib
+import re
 import sys
 
 
@@ -77,7 +78,7 @@ def main():
     for path in sorted(root.rglob('*.bsl')):
         text = path.read_text(encoding='utf-8-sig')
         for line, value, prefix, after in literals(text):
-            if not value.lstrip().upper().startswith('ВЫБРАТЬ'):
+            if not re.match(r'\s*ВЫБРАТЬ\s', value, re.IGNORECASE):
                 continue
             # Части текста: склейка, подстановки СтрШаблон, построчная сборка через Добавить.
             partial = (prefix.endswith('+') or after == '+' or '%1' in value
