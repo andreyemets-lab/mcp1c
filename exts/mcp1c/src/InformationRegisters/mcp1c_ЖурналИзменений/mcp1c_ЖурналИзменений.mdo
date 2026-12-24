@@ -365,14 +365,14 @@
     <mainFilter>true</mainFilter>
   </dimensions>
   <dimensions uuid="60929cc5-0400-49eb-9deb-ec6f608d4b6f">
-    <name>НомерСтроки</name>
+    <name>НомерИзменения</name>
     <synonym>
       <key>ru</key>
-      <value>Номер строки</value>
+      <value>Номер изменения</value>
     </synonym>
     <synonym>
       <key>uk</key>
-      <value>Номер рядка</value>
+      <value>Номер зміни</value>
     </synonym>
     <type>
       <types>Number</types>
