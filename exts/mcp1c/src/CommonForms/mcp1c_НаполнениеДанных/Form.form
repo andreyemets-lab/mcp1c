@@ -2019,6 +2019,9 @@
     <notDefaultUseAlwaysAttributes xsi:type="form:DataPath">
       <segments>Список.Идентификатор</segments>
     </notDefaultUseAlwaysAttributes>
+    <notDefaultUseAlwaysAttributes xsi:type="form:DataPath">
+      <segments>Список.Состояние</segments>
+    </notDefaultUseAlwaysAttributes>
     <extInfo xsi:type="form:DynamicListExtInfo">
       <mainTable>InformationRegister.mcp1c_НаполнениеЭлементы</mainTable>
       <dynamicDataRead>true</dynamicDataRead>
@@ -2240,8 +2243,37 @@
     </edit>
   </attributes>
   <attributes>
-    <name>ФоновоеЗадание</name>
+    <name>ТекущееСостояние</name>
     <id>10</id>
+    <valueType>
+      <types>EnumRef.mcp1c_СостоянияНаполнения</types>
+    </valueType>
+    <view>
+      <common>true</common>
+    </view>
+    <edit>
+      <common>true</common>
+    </edit>
+  </attributes>
+  <attributes>
+    <name>КлючТекста</name>
+    <id>11</id>
+    <valueType>
+      <types>String</types>
+      <stringQualifiers>
+        <length>10</length>
+      </stringQualifiers>
+    </valueType>
+    <view>
+      <common>true</common>
+    </view>
+    <edit>
+      <common>true</common>
+    </edit>
+  </attributes>
+  <attributes>
+    <name>ФоновоеЗадание</name>
+    <id>12</id>
     <valueType>
       <types>UUID</types>
     </valueType>
@@ -2254,7 +2286,7 @@
   </attributes>
   <attributes>
     <name>АдресИтога</name>
-    <id>11</id>
+    <id>13</id>
     <valueType>
       <types>String</types>
       <stringQualifiers/>
@@ -2268,7 +2300,7 @@
   </attributes>
   <attributes>
     <name>ПрежнееСостояние</name>
-    <id>12</id>
+    <id>14</id>
     <valueType>
       <types>String</types>
       <stringQualifiers/>
