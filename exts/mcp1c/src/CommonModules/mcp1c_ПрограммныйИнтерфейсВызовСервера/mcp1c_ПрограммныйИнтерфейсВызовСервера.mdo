@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="8895431d-0ef4-475c-8d85-6eaca8baed75">
+  <name>mcp1c_ПрограммныйИнтерфейсВызовСервера</name>
+  <synonym>
+    <key>ru</key>
+    <value>MCP: программный интерфейс (вызов сервера)</value>
+  </synonym>
+  <comment>Функции для кода форм обычного приложения и внешнего соединения (п. 9.9 ТЗ)</comment>
+  <server>true</server>
+  <serverCall>true</serverCall>
+</mdclass:CommonModule>

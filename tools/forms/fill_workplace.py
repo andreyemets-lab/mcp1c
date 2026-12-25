@@ -34,7 +34,7 @@ FORM = Form(
         Button("ФормаОбновить", "Обновить", representation="Text"),
         Button("ФормаЗакрыть", "Form.StandardCommand.Close"),
     ],
-    parameters=[Param("Задание", "CatalogRef.mcp1c_ЗаданияНаполнения")],
+    parameters=[Param("Задание", ["CatalogRef.mcp1c_ЗаданияНаполнения", "String"])],
     items=[
         Group(
             "ГруппаЗадание",

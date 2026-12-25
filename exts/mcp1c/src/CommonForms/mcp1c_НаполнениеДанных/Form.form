@@ -2635,6 +2635,8 @@
     <name>Задание</name>
     <valueType>
       <types>CatalogRef.mcp1c_ЗаданияНаполнения</types>
+      <types>String</types>
+      <stringQualifiers/>
     </valueType>
   </parameters>
   <commandInterface>
