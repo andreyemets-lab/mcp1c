@@ -304,7 +304,8 @@ deploy/                        шаблони: публікація 1С, nginx, 
                                пакети перевірок (профіль + інструменти, генеруються з tools/packs)
 delivery/src/                  модулі лише поставки для баз без розширень (tools/build_delivery.py)
 skills/mcp1c/                  скіл для AI-клієнтів: як відповідати на запитання з даних 1С через сервер
-tests/                         модульні тести OneScript для модулів чистої логіки
+tests/                         модульні тести OneScript для модулів чистої логіки; tests/platform - перевірки наповнення
+                               довідників і цін на копії бази
 tools/                         перевірки метаданих, синтаксису й текстів запитів, звіт BSL LS, smoke-тести сервера й OAuth,
                                збирання й встановлення .cfe, генератори керованих форм (tools/forms) і пакетів
                                налаштувань (tools/packs)
@@ -521,3 +522,14 @@ powershell -ExecutionPolicy Bypass -File tools/check_queries.ps1 -Queries querie
 Синтаксис тих самих текстів і запитів пакетів (`deploy/packs`) без платформи перевіряє `tools/bsl-syntax/check-queries.mjs` (його запускає CI), а запити пакета на базі виконує `tools/packs/run_pack.ps1` — див. [опис пакета](docs/erp-accounting.md#як-змінити-або-додати-перевірку).
 
 `tools/build_cfe.ps1` додатково перевіряє проєкт EDT CLI (без робочої області EDT — ті самі перевірки, зокрема типів за документуючими коментарями) і компілює модулі розширення платформою в усіх контекстах.
+
+Наповнення довідників і ціни конкурентів цілком — від черги до затвердження й повернення — перевіряють сценарії `tests/platform` на **копії** бази через зовнішнє з'єднання. Замість моделі відповідає макет, тож ключ не потрібен і витрат немає:
+
+```powershell
+python tools/model_stub.py
+powershell -ExecutionPolicy Bypass -File tests/platform/content.ps1 -Connection 'File="C:\Bases\Copy";Usr="Адміністратор";Pwd="";'
+powershell -ExecutionPolicy Bypass -File tests/platform/prices.ps1 -Connection 'File="C:\Bases\Copy";Usr="Адміністратор";Pwd="";'
+powershell -ExecutionPolicy Bypass -File tests/platform/clean.ps1 -Connection 'File="C:\Bases\Copy";Usr="Адміністратор";Pwd="";'
+```
+
+`content.ps1` змінює описи кількох елементів довідника. `prices.ps1 -PagesFile` додатково перевіряє розбір справжніх сторінок магазинів.
