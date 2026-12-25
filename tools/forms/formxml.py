@@ -574,13 +574,14 @@ class Button(Item):
 
     def __init__(self, name: str, command: str, title: str | None = None, tooltip: str | None = None,
                  visible: bool = True, enabled: bool = True, type: str = "UsualButton", default: bool = False,
-                 representation: str = "Auto", picture: str | None = None) -> None:
+                 representation: str = "Auto", picture: str | None = None, width: int | None = None) -> None:
         super().__init__(name, title, tooltip, visible, enabled)
         self.command = command if "." in command else "Form.Command." + command
         self.type: str | None = type
         self.default = default
         self.representation = representation
         self.picture = picture
+        self.width = width
 
     def write(self, x: Xml, ids: Ids) -> None:
         x.open("items", "form:Button")
@@ -594,6 +595,7 @@ class Button(Item):
         x.leaf("commandName", self.command)
         x.leaf("representation", self.representation)
         x.leaf("defaultButton", self.default)
+        x.leaf("width", self.width)
         x.leaf("autoMaxWidth", True)
         x.leaf("autoMaxHeight", True)
         x.leaf("placementArea", "UserCmds")

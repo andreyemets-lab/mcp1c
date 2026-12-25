@@ -989,6 +989,7 @@
         <commandName>Form.Command.Отправить</commandName>
         <representation>Auto</representation>
         <defaultButton>true</defaultButton>
+        <width>12</width>
         <autoMaxWidth>true</autoMaxWidth>
         <autoMaxHeight>true</autoMaxHeight>
         <placementArea>UserCmds</placementArea>
@@ -1014,6 +1015,7 @@
         <type>UsualButton</type>
         <commandName>Form.Command.Отменить</commandName>
         <representation>Auto</representation>
+        <width>12</width>
         <autoMaxWidth>true</autoMaxWidth>
         <autoMaxHeight>true</autoMaxHeight>
         <placementArea>UserCmds</placementArea>
