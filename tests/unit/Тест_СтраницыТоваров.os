@@ -56,6 +56,7 @@
 Процедура ТестОшибкаАдреса() Экспорт
 
 	Подходят = "https://shop.kz/offer/mfu-canon/,https://shop.kz/?id=15,http://technodom.kz/p/tv-123,"
+		+ "https://shop.kz/searchlight-ev6421bk,"
 		+ "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AbC";
 	Для Каждого Адрес Из СтрРазделить(Подходят, ",") Цикл
 		Утв.Равно(mcp1c_СтраницыТоваров.ОшибкаАдреса(Адрес), "", Адрес);
@@ -63,6 +64,8 @@
 	Утв.Содержит(mcp1c_СтраницыТоваров.ОшибкаАдреса("https://shop.kz/"), "головну");
 	Утв.Содержит(mcp1c_СтраницыТоваров.ОшибкаАдреса("https://shop.kz"), "головну");
 	Утв.Содержит(mcp1c_СтраницыТоваров.ОшибкаАдреса("https://shop.kz/search/?q=canon"), "пошук");
+	Утв.Содержит(mcp1c_СтраницыТоваров.ОшибкаАдреса("https://shop.kz/search?search_term=canon"), "пошук");
+	Утв.Содержит(mcp1c_СтраницыТоваров.ОшибкаАдреса("https://shop.kz/?s=canon&post_type=product"), "пошук");
 	Утв.Содержит(mcp1c_СтраницыТоваров.ОшибкаАдреса("https://shop.kz/catalog?page=2&query=canon"), "пошук");
 	Утв.Содержит(mcp1c_СтраницыТоваров.ОшибкаАдреса("https://www.google.com/aclk?sa=l"), "пошук");
 	Утв.Содержит(mcp1c_СтраницыТоваров.ОшибкаАдреса(""), "немає адреси");
@@ -214,6 +217,12 @@
 	Утв.Равно(Сведения(Есть, 1).Наличие, "yes");
 	Утв.Равно(Сведения(Есть + Нет, 1).Наличие, "", "у одного варианта есть, у другого нет");
 	Утв.Равно(Сведения("<p>в наявності</p>", 1).Наличие, "");
+
+	JSONLD = "<script type=""application/ld+json"">{""availability"":""%1""}</script>";
+	Утв.Равно(Сведения(СтрЗаменить(JSONLD, "%1", "https:\/\/schema.org\/InStock"), 1).Наличие, "yes", "слеши PHP");
+	Утв.Равно(Сведения(СтрЗаменить(JSONLD, "%1", "PreOrder"), 1).Наличие, "no", "ожидается");
+	Утв.Равно(Сведения("<meta property=""product:availability"" content=""in stock"">", 1).Наличие, "yes", "Open Graph");
+	Утв.Равно(Сведения("<meta property=""og:availability"" content=""out of stock"">", 1).Наличие, "no", "Open Graph");
 
 КонецПроцедуры
 

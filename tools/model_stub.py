@@ -121,7 +121,7 @@ def compose(text: dict, element: dict, mode: str, correction: bool) -> str:
 
 
 def compose_offers(instructions: str, element: dict, mode: str) -> dict:
-    """Offers of shops for one product: the sites of the task go first, the price depends on the number of the element."""
+    """Offers of shops for one product: the sites of the task go first, the price depends on the element's number."""
     currency = (re.search(r"у валюті ([A-Z]{3})", instructions) or [None, "UAH"])[1]
     sites = (re.search(r"на цих сайтах: ([^ ]+(?:, [^ ]+)*)\.(?: |$)", instructions, flags=re.M) or [None, ""])[1]
     shops = [site for site in sites.split(", ") if site] + [f"shop-{letter}.example.com" for letter in "abc"]
@@ -142,7 +142,8 @@ def compose_offers(instructions: str, element: dict, mode: str) -> dict:
     if mode == "spread":
         offers.append(offer("spare-parts.example.com", price / 10))
     elif mode == "bad":
-        offers = [offer("similar.example.com", price, match="similar"), offer("stock.example.com", price, in_stock="no"),
+        offers = [offer("similar.example.com", price, match="similar"),
+                  offer("stock.example.com", price, in_stock="no"),
                   offer("currency.example.com", price, currency="USD"),
                   offer("home.example.com", price, url="https://home.example.com/"),
                   offer("search.example.com", price, url="https://search.example.com/search?q=1")]
