@@ -82,6 +82,14 @@ function Clear-Task($module, $task) {
     while (M $sel 'Следующий' @()) { $ids += [string](P $sel 'Ид') }
     if ($ids.Count) { M $module 'Убрать' @($task, (NewArray $ids)) | Out-Null }
 }
+# Використане завдання видаляється разом зі своїми записами в регістрах.
+function Check-Delete($task, [string[]]$registers) {
+    M (M $task 'ПолучитьОбъект' @()) 'Удалить' @() | Out-Null
+    foreach ($reg in $registers) {
+        $left = [int](Scalar "ВЫБРАТЬ КОЛИЧЕСТВО(*) КАК Итог ИЗ РегистрСведений.$reg КАК Тбл ГДЕ Тбл.Задание = &Зад" @{ 'Зад' = $task })
+        Check "$reg порожній" ($left -eq 0) "$left"
+    }
+}
 function Outcome($r) { "Готово=$(P $r 'Готово') Ошибок=$(P $r 'Ошибок') $(P $r 'ПоследняяОшибка')" }
 function FirstRefs([string]$object, [int]$count) {
     $l = @(); $sel = Rows "ВЫБРАТЬ ПЕРВЫЕ $count Тбл.Ссылка КАК Ссылка ИЗ $object КАК Тбл ГДЕ НЕ Тбл.ПометкаУдаления И НЕ Тбл.ЭтоГруппа УПОРЯДОЧИТЬ ПО Тбл.Наименование"
