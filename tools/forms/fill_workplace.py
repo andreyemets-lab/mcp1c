@@ -50,7 +50,7 @@ FORM = Form(
             Table(
                 "Список", "Список",
                 column("Представление", "Елемент", 26),
-                column("Состояние", "Стан", 11),
+                column("Состояние", "Стан", 12),
                 column("Замечаний", "Зауважень", 5),
                 column("Ошибка", "Чому не готово", 18),
                 column("Обновлено", "Змінено", 10),
@@ -63,9 +63,10 @@ FORM = Form(
             ),
             Group(
                 "ГруппаЭлемент",
-                Label("ДекорацияЭлемент", "", hstretch=True, hyperlink=True,
+                # Без ширини напис займав би місце за довжиною тексту і звужував список.
+                Label("ДекорацияЭлемент", "", width=50, hstretch=True, hyperlink=True,
                       events={"Click": "ДекорацияЭлементНажатие"}),
-                Label("ДекорацияОшибка", "", hstretch=True, color="SpecialTextColor"),
+                Label("ДекорацияОшибка", "", width=50, hstretch=True, color="SpecialTextColor"),
                 Table(
                     "Тексты", "Тексты",
                     Field("ТекстыНазвание", "Тексты.Название", title="Текст", read_only=True, width=16),

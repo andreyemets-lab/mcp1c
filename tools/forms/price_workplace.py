@@ -96,7 +96,7 @@ FORM = Form(
                 column("Цена", "Ціна", 8, format=MONEY),
                 column("НашаЦена", "Наша ціна", 8, format=MONEY),
                 column("Разница", "Наша, %", 8, format="ЧДЦ=1"),
-                column("Состояние", "Стан", 11),
+                column("Состояние", "Стан", 12),
                 column("Предложений", "Пропозицій", 5),
                 column("Замечания", "Зауваження", 18),
                 column("Ошибка", "Чому не готово", 14),
@@ -116,16 +116,17 @@ FORM = Form(
             ),
             Group(
                 "ГруппаЭлемент",
-                Label("ДекорацияЭлемент", "", hstretch=True, hyperlink=True,
+                # Без ширини напис займав би місце за довжиною тексту і звужував список.
+                Label("ДекорацияЭлемент", "", width=42, hstretch=True, hyperlink=True,
                       events={"Click": "ДекорацияЭлементНажатие"}),
                 Group(
                     "ГруппаЦена",
                     Field("НоваяЦена", "НоваяЦена", title="Ціна", width=12, min_value=0,
                           events={"OnChange": "НоваяЦенаПриИзменении"}),
-                    Label("ДекорацияЦена", "", hstretch=True),
+                    Label("ДекорацияЦена", "", width=24, hstretch=True),
                     group="Horizontal",
                 ),
-                Label("ДекорацияЗамечания", "", hstretch=True, color="SpecialTextColor"),
+                Label("ДекорацияЗамечания", "", width=42, hstretch=True, color="SpecialTextColor"),
                 Pages(
                     "СтраницыЭлемента",
                     Page(

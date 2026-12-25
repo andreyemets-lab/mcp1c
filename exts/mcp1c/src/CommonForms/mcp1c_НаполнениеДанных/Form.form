@@ -414,7 +414,7 @@
         <headerHorizontalAlign>Left</headerHorizontalAlign>
         <showInFooter>true</showInFooter>
         <extInfo xsi:type="form:InputFieldExtInfo">
-          <width>11</width>
+          <width>12</width>
           <autoMaxWidth>true</autoMaxWidth>
           <autoMaxHeight>true</autoMaxHeight>
           <wrap>true</wrap>
@@ -915,6 +915,7 @@
           <autoFill>true</autoFill>
         </contextMenu>
         <type>Label</type>
+        <width>50</width>
         <autoMaxHeight>true</autoMaxHeight>
         <horizontalStretch>true</horizontalStretch>
         <extInfo xsi:type="form:LabelDecorationExtInfo">
@@ -958,6 +959,7 @@
           <autoFill>true</autoFill>
         </contextMenu>
         <type>Label</type>
+        <width>50</width>
         <autoMaxHeight>true</autoMaxHeight>
         <horizontalStretch>true</horizontalStretch>
         <textColor xsi:type="core:ColorRef">
