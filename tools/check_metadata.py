@@ -21,7 +21,8 @@ Checks:
     columns, buttons point to form commands, event and command handlers exist in the form module;
   * subsystem command interfaces (CommandInterface.cmi) refer to existing objects;
   * BSL block keywords are balanced (Функция/КонецФункции, Если/КонецЕсли, ...);
-  * calls like mcp1c_Module.Method( point to an existing exported method.
+  * calls like mcp1c_Module.Method( point to an existing exported method; the number of arguments of these calls and of
+    the calls inside a module fits the parameters of the method.
 
 Usage: python tools/check_metadata.py [exts/mcp1c]
 """
@@ -372,7 +373,7 @@ class Checker:
     # --- BSL -----------------------------------------------------------------
     @staticmethod
     def strip_code(text: str) -> str:
-        """Removes comments and string literals, keeps line structure."""
+        """Removes comments and the text of string literals (the opening quote stays), keeps line structure."""
         out_lines = []
         in_string = False
         for line in text.splitlines():
@@ -395,6 +396,7 @@ class Checker:
                     i += 1
                     continue
                 if ch == '"':
+                    result.append(ch)
                     in_string = True
                     i += 1
                     continue
@@ -405,8 +407,35 @@ class Checker:
             out_lines.append("".join(result))
         return "\n".join(out_lines)
 
+    @staticmethod
+    def count_arguments(code: str, start: int) -> int:
+        """Arguments of a call; start is the position after the opening parenthesis."""
+        depth, commas, empty, position = 1, 0, True, start
+        while position < len(code):
+            char = code[position]
+            if char in "([":
+                depth += 1
+            elif char in ")]":
+                depth -= 1
+                if depth == 0:
+                    break
+            elif char == "," and depth == 1:
+                commas += 1
+            if not char.isspace():
+                empty = False
+            position += 1
+        return 0 if empty else commas + 1
+
+    def check_arguments(self, path: Path, code: str, match: re.Match[str], name: str, limits: tuple[int, int]) -> None:
+        count = self.count_arguments(code, match.end())
+        if not limits[0] <= count <= limits[1]:
+            line = code.count("\n", 0, match.start()) + 1
+            self.error(f"{self.rel(path)}:{line}: {name} is called with {count} argument(s), "
+                       f"needs {limits[0]}..{limits[1]}")
+
     def check_bsl(self) -> None:
         modules: dict[str, dict[str, bool]] = {}
+        parameters: dict[Path, dict[str, tuple[int, int]]] = {}
         sources: dict[Path, str] = {}
         for path in sorted(self.src.rglob("*.bsl")):
             try:
@@ -427,13 +456,23 @@ class Checker:
             if regions != end_regions:
                 self.error(f"{self.rel(path)}: #Область={regions} vs #КонецОбласти={end_regions}")
             methods: dict[str, bool] = {}
+            parameters[path] = {}
             for match in METHOD_DEF.finditer(code):
                 method = match.group(2)
+                names = [name for name in match.group(3).split(",") if name.strip()]
+                parameters[path][method] = (sum("=" not in name for name in names), len(names))
                 if method.lower() in (m.lower() for m in methods):
                     self.error(f"{self.rel(path)}: method {method} is defined twice")
                 methods[method] = bool(match.group(4))
             if path.parent.parent.name == "CommonModules":
                 modules[path.parent.name] = methods
+
+        for path, code in sources.items():
+            for match in re.finditer(r"(?<![\w.])([^\W\d]\w*)[ \t]*\(", code):
+                name = match.group(1)
+                definition = re.search(r"(Функция|Процедура)\s+$", code[max(0, match.start() - 12):match.start()], re.I)
+                if name in parameters[path] and not definition:
+                    self.check_arguments(path, code, match, name, parameters[path][name])
 
         if not self.prefix:
             return
@@ -447,6 +486,9 @@ class Checker:
                     self.error(f"{self.rel(path)}: {module}.{method} is not defined")
                 elif not modules[module][method]:
                     self.error(f"{self.rel(path)}: {module}.{method} is not exported")
+                else:
+                    owner = self.src / "CommonModules" / module / "Module.bsl"
+                    self.check_arguments(path, code, match, f"{module}.{method}", parameters[owner][method])
 
     def run(self) -> int:
         self.check_configuration()

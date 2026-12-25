@@ -5,6 +5,7 @@
       <group>NavigationPanelImportant</group>
       <commands>CommonForm.mcp1c_РабочееМесто.StandardCommand.Open</commands>
       <commands>CommonForm.mcp1c_ЧатAI.StandardCommand.Open</commands>
+      <commands>CommonForm.mcp1c_НаполнениеДанных.StandardCommand.Open</commands>
     </placementFragments>
   </commandsPlacement>
   <commandsOrder>
@@ -12,6 +13,7 @@
       <group>NavigationPanelImportant</group>
       <commands>CommonForm.mcp1c_РабочееМесто.StandardCommand.Open</commands>
       <commands>CommonForm.mcp1c_ЧатAI.StandardCommand.Open</commands>
+      <commands>CommonForm.mcp1c_НаполнениеДанных.StandardCommand.Open</commands>
     </orderFragments>
   </commandsOrder>
 </cmi:CommandInterface>

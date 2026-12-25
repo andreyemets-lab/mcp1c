@@ -26,4 +26,5 @@
   - `cd tools/bsl-syntax && npm ci && node check.mjs ../../exts/mcp1c/src ../../exts/mcp1c_schedule/src`
 - CI на кожен PR додатково запускає тести OneScript і BSL Language Server; якщо мережа середовища не пускає до NuGet, Maven і релізів GitHub, їх результат дивитися в CI.
 - Проєкт в EDT (робоча область користувача, проєкт `mcp1c`) має давати 0 проблем у діагностиці, зокрема строгої типізації. Без робочої області ту саму перевірку робить `tools/build_cfe.ps1` (EDT CLI validate у тимчасовій робочій області; Windows, потрібні EDT і платформа).
+- Наповнення довідників перевіряється без ключа й витрат макетом моделі: `python tools/model_stub.py` (адреса `http://localhost:8391/v1`, модель - назва сценарію з опису скрипта).
 - Перевірка розгорнутого сервера: `python tools/mcp_smoke_test.py --url <ендпоінт> --token <PAT>`; OAuth — `MCP1C_OAUTH_CODES=<5 кодів підключення> python tools/oauth_smoke_test.py --url <ендпоінт>`.

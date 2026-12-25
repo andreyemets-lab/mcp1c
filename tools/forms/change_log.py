@@ -1,4 +1,4 @@
-"""Журнал змін з чату (ТЗ п. 9.6): хто, коли, який елемент і поле змінив, що було й стало, звідки значення."""
+"""Журнал змін даних із чату (ТЗ п. 9.6) і наповнення (п. 9.9): хто, коли, що змінив, що було й стало, звідки."""
 from formxml import Attr, Field, Form, Table
 
 PATH = "InformationRegisters/mcp1c_ЖурналИзменений/Forms/ФормаСписка/Form.form"
@@ -22,6 +22,7 @@ FORM = Form(
             column("Отменено", "Відкочено", 8, type="CheckBoxField"),
             column("МоментОтмены", "Коли відкочено", 14),
             column("Объект", "Довідник", 20),
+            column("Задание", "Завдання наповнення", 18),
             read_only=True, dynamic=True, command_bar=False, initial_view="Beginning",
             events={"Selection": "СписокВыбор"},
         ),

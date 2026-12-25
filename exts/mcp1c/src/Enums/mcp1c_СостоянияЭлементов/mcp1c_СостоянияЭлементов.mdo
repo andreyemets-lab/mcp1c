@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Enum xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:core="http://g5.1c.ru/v8/dt/mcore" xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="32e0525c-3486-45d9-8595-f9c40a6f97ec">
+  <producedTypes>
+    <refType typeId="b487746f-9d84-4477-ac5c-e7ab82de0451" valueTypeId="f6131f9b-da05-45ec-a953-7403787cf026"/>
+    <listType typeId="dc6fefb5-2483-4ad0-a5a8-ce3bb5428e24" valueTypeId="11a2c682-d906-4f52-a3b1-08355f0dd805"/>
+    <managerType typeId="242618ef-cecd-4273-8bd6-ee99da917732" valueTypeId="65fdcad5-6e04-419d-b779-c3e4b6716def"/>
+  </producedTypes>
+  <name>mcp1c_СостоянияЭлементов</name>
+  <synonym>
+    <key>ru</key>
+    <value>Состояния элементов заданий (MCP)</value>
+  </synonym>
+  <synonym>
+    <key>uk</key>
+    <value>Стани елементів завдань (MCP)</value>
+  </synonym>
+  <useStandardCommands>true</useStandardCommands>
+  <quickChoice>true</quickChoice>
+  <choiceMode>BothWays</choiceMode>
+  <enumValues uuid="70876c44-49f8-4b43-9323-f999f603949c">
+    <name>ВОчереди</name>
+    <synonym>
+      <key>ru</key>
+      <value>В очереди</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>У черзі</value>
+    </synonym>
+  </enumValues>
+  <enumValues uuid="8f4fc683-448f-42c1-b23f-436d2e91803b">
+    <name>Выполняется</name>
+    <synonym>
+      <key>ru</key>
+      <value>Готовится</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Готується</value>
+    </synonym>
+  </enumValues>
+  <enumValues uuid="b96e21fe-e08f-4726-b92c-d117fbfe91f1">
+    <name>НаПроверке</name>
+    <synonym>
+      <key>ru</key>
+      <value>На проверке</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>На перевірці</value>
+    </synonym>
+  </enumValues>
+  <enumValues uuid="190c71c4-85e8-422a-beb0-6664733d91c1">
+    <name>Утверждено</name>
+    <synonym>
+      <key>ru</key>
+      <value>Утверждено</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Затверджено</value>
+    </synonym>
+  </enumValues>
+  <enumValues uuid="83e77488-c3c5-4a4f-b7ce-7c2ed64df67b">
+    <name>Отклонено</name>
+    <synonym>
+      <key>ru</key>
+      <value>Отклонено</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Відхилено</value>
+    </synonym>
+  </enumValues>
+  <enumValues uuid="3a3101cb-9e65-4526-848b-edeaf9dc2065">
+    <name>Ошибка</name>
+    <synonym>
+      <key>ru</key>
+      <value>Ошибка</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Помилка</value>
+    </synonym>
+  </enumValues>
+</mdclass:Enum>

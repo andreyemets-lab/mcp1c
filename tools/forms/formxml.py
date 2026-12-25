@@ -368,7 +368,8 @@ class Field(Item):
                  height: int | None = None, hstretch: bool | None = None, vstretch: bool | None = None,
                  multiline: bool = False, password: bool = False, wrap: bool = True,
                  choice_button: bool | None = None, clear_button: bool | None = None, open_button: bool | None = None,
-                 list_choice: bool = False, choice_list: Sequence[tuple[object, str]] = (),
+                 drop_list_button: bool | None = None, list_choice: bool = False,
+                 choice_list: Sequence[tuple[object, str]] = (),
                  input_hint: str | None = None, hyperlink: bool = False, format: str | None = None,
                  columns_count: int | None = None, spin_button: bool | None = None,
                  min_value: int | None = None, max_value: int | None = None,
@@ -395,6 +396,7 @@ class Field(Item):
         self.password = password
         self.wrap = wrap
         self.choice_button = choice_button
+        self.drop_list_button = drop_list_button
         self.clear_button = clear_button
         self.open_button = open_button
         self.list_choice = list_choice
@@ -472,6 +474,7 @@ class Field(Item):
             x.leaf("wrap", self.wrap)
             x.leaf("passwordMode", self.password)
             x.leaf("multiLine", self.multiline)
+            x.leaf("dropListButton", self.drop_list_button)
             x.leaf("choiceButton", self.choice_button)
             x.leaf("spinButton", self.spin_button)
             x.leaf("clearButton", self.clear_button)
