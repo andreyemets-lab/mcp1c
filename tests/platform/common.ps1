@@ -30,13 +30,13 @@ function Rows([string]$text, [hashtable]$params = @{}) {
     , (M (M $q 'Выполнить' @()) 'Выбрать' @())
 }
 function Scalar([string]$text, [hashtable]$params = @{}) { $s = Rows $text $params; if (M $s 'Следующий' @()) { P $s 'Итог' } }
-function Cat([string]$n) { , (P (P $b 'Справочники') $n) }
+function Catalog([string]$n) { , (P (P $b 'Справочники') $n) }
 function Module([string]$n) { , (P $b $n) }
-function Find([string]$n, [string]$name) { , (M (Cat $n) 'НайтиПоНаименованию' @($name, $true)) }
+function Find([string]$n, [string]$name) { , (M (Catalog $n) 'НайтиПоНаименованию' @($name, $true)) }
 function ValueOf([string]$n, [string]$v) { , (P (P (P $b 'Перечисления') $n) $v) }
 function Edit([string]$n, [string]$name) {
     $ref = Find $n $name
-    if (M $ref 'Пустая' @()) { $o = M (Cat $n) 'СоздатьЭлемент' @(); M $o 'Заполнить' @([Reflection.Missing]::Value) | Out-Null; $o.Наименование = $name } else { $o = M $ref 'ПолучитьОбъект' @() }
+    if (M $ref 'Пустая' @()) { $o = M (Catalog $n) 'СоздатьЭлемент' @(); M $o 'Заполнить' @([Reflection.Missing]::Value) | Out-Null; $o.Наименование = $name } else { $o = M $ref 'ПолучитьОбъект' @() }
     , $o
 }
 function Messages() { $l = @(); foreach ($m in (Items (M $b 'ПолучитьСообщенияПользователю' @($true)))) { $l += [string](P $m 'Текст') }; $l -join '; ' }
