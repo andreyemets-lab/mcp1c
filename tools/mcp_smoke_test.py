@@ -251,7 +251,9 @@ def tool_text(result: dict) -> str:
 
 def available_tools(c: Client) -> list[str]:
     if "tools" not in c.cache:
-        c.cache["tools"] = [t.get("name") for t in tool_payload(c.modern("tools/list")).get("tools", [])]
+        tools = tool_payload(c.modern("tools/list")).get("tools", [])
+        c.cache["tools"] = [tool.get("name") for tool in tools]
+        c.cache["arguments"] = {tool.get("name"): tool.get("inputSchema", {}).get("properties", {}) for tool in tools}
     return c.cache["tools"]
 
 
@@ -444,6 +446,7 @@ def check_tools_list(c: Client) -> str:
         expect(tool.get("annotations", {}).get("readOnlyHint") is True, f"{tool.get('name')}: readOnlyHint")
     expect(first.get("cacheScope") == "private" and isinstance(first.get("ttlMs"), int), "ttlMs/cacheScope missing")
     c.cache["tools"] = names
+    c.cache["arguments"] = {tool["name"]: tool["inputSchema"].get("properties", {}) for tool in first["tools"]}
     return ", ".join(names) + (f" (custom: {len(custom)})" if custom else "")
 
 
@@ -698,6 +701,19 @@ def check_period_limit(c: Client) -> str:
     return f"{days + 2} days for {registers[0]} rejected"
 
 
+def sorted_balances(c: Client, register: str, data: dict) -> str:
+    """order_by puts the largest balances first; servers before 1.8.0 do not have the argument."""
+    resources = [column["name"] for column in data.get("columns", []) if column.get("kind") == "number"]
+    if not resources or "order_by" not in c.cache["arguments"]["get_balances"]:
+        return ""
+    ordered = tool_data(c, "get_balances", {"register": register, "limit": 5,
+                                            "order_by": [{"field": resources[-1], "desc": True}]})
+    index = [column["name"] for column in ordered["columns"]].index(resources[-1])
+    values = [row[index] for row in ordered["rows"] if row[index] is not None]
+    expect(values == sorted(values, reverse=True), f"order_by {resources[-1]} desc returned {values}")
+    return f", sorted by {resources[-1]}"
+
+
 def check_registers(c: Client) -> str:
     require_tools(c, "list_objects", "describe_object")
     done = []
@@ -705,7 +721,7 @@ def check_registers(c: Client) -> str:
         tools = tool_data(c, "describe_object", {"object": name, "include": ["properties"]}).get("tools", [])
         if "get_balances" in tools:
             data = tool_data(c, "get_balances", {"register": name, "limit": 3})
-            done.append(f"get_balances {name}: {data.get('row_count')}")
+            done.append(f"get_balances {name}: {data.get('row_count')}{sorted_balances(c, name, data)}")
         if "get_turnovers" in tools:
             data = tool_data(c, "get_turnovers", {"register": name, "period": recent_period(), "limit": 3})
             done.append(f"get_turnovers {name}: {data.get('row_count')}")

@@ -63,8 +63,8 @@ FORM = Form(
                   vstretch=False, input_hint="Запитайте про дані бази: залишки, продажі, борги, документи..."),
             Group(
                 "ГруппаКнопки",
-                Button("КнопкаОтправить", "Отправить", default=True),
-                Button("КнопкаОтменить", "Отменить", visible=False),
+                Button("КнопкаОтправить", "Отправить", default=True, width=12),
+                Button("КнопкаОтменить", "Отменить", visible=False, width=12),
             ),
             group="Horizontal",
         ),
