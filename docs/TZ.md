@@ -243,10 +243,10 @@ flowchart LR
 | describe\_object | Реквізити, ТЧ, виміри й ресурси, значення перерахувань, рухи документа, поля пошуку | object, include\[\] | 1 |
 | find\_objects | Пошук за рядком у полях «Ввод по строке», Наименование, Код, Номер | query, objects\[\], limit | 1 |
 | get\_object | Картка об'єкта за посиланням з табличними частинами | object, ref, tabular\_sections\[\], tabular\_limit | 1 |
-| query\_records | Вибірка з однієї таблиці з фільтрами, сортуванням, групуванням і агрегатами (п. 5.3) | object, fields\[\], filters\[\], group\_by\[\], aggregates\[\], limit, cursor | 1 |
-| get\_balances | Залишки регістрів накопичення і бухгалтерії на дату | register, date, group\_by\[\], filters\[\], resources\[\], account | 1 |
-| get\_turnovers | Обороти регістрів накопичення і бухгалтерії за період | register, period, periodicity, group\_by\[\], filters\[\], with\_balances | 1 |
-| get\_slice | Зріз останніх або перших періодичного регістра відомостей | register, date, mode, filters\[\], fields\[\] | 1 |
+| query\_records | Вибірка з однієї таблиці з фільтрами, сортуванням, групуванням і агрегатами (п. 5.3) | object, fields\[\], filters\[\], group\_by\[\], aggregates\[\], order\_by\[\], limit, cursor | 1 |
+| get\_balances | Залишки регістрів накопичення і бухгалтерії на дату | register, date, group\_by\[\], filters\[\], resources\[\], account, order\_by\[\] | 1 |
+| get\_turnovers | Обороти регістрів накопичення і бухгалтерії за період | register, period, periodicity, group\_by\[\], filters\[\], with\_balances, order\_by\[\] | 1 |
+| get\_slice | Зріз останніх або перших періодичного регістра відомостей | register, date, mode, filters\[\], fields\[\], order\_by\[\] | 1 |
 | list\_reports, run\_report | Звіти на СКД: варіанти, параметри, виконання в таблицю | report, variant, parameters, limit | 3 |
 | fulltext\_search | Повнотекстовий пошук; результати фільтруються профілем | query, objects\[\], limit | 3 |
 | execute\_query | Довільний запит мовою запитів 1С, лише вибірка | query, parameters, limit | 3, вимкнено за замовчуванням |
