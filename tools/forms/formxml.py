@@ -728,7 +728,8 @@ class Table(Item):
     """Table bound to a value table, value tree, tabular section or dynamic list (dynamic=True) attribute.
 
     columns: Field items with paths "<path>.<column>". buttons: command bar buttons; command_bar=False hides
-    the bar. events: Selection, OnActivateRow, BeforeAddRow, BeforeDeleteRow, OnChange, ..."""
+    the bar. events: Selection, OnActivateRow, BeforeAddRow, BeforeDeleteRow, OnChange, ... initial_view: Beginning -
+    a list of register records opens at its first row (Auto opens it at the last one)."""
 
     def __init__(self, name: str, path: str, *columns: Field, title: str | None = None, visible: bool = True,
                  enabled: bool = True, title_location: str = "None", read_only: bool = False, header: bool = True,
@@ -737,8 +738,10 @@ class Table(Item):
                  selection: str = "SingleRow", tree: bool = False, initial_tree_view: str | None = None,
                  lines: bool = True, alternation: bool = False, hstretch: bool = True, vstretch: bool = True,
                  change_row_set: bool = False, change_row_order: bool = False,
-                 excluded_commands: Sequence[str] = (), auto_insert: bool = False, dynamic: bool = False) -> None:
+                 excluded_commands: Sequence[str] = (), auto_insert: bool = False, dynamic: bool = False,
+                 initial_view: str = "Auto") -> None:
         super().__init__(name, title, None, visible, enabled)
+        self.initial_view = initial_view
         self.path = path
         self.columns = list(columns)
         self.title_location = title_location
@@ -832,7 +835,7 @@ class Table(Item):
         x.leaf("useAlternationRowColor", self.alternation)
         x.leaf("autoInsertNewRow", self.auto_insert)
         x.leaf("searchOnInput", "Auto")
-        x.leaf("initialListView", "Auto")
+        x.leaf("initialListView", self.initial_view)
         x.leaf("initialTreeView", self.initial_tree_view)
         x.leaf("horizontalStretch", self.hstretch)
         x.leaf("verticalStretch", self.vstretch)
