@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="5ca53743-004f-4d07-9027-d02b03837ee8">
+  <name>mcp1c_СтраницыТоваров</name>
+  <synonym>
+    <key>ru</key>
+    <value>MCP: страницы товаров</value>
+  </synonym>
+  <comment>Чистая логика: адреса страниц магазинов и цены на них; покрыта тестами OneScript</comment>
+  <server>true</server>
+  <externalConnection>true</externalConnection>
+  <clientOrdinaryApplication>true</clientOrdinaryApplication>
+</mdclass:CommonModule>

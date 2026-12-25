@@ -739,9 +739,10 @@ class Table(Item):
                  lines: bool = True, alternation: bool = False, hstretch: bool = True, vstretch: bool = True,
                  change_row_set: bool = False, change_row_order: bool = False,
                  excluded_commands: Sequence[str] = (), auto_insert: bool = False, dynamic: bool = False,
-                 initial_view: str = "Auto") -> None:
+                 initial_view: str = "Auto", width: int | None = None) -> None:
         super().__init__(name, title, None, visible, enabled)
         self.initial_view = initial_view
+        self.width = width
         self.path = path
         self.columns = list(columns)
         self.title_location = title_location
@@ -820,6 +821,7 @@ class Table(Item):
         x.leaf("readOnly", self.read_only)
         x.leaf("changeRowSet", self.change_row_set)
         x.leaf("changeRowOrder", self.change_row_order)
+        x.leaf("width", self.width)
         x.leaf("autoMaxWidth", True)
         x.leaf("autoMaxHeight", True)
         x.leaf("heightInTableRows", self.height_rows)

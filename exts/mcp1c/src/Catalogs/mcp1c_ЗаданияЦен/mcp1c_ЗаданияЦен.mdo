@@ -1,0 +1,740 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Catalog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:core="http://g5.1c.ru/v8/dt/mcore" xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="8404f811-3ff4-4297-8bf2-baf336803c71">
+  <producedTypes>
+    <objectType typeId="cee538b1-3101-45ec-8258-dd3dfc20ec21" valueTypeId="f9585cc1-6d5a-48e8-a1d4-76dd167cf99f"/>
+    <refType typeId="293c07c6-d293-4e20-82a6-e96914a34736" valueTypeId="00f046a1-3ea6-45ff-8fa6-35fc62d4ba3a"/>
+    <selectionType typeId="186e5653-bbe7-47e9-8ec4-e174f7ea7ccf" valueTypeId="9000c8b7-315d-45fb-8a30-10f170335ae6"/>
+    <listType typeId="ab15afb7-45fe-4f1b-a14a-63767c17ef35" valueTypeId="e4f083ae-ed8b-4413-85b3-1d86e16acb3e"/>
+    <managerType typeId="1a48bf83-cdb0-4b65-8fd1-072c786ba4b9" valueTypeId="55eb21dc-73f2-4e3d-abeb-58f1bbe7b07b"/>
+  </producedTypes>
+  <name>mcp1c_ЗаданияЦен</name>
+  <synonym>
+    <key>ru</key>
+    <value>Цены конкурентов: задания (MCP)</value>
+  </synonym>
+  <synonym>
+    <key>uk</key>
+    <value>Ціни конкурентів: завдання (MCP)</value>
+  </synonym>
+  <comment>Где и какие цены ищет модель для товаров справочника, как выбирает из них одну (п. 9.10 ТЗ)</comment>
+  <useStandardCommands>true</useStandardCommands>
+  <inputByString>Catalog.mcp1c_ЗаданияЦен.StandardAttribute.Description</inputByString>
+  <fullTextSearchOnInputByString>DontUse</fullTextSearchOnInputByString>
+  <createOnInput>DontUse</createOnInput>
+  <dataLockControlMode>Managed</dataLockControlMode>
+  <fullTextSearch>DontUse</fullTextSearch>
+  <objectPresentation>
+    <key>ru</key>
+    <value>Задание поиска цен</value>
+  </objectPresentation>
+  <objectPresentation>
+    <key>uk</key>
+    <value>Завдання пошуку цін</value>
+  </objectPresentation>
+  <listPresentation>
+    <key>ru</key>
+    <value>Цены конкурентов: задания</value>
+  </listPresentation>
+  <listPresentation>
+    <key>uk</key>
+    <value>Ціни конкурентів: завдання</value>
+  </listPresentation>
+  <codeLength>0</codeLength>
+  <descriptionLength>100</descriptionLength>
+  <codeType>String</codeType>
+  <codeAllowedLength>Variable</codeAllowedLength>
+  <checkUnique>false</checkUnique>
+  <autonumbering>false</autonumbering>
+  <defaultPresentation>AsDescription</defaultPresentation>
+  <editType>InDialog</editType>
+  <choiceMode>BothWays</choiceMode>
+  <defaultObjectForm>Catalog.mcp1c_ЗаданияЦен.Form.ФормаЭлемента</defaultObjectForm>
+  <defaultListForm>Catalog.mcp1c_ЗаданияЦен.Form.ФормаСписка</defaultListForm>
+  <attributes uuid="4600fca7-ad2f-4597-ac26-4f6b68a2d6db">
+    <name>Объект</name>
+    <synonym>
+      <key>ru</key>
+      <value>Справочник</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Довідник</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>255</length>
+      </stringQualifiers>
+    </type>
+    <toolTip>
+      <key>ru</key>
+      <value>Справочник товаров, цены которых ищет модель</value>
+    </toolTip>
+    <toolTip>
+      <key>uk</key>
+      <value>Довідник товарів, ціни яких шукає модель</value>
+    </toolTip>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="ded22f7b-b9b2-4c44-adcc-9620b57a20a8">
+    <name>Провайдер</name>
+    <synonym>
+      <key>ru</key>
+      <value>Модель</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Модель</value>
+    </synonym>
+    <type>
+      <types>CatalogRef.mcp1c_ПровайдерыAI</types>
+    </type>
+    <toolTip>
+      <key>ru</key>
+      <value>Провайдер с поиском в интернете: Anthropic, OpenAI или Gemini. Ему отправляются данные полей, перечисленных в задании</value>
+    </toolTip>
+    <toolTip>
+      <key>uk</key>
+      <value>Провайдер із пошуком в інтернеті: Anthropic, OpenAI або Gemini. Йому надсилаються дані полів, перелічених у завданні</value>
+    </toolTip>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="7c19ac1d-6aff-4bc8-a1ca-39563108852a">
+    <name>УровеньРазмышлений</name>
+    <synonym>
+      <key>ru</key>
+      <value>Размышления модели</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Міркування моделі</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>10</length>
+      </stringQualifiers>
+    </type>
+    <toolTip>
+      <key>ru</key>
+      <value>Глубже - точнее, дольше и дороже</value>
+    </toolTip>
+    <toolTip>
+      <key>uk</key>
+      <value>Глибше - точніше, довше й дорожче</value>
+    </toolTip>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="51ad7dc8-6b59-440c-8094-26fef9b76163">
+    <name>МаксимумПоисков</name>
+    <synonym>
+      <key>ru</key>
+      <value>Поисков на запрос, до</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Пошуків на запит, до</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>2</precision>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <toolTip>
+      <key>ru</key>
+      <value>Провайдер берет за каждый поиск отдельную плату; 0 - без ограничения. Gemini ограничения не соблюдает</value>
+    </toolTip>
+    <toolTip>
+      <key>uk</key>
+      <value>Провайдер бере за кожен пошук окрему плату; 0 - без обмеження. Gemini обмеження не дотримується</value>
+    </toolTip>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="7abc779b-7aac-4d03-b9c9-1816a5fcfe1b">
+    <name>ЭлементовВЗапросе</name>
+    <synonym>
+      <key>ru</key>
+      <value>Товаров в запросе</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Товарів у запиті</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>2</precision>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <toolTip>
+      <key>ru</key>
+      <value>По одному - точнее, по несколько - дешевле, но часть магазинов модель может пропустить</value>
+    </toolTip>
+    <toolTip>
+      <key>uk</key>
+      <value>По одному - точніше, по кілька - дешевше, але частину магазинів модель може пропустити</value>
+    </toolTip>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="6527cb39-5fee-4c9d-896b-63a3899e8f5a">
+    <name>Потоков</name>
+    <synonym>
+      <key>ru</key>
+      <value>Запросов одновременно</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Запитів одночасно</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>1</precision>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <toolTip>
+      <key>ru</key>
+      <value>До 5: каждый запрос длится от нескольких секунд до минуты</value>
+    </toolTip>
+    <toolTip>
+      <key>uk</key>
+      <value>До 5: кожен запит триває від кількох секунд до хвилини</value>
+    </toolTip>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="a6c14f85-a96b-4910-ba14-05dc07ae8d48">
+    <name>Страна</name>
+    <synonym>
+      <key>ru</key>
+      <value>Страна</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Країна</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>50</length>
+      </stringQualifiers>
+    </type>
+    <toolTip>
+      <key>ru</key>
+      <value>В магазинах какой страны искать цены</value>
+    </toolTip>
+    <toolTip>
+      <key>uk</key>
+      <value>У магазинах якої країни шукати ціни</value>
+    </toolTip>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="37ad95fe-ba5a-43f5-a932-c19361014e32">
+    <name>Валюта</name>
+    <synonym>
+      <key>ru</key>
+      <value>Валюта</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Валюта</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>3</length>
+      </stringQualifiers>
+    </type>
+    <toolTip>
+      <key>ru</key>
+      <value>Код валюты: UAH, KZT, EUR. Цены в другой валюте не учитываются</value>
+    </toolTip>
+    <toolTip>
+      <key>uk</key>
+      <value>Код валюти: UAH, KZT, EUR. Ціни в іншій валюті не враховуються</value>
+    </toolTip>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="ce0e9238-8ec9-4d44-be33-4abae72305b6">
+    <name>Способ</name>
+    <synonym>
+      <key>ru</key>
+      <value>Какую цену брать</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Яку ціну брати</value>
+    </synonym>
+    <type>
+      <types>EnumRef.mcp1c_СпособыЦен</types>
+    </type>
+    <toolTip>
+      <key>ru</key>
+      <value>Наименьшую, медиану или цену первого сайта из списка, где товар есть</value>
+    </toolTip>
+    <toolTip>
+      <key>uk</key>
+      <value>Найменшу, медіану або ціну першого сайту зі списку, де товар є</value>
+    </toolTip>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="8c577c0d-6703-4b3e-b720-95e0628661f0">
+    <name>ТолькоСайты</name>
+    <synonym>
+      <key>ru</key>
+      <value>Только сайты из списка</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Лише сайти зі списку</value>
+    </synonym>
+    <type>
+      <types>Boolean</types>
+    </type>
+    <toolTip>
+      <key>ru</key>
+      <value>Выключено - сначала сайты из списка, затем другие магазины</value>
+    </toolTip>
+    <toolTip>
+      <key>uk</key>
+      <value>Вимкнено - спершу сайти зі списку, далі інші магазини</value>
+    </toolTip>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="75161363-b250-419d-ab33-c894a276d0bc">
+    <name>ИсключенныеСайты</name>
+    <synonym>
+      <key>ru</key>
+      <value>Кроме сайтов</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Крім сайтів</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>500</length>
+      </stringQualifiers>
+    </type>
+    <toolTip>
+      <key>ru</key>
+      <value>Домены через запятую: свой сайт, доски объявлений</value>
+    </toolTip>
+    <toolTip>
+      <key>uk</key>
+      <value>Домени через кому: свій сайт, дошки оголошень</value>
+    </toolTip>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="b6672098-a310-4d6f-8e87-9a85e629e88b">
+    <name>ТолькоВНаличии</name>
+    <synonym>
+      <key>ru</key>
+      <value>Только в наличии</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Лише в наявності</value>
+    </synonym>
+    <type>
+      <types>Boolean</types>
+    </type>
+    <toolTip>
+      <key>ru</key>
+      <value>Цены товаров, которых в магазине нет, не учитываются</value>
+    </toolTip>
+    <toolTip>
+      <key>uk</key>
+      <value>Ціни товарів, яких у магазині немає, не враховуються</value>
+    </toolTip>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="2570dd9d-4a99-4254-9fea-38fc8f5beccd">
+    <name>МинимумПредложений</name>
+    <synonym>
+      <key>ru</key>
+      <value>Предложений, не менее</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Пропозицій, не менше</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>2</precision>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <toolTip>
+      <key>ru</key>
+      <value>Если магазинов меньше, к цене будет замечание</value>
+    </toolTip>
+    <toolTip>
+      <key>uk</key>
+      <value>Якщо магазинів менше, до ціни буде зауваження</value>
+    </toolTip>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="71ecfad9-5b9b-400a-8da5-d82c6ed95331">
+    <name>ОтклонениеПредложений</name>
+    <synonym>
+      <key>ru</key>
+      <value>Непохожие цены, %</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Несхожі ціни, %</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>3</precision>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <toolTip>
+      <key>ru</key>
+      <value>Предложение, которое отличается от медианы сильнее, не учитывается: обычно это другой товар. 0 - учитывать все</value>
+    </toolTip>
+    <toolTip>
+      <key>uk</key>
+      <value>Пропозиція, яка відрізняється від медіани сильніше, не враховується: зазвичай це інший товар. 0 - враховувати всі</value>
+    </toolTip>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="db9a23ba-dad1-40c1-9bc0-57837af9c15e">
+    <name>ОтклонениеЦены</name>
+    <synonym>
+      <key>ru</key>
+      <value>Изменение цены, %</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Зміна ціни, %</value>
+    </synonym>
+    <type>
+      <types>Number</types>
+      <numberQualifiers>
+        <precision>3</precision>
+        <nonNegative>true</nonNegative>
+      </numberQualifiers>
+    </type>
+    <toolTip>
+      <key>ru</key>
+      <value>Если цена отличается от утвержденной сильнее, к ней будет замечание. 0 - не сравнивать</value>
+    </toolTip>
+    <toolTip>
+      <key>uk</key>
+      <value>Якщо ціна відрізняється від затвердженої сильніше, до неї буде зауваження. 0 - не порівнювати</value>
+    </toolTip>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="38289e55-0e6c-41ba-ae4b-4ea3c3bf97f7">
+    <name>ПроверятьСтраницы</name>
+    <synonym>
+      <key>ru</key>
+      <value>Проверять страницы магазинов</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Перевіряти сторінки магазинів</value>
+    </synonym>
+    <type>
+      <types>Boolean</types>
+    </type>
+    <toolTip>
+      <key>ru</key>
+      <value>Сервер открывает страницу каждого предложения и сверяет цену. Серверу нужен доступ в интернет</value>
+    </toolTip>
+    <toolTip>
+      <key>uk</key>
+      <value>Сервер відкриває сторінку кожної пропозиції та звіряє ціну. Серверу потрібен доступ до інтернету</value>
+    </toolTip>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="44ecdb23-95c9-499e-ada1-86c676041812">
+    <name>ЗапросЦен</name>
+    <synonym>
+      <key>ru</key>
+      <value>Запрос нашей цены</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Запит нашої ціни</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers/>
+    </type>
+    <toolTip>
+      <key>ru</key>
+      <value>Колонки Ссылка и Цена, параметры &amp;Ссылки и &amp;Дата. Пусто - с нашей ценой не сравнивать</value>
+    </toolTip>
+    <toolTip>
+      <key>uk</key>
+      <value>Колонки Ссылка і Цена, параметри &amp;Ссылки і &amp;Дата. Порожньо - з нашою ціною не порівнювати</value>
+    </toolTip>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="3cf3694a-c834-4e4c-926f-f6cc1a090e09">
+    <name>Инструкции</name>
+    <synonym>
+      <key>ru</key>
+      <value>Указания модели</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Вказівки моделі</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers/>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="c085869f-6519-40b1-b93b-233763cf2919">
+    <name>Комментарий</name>
+    <synonym>
+      <key>ru</key>
+      <value>Комментарий</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Коментар</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>500</length>
+      </stringQualifiers>
+    </type>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <tabularSections uuid="15223d18-ea4a-4fe7-8cc2-3a2d01baab85">
+    <producedTypes>
+      <objectType typeId="a569e508-d8d8-4a80-ae16-934abfed101b" valueTypeId="89eccc92-c81a-424b-96af-a09ea359aee1"/>
+      <rowType typeId="8e4fb331-661b-4cbb-ac4b-57a1d9f93fef" valueTypeId="abdda1f7-8054-4408-8bf7-3fe48bffb560"/>
+    </producedTypes>
+    <name>Источники</name>
+    <synonym>
+      <key>ru</key>
+      <value>Что получает модель</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Що отримує модель</value>
+    </synonym>
+    <attributes uuid="15217380-c45e-426f-a5dc-6dd75c230db1">
+      <name>Поле</name>
+      <synonym>
+        <key>ru</key>
+        <value>Поле</value>
+      </synonym>
+      <synonym>
+        <key>uk</key>
+        <value>Поле</value>
+      </synonym>
+      <type>
+        <types>String</types>
+        <stringQualifiers>
+          <length>255</length>
+        </stringQualifiers>
+      </type>
+      <toolTip>
+        <key>ru</key>
+        <value>Реквизит, реквизит через точку или имя табличной части</value>
+      </toolTip>
+      <toolTip>
+        <key>uk</key>
+        <value>Реквізит, реквізит через крапку або ім'я табличної частини</value>
+      </toolTip>
+      <minValue xsi:type="core:UndefinedValue"/>
+      <maxValue xsi:type="core:UndefinedValue"/>
+      <fillValue xsi:type="core:UndefinedValue"/>
+      <fullTextSearch>DontUse</fullTextSearch>
+      <dataHistory>DontUse</dataHistory>
+    </attributes>
+    <attributes uuid="2e34bf47-f7f3-42f6-b983-d2bad669e445">
+      <name>Название</name>
+      <synonym>
+        <key>ru</key>
+        <value>Название для модели</value>
+      </synonym>
+      <synonym>
+        <key>uk</key>
+        <value>Назва для моделі</value>
+      </synonym>
+      <type>
+        <types>String</types>
+        <stringQualifiers>
+          <length>100</length>
+        </stringQualifiers>
+      </type>
+      <minValue xsi:type="core:UndefinedValue"/>
+      <maxValue xsi:type="core:UndefinedValue"/>
+      <fillValue xsi:type="core:UndefinedValue"/>
+      <fullTextSearch>DontUse</fullTextSearch>
+      <dataHistory>DontUse</dataHistory>
+    </attributes>
+  </tabularSections>
+  <tabularSections uuid="114e74b9-cfbd-4ed3-bbff-f793e1b9034f">
+    <producedTypes>
+      <objectType typeId="57ea661b-67c0-4cc8-bc01-57f34a9e594f" valueTypeId="c81d9f7a-a919-48c2-b97c-3060275c37f5"/>
+      <rowType typeId="ab64e83c-d5c6-435a-95ba-8bdb1b38132f" valueTypeId="b5a1c472-b083-46a1-8ba5-7ae8fa0d13a4"/>
+    </producedTypes>
+    <name>Сайты</name>
+    <synonym>
+      <key>ru</key>
+      <value>Сайты</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Сайти</value>
+    </synonym>
+    <toolTip>
+      <key>ru</key>
+      <value>Магазины по порядку важности</value>
+    </toolTip>
+    <toolTip>
+      <key>uk</key>
+      <value>Магазини за порядком важливості</value>
+    </toolTip>
+    <attributes uuid="15140126-625e-4fcd-83e9-205b6ce46dd4">
+      <name>Сайт</name>
+      <synonym>
+        <key>ru</key>
+        <value>Сайт</value>
+      </synonym>
+      <synonym>
+        <key>uk</key>
+        <value>Сайт</value>
+      </synonym>
+      <type>
+        <types>String</types>
+        <stringQualifiers>
+          <length>100</length>
+        </stringQualifiers>
+      </type>
+      <toolTip>
+        <key>ru</key>
+        <value>Домен магазина, например shop.kz</value>
+      </toolTip>
+      <toolTip>
+        <key>uk</key>
+        <value>Домен магазину, наприклад shop.kz</value>
+      </toolTip>
+      <minValue xsi:type="core:UndefinedValue"/>
+      <maxValue xsi:type="core:UndefinedValue"/>
+      <fillValue xsi:type="core:UndefinedValue"/>
+      <fullTextSearch>DontUse</fullTextSearch>
+      <dataHistory>DontUse</dataHistory>
+    </attributes>
+  </tabularSections>
+  <forms uuid="0c7fafdb-4a00-4d76-a973-0622cf45d53d">
+    <name>ФормаЭлемента</name>
+    <synonym>
+      <key>ru</key>
+      <value>Форма элемента</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Форма елемента</value>
+    </synonym>
+    <usePurposes>PersonalComputer</usePurposes>
+    <usePurposes>MobileDevice</usePurposes>
+  </forms>
+  <forms uuid="939879c6-03a0-455e-a450-b2f926cae633">
+    <name>ФормаСписка</name>
+    <synonym>
+      <key>ru</key>
+      <value>Форма списка</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Форма списку</value>
+    </synonym>
+    <usePurposes>PersonalComputer</usePurposes>
+    <usePurposes>MobileDevice</usePurposes>
+  </forms>
+</mdclass:Catalog>

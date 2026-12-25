@@ -32,8 +32,9 @@ FORM = Form(
         ),
         Group(
             "ГруппаСправочник",
-            obj("Объект", hstretch=True, choice_button=True, input_hint="Справочник.Номенклатура",
-                events={"StartChoice": "ОбъектНачалоВыбора", "OnChange": "ОбъектПриИзменении"}),
+            obj("Объект", hstretch=True, choice_button=True, input_hint="почніть вводити назву довідника",
+                events={"AutoComplete": "ОбъектАвтоПодбор", "StartChoice": "ОбъектНачалоВыбора",
+                        "TextEditEnd": "ОбъектОкончаниеВводаТекста", "OnChange": "ОбъектПриИзменении"}),
             obj("Провайдер", hstretch=True, events={"OnChange": "ПровайдерПриИзменении"}),
             group="Horizontal",
         ),

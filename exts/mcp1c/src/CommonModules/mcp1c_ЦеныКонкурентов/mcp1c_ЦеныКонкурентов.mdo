@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="b756dadd-11bb-4e25-9b8b-fced8b5cfc93">
+  <name>mcp1c_ЦеныКонкурентов</name>
+  <synonym>
+    <key>ru</key>
+    <value>MCP: цены конкурентов</value>
+  </synonym>
+  <comment>Поиск цен моделью, проверка страниц, утверждение (п. 9.10 ТЗ)</comment>
+  <server>true</server>
+  <externalConnection>true</externalConnection>
+  <clientOrdinaryApplication>true</clientOrdinaryApplication>
+</mdclass:CommonModule>

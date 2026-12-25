@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""OpenAI-compatible server stub: checks filling of catalogs (docs/content.md) without a model, a key and expenses.
+"""OpenAI-compatible server stub: checks filling of catalogs (docs/content.md) and prices of competitors
+(docs/prices.md) without a model, a key and expenses.
 
-Listens on localhost and answers POST <any path>/chat/completions. The texts are built from the prompt itself: the stub
-reads the list of texts from the instructions ("f1 - ...") and the data of the elements ("### Елемент 1") from the
-request, so a correct answer passes the checks of the server (numbers, language, length). The model name selects the
-behaviour:
+Listens on localhost and answers POST <any path>/chat/completions. The answer is built from the prompt itself: the stub
+reads the list of texts ("f1 - ...") or the sites and the currency from the instructions and the data of the elements
+("### Елемент 1") from the request, so a correct answer passes the checks of the server (numbers, language, length). The
+model name selects the behaviour:
 
-  ok          correct texts
+  ok          correct texts; three offers with close prices
   numbers     a number that is not in the data; the correction request removes it
   stubborn    the same, but the correction does not help
   markup      HTML with a script, a foreign link and unclosed tags
@@ -14,9 +15,17 @@ behaviour:
   skip        leaves out the second element
   reject      HTTP 400 when the request has several elements
   reject-all  HTTP 400 for every request
+  no-effort   HTTP 400 when the request sets the reasoning effort
   key         HTTP 401
   busy        HTTP 503
   slow        a correct answer after 5 seconds
+
+Only prices (the shops are invented, so their pages do not open):
+
+  spread      one of the offers is ten times cheaper than the others
+  bad         offers that must not be taken into account: another product, currency, no stock, home and search pages
+  none        no offers
+  pages       existing pages of iana.org: one without a price and one that is missing
 
 Usage: python tools/model_stub.py [--port 8391] [--log requests.jsonl]
 In 1C: "Провайдери моделей", kind "OpenAI-сумісний", address http://localhost:8391/v1, model - one of the names above.
@@ -112,6 +121,36 @@ def compose(text: dict, element: dict, mode: str, correction: bool) -> str:
     return result
 
 
+def compose_offers(instructions: str, element: dict, mode: str) -> dict:
+    """Offers of shops for one product: the sites of the task go first, the price depends on the element's number."""
+    currency = (re.search(r"у валюті ([A-Z]{3})", instructions) or [None, "UAH"])[1]
+    sites = (re.search(r"на цих сайтах: ([^ ]+(?:, [^ ]+)*)\.(?: |$)", instructions, flags=re.M) or [None, ""])[1]
+    shops = [site for site in sites.split(", ") if site] + [f"shop-{letter}.example.com" for letter in "abc"]
+    title = next((value for value in element["fields"].values() if value), "-")
+    price = 1000 + 10 * element["n"]
+
+    def offer(shop: str, value: float, **changes: object) -> dict:
+        return {"url": f"https://{shop}/product/{element['n']}", "title": title, "price": value, "currency": currency,
+                "in_stock": "yes", "match": "exact", **changes}
+
+    if mode == "none":
+        return {"offers": [], "comment": "Товару не знайдено"}
+    if mode == "pages":
+        return {"offers": [offer("www.iana.org", price, url="https://www.iana.org/domains/reserved"),
+                           offer("www.iana.org", price, url="https://www.iana.org/missing-page-of-the-stub")],
+                "comment": ""}
+    offers = [offer(shop, round(price * (1 + index * 0.05), 2)) for index, shop in enumerate(shops[:3])]
+    if mode == "spread":
+        offers.append(offer("spare-parts.example.com", price / 10))
+    elif mode == "bad":
+        offers = [offer("similar.example.com", price, match="similar"),
+                  offer("stock.example.com", price, in_stock="no"),
+                  offer("currency.example.com", price, currency="USD"),
+                  offer("home.example.com", price, url="https://home.example.com/"),
+                  offer("search.example.com", price, url="https://search.example.com/search?q=1")]
+    return {"offers": offers, "comment": ""}
+
+
 def respond(body: dict) -> tuple[int, dict]:
     """HTTP code and the answer of the "model"."""
     mode = str(body.get("model", "ok"))
@@ -123,6 +162,8 @@ def respond(body: dict) -> tuple[int, dict]:
         return 401, {"error": {"message": "Incorrect API key provided", "type": "invalid_request_error"}}
     if mode == "busy":
         return 503, {"error": {"message": "The server is overloaded", "type": "server_error"}}
+    if mode == "no-effort" and "reasoning_effort" in body:
+        return 400, {"error": {"message": "This model does not support reasoning", "type": "invalid_request_error"}}
     if mode == "reject-all" or mode == "reject" and len(elements) > 1:
         return 400, {"error": {"message": "This request was rejected by the stub", "type": "invalid_request_error"}}
     if mode == "slow":
@@ -133,10 +174,13 @@ def respond(body: dict) -> tuple[int, dict]:
     for index, element in enumerate(elements):
         if mode == "skip" and index == 1:
             continue
-        items.append({"n": element["n"], **{t["key"]: compose(t, element, mode, correction) for t in texts}})
+        if "offers" in instructions:
+            items.append({"n": element["n"], **compose_offers(instructions, element, mode)})
+        else:
+            items.append({"n": element["n"], **{t["key"]: compose(t, element, mode, correction) for t in texts}})
     content = json.dumps({"items": items}, ensure_ascii=False)
     if mode == "batch" and len(elements) > 1:
-        content = "Ось тексти: " + content[:40]
+        content = "Ось відповідь: " + content[:40]
     return 200, {
         "id": "stub", "object": "chat.completion", "model": mode,
         "choices": [{"index": 0, "finish_reason": "stop", "message": {"role": "assistant", "content": content}}],

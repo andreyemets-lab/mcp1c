@@ -18,8 +18,7 @@
     <key>uk</key>
     <value>Черга елементів завдань (MCP)</value>
   </synonym>
-  <comment>Элементы справочников, которые готовит модель: состояние, замечания, расход. Ссылка хранится идентификатором: справочник задает задание (п. 9.9 ТЗ)</comment>
-  <useStandardCommands>true</useStandardCommands>
+  <comment>Элементы справочников, которые готовит модель: состояние, замечания, расход. Ссылка хранится идентификатором: справочник задает задание (п. 9.9, 9.10 ТЗ)</comment>
   <editType>InDialog</editType>
   <dataLockControlMode>Managed</dataLockControlMode>
   <recordPresentation>
@@ -335,6 +334,7 @@
     </synonym>
     <type>
       <types>CatalogRef.mcp1c_ЗаданияНаполнения</types>
+      <types>CatalogRef.mcp1c_ЗаданияЦен</types>
     </type>
     <minValue xsi:type="core:UndefinedValue"/>
     <maxValue xsi:type="core:UndefinedValue"/>

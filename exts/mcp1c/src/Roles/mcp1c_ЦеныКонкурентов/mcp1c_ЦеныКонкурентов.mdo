@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Role xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="923309c7-7dc4-4350-a50a-ea3e02903b92">
+  <name>mcp1c_ЦеныКонкурентов</name>
+  <synonym>
+    <key>ru</key>
+    <value>MCP: цены конкурентов</value>
+  </synonym>
+  <synonym>
+    <key>uk</key>
+    <value>MCP: ціни конкурентів</value>
+  </synonym>
+  <comment>Поиск и утверждение цен по заданиям, которые настроил администратор MCP; товары и наша цена - с правами самого пользователя (п. 9.10 ТЗ)</comment>
+</mdclass:Role>
