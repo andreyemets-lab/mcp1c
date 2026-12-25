@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="32ab27a9-7466-4600-a3a6-9fffa36a76f4">
+  <name>mcp1c_ПравилаКонтроля</name>
+  <synonym>
+    <key>ru</key>
+    <value>MCP: правила контролера</value>
+  </synonym>
+  <comment>Чистая логика: расписание, период, аргументы, сравнение; покрыта тестами OneScript</comment>
+  <server>true</server>
+  <externalConnection>true</externalConnection>
+  <clientOrdinaryApplication>true</clientOrdinaryApplication>
+</mdclass:CommonModule>

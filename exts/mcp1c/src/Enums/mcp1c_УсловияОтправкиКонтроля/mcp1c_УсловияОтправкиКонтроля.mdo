@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Enum xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:core="http://g5.1c.ru/v8/dt/mcore" xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="cfb9e501-e399-4e81-b538-4b03759075a0">
+  <producedTypes>
+    <refType typeId="075c1083-dff7-42b4-b61b-63f0c1d839c5" valueTypeId="fc9bb50a-12a6-4e06-95d2-40d1f08b331f"/>
+    <listType typeId="d2f5e117-0ec4-40f5-adb3-e2639af84cff" valueTypeId="d42bafcd-dd73-48c9-b8c5-47dc6a33d30c"/>
+    <managerType typeId="f73556ff-3c77-4bc0-a897-3b36094dc124" valueTypeId="6cebd14f-b0c7-4ecc-8948-be2acc079c1c"/>
+  </producedTypes>
+  <name>mcp1c_УсловияОтправкиКонтроля</name>
+  <synonym>
+    <key>ru</key>
+    <value>Условия отправки отчета контролера (MCP)</value>
+  </synonym>
+  <synonym>
+    <key>uk</key>
+    <value>Умови надсилання звіту контролера (MCP)</value>
+  </synonym>
+  <useStandardCommands>true</useStandardCommands>
+  <quickChoice>true</quickChoice>
+  <choiceMode>BothWays</choiceMode>
+  <enumValues uuid="7a308e75-1033-4875-9dfb-f3571d540957">
+    <name>Всегда</name>
+    <synonym>
+      <key>ru</key>
+      <value>Всегда</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Завжди</value>
+    </synonym>
+  </enumValues>
+  <enumValues uuid="7d666f5a-948e-46d9-b1b6-d7af796daed7">
+    <name>ЕстьПроблемы</name>
+    <synonym>
+      <key>ru</key>
+      <value>Когда есть проблемы</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Коли є проблеми</value>
+    </synonym>
+  </enumValues>
+  <enumValues uuid="e3808670-94b5-4266-b48b-feb58407fe42">
+    <name>ЕстьИзменения</name>
+    <synonym>
+      <key>ru</key>
+      <value>Когда что-то изменилось</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Коли щось змінилося</value>
+    </synonym>
+  </enumValues>
+</mdclass:Enum>

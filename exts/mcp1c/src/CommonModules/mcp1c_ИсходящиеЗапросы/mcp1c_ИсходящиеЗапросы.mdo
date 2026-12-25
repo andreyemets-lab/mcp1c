@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="351cd71c-0feb-49e7-9532-03542c37998b">
+  <name>mcp1c_ИсходящиеЗапросы</name>
+  <synonym>
+    <key>ru</key>
+    <value>MCP: исходящие запросы HTTP</value>
+  </synonym>
+  <comment>Запросы к провайдерам моделей и Telegram: соединение, прокси, сертификаты, разбор ответа</comment>
+  <server>true</server>
+  <externalConnection>true</externalConnection>
+  <clientOrdinaryApplication>true</clientOrdinaryApplication>
+</mdclass:CommonModule>

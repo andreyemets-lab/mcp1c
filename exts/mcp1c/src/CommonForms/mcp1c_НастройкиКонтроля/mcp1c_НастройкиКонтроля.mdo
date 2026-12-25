@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonForm xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="9bd784ab-e8e5-48cf-a671-0d7ddcc9cb30">
+  <name>mcp1c_НастройкиКонтроля</name>
+  <synonym>
+    <key>ru</key>
+    <value>Настройки контролера</value>
+  </synonym>
+  <synonym>
+    <key>uk</key>
+    <value>Налаштування контролера</value>
+  </synonym>
+  <comment>Бот Telegram, название базы в отчетах и состояние расписания (п. 9.8 ТЗ)</comment>
+  <usePurposes>PersonalComputer</usePurposes>
+  <usePurposes>MobileDevice</usePurposes>
+</mdclass:CommonForm>

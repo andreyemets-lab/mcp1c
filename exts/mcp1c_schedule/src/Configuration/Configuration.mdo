@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" xmlns:mdclassExtension="http://g5.1c.ru/v8/dt/metadata/mdclass/extension" uuid="62744cf1-181e-468f-bc89-0269e174bb1b">
+  <name>mcp1c_schedule</name>
+  <synonym>
+    <key>ru</key>
+    <value>MCP: расписание контролера</value>
+  </synonym>
+  <synonym>
+    <key>uk</key>
+    <value>MCP: розклад контролера</value>
+  </synonym>
+  <comment>Регламентное задание, которое каждые 5 минут вызывает контролер расширения mcp1c (п. 9.8 ТЗ). Платформа 8.3.27 и новее</comment>
+  <objectBelonging>Adopted</objectBelonging>
+  <extension xsi:type="mdclassExtension:ConfigurationExtension"/>
+  <containedObjects classId="9cd510cd-abfc-11d4-9434-004095e12fc7" objectId="10aa63dd-6c98-4bde-9347-9be021254683"/>
+  <containedObjects classId="9fcd25a0-4822-11d4-9414-008048da11f9" objectId="6faec23f-ea91-4f0e-a74b-93f43efb0e38"/>
+  <containedObjects classId="e3687481-0a87-462c-a166-9f34594f9bba" objectId="a9dac9ff-513f-4507-b000-6faf39aab1e0"/>
+  <containedObjects classId="9de14907-ec23-4a07-96f0-85521cb6b53b" objectId="d9f15f27-8868-4522-99a2-71cd6d118103"/>
+  <containedObjects classId="51f2d5d8-ea4d-4064-8892-82951750031e" objectId="b8543b94-b5c5-41e6-9184-b3aed71c2d82"/>
+  <containedObjects classId="e68182ea-4237-4383-967f-90c1e3370bc7" objectId="0cb62f41-27c8-455c-a78d-3a5d367b13dc"/>
+  <containedObjects classId="fb282519-d103-4dd3-bc12-cb271d631dfc" objectId="ed714451-0b5a-47a2-b882-eaff56687e8e"/>
+  <namePrefix>mcp1cs_</namePrefix>
+  <configurationExtensionCompatibilityMode>8.3.12</configurationExtensionCompatibilityMode>
+  <configurationExtensionPurpose>AddOn</configurationExtensionPurpose>
+  <scriptVariant>Russian</scriptVariant>
+  <version>1.0.0</version>
+  <languages uuid="534112ed-0ad7-4e91-8ed4-48f9b05cd039">
+    <name>Русский</name>
+    <objectBelonging>Adopted</objectBelonging>
+    <extension xsi:type="mdclassExtension:LanguageExtension">
+      <languageCode>Checked</languageCode>
+    </extension>
+    <languageCode>ru</languageCode>
+  </languages>
+  <commonModules>CommonModule.mcp1cs_Расписание</commonModules>
+  <scheduledJobs>ScheduledJob.mcp1cs_Контролер</scheduledJobs>
+</mdclass:Configuration>

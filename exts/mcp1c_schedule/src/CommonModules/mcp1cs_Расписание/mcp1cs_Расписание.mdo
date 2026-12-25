@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="3dd5f7a4-a1db-4cee-a215-b9d6c27272bf">
+  <name>mcp1cs_Расписание</name>
+  <synonym>
+    <key>ru</key>
+    <value>MCP: расписание контролера</value>
+  </synonym>
+  <comment>Метод регламентного задания mcp1cs_Контролер</comment>
+  <server>true</server>
+  <externalConnection>true</externalConnection>
+  <clientOrdinaryApplication>true</clientOrdinaryApplication>
+</mdclass:CommonModule>

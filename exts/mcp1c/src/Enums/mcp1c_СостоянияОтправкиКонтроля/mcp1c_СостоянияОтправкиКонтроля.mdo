@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Enum xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:core="http://g5.1c.ru/v8/dt/mcore" xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="ed6bc5c9-aa7e-457e-a499-55a1a48b3954">
+  <producedTypes>
+    <refType typeId="5d11dd0b-f4e1-4511-8168-ceea7fcddc1e" valueTypeId="7f12d845-c49c-496a-8547-b5150fc378e4"/>
+    <listType typeId="89f297e7-7ec3-499e-81ce-049e9a543cec" valueTypeId="b328e3ca-7345-4d06-af44-5b2e1b7d4cb1"/>
+    <managerType typeId="81017df0-39e2-43f0-9417-42e377fd066d" valueTypeId="d059ff6f-055f-436b-82f0-915b2e6637eb"/>
+  </producedTypes>
+  <name>mcp1c_СостоянияОтправкиКонтроля</name>
+  <synonym>
+    <key>ru</key>
+    <value>Состояния отправки отчета контролера (MCP)</value>
+  </synonym>
+  <synonym>
+    <key>uk</key>
+    <value>Стани надсилання звіту контролера (MCP)</value>
+  </synonym>
+  <useStandardCommands>true</useStandardCommands>
+  <quickChoice>true</quickChoice>
+  <choiceMode>BothWays</choiceMode>
+  <enumValues uuid="2c877262-2e66-43a3-84b9-7ca73ac66d31">
+    <name>Выполняется</name>
+    <synonym>
+      <key>ru</key>
+      <value>Выполняется</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Виконується</value>
+    </synonym>
+  </enumValues>
+  <enumValues uuid="102f441c-033f-436d-9c3b-49b8a17c53c8">
+    <name>Отправлено</name>
+    <synonym>
+      <key>ru</key>
+      <value>Отправлено</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Надіслано</value>
+    </synonym>
+  </enumValues>
+  <enumValues uuid="40bc306a-3b1a-4ccc-ab89-2491ac5115ae">
+    <name>НеТребуется</name>
+    <synonym>
+      <key>ru</key>
+      <value>Не требовалось</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Не було потрібно</value>
+    </synonym>
+  </enumValues>
+  <enumValues uuid="a44da5b3-9c01-4ab2-9956-df60ec62cdc2">
+    <name>Ошибка</name>
+    <synonym>
+      <key>ru</key>
+      <value>Ошибка</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Помилка</value>
+    </synonym>
+  </enumValues>
+</mdclass:Enum>

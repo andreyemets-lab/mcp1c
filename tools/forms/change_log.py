@@ -9,7 +9,6 @@ def column(name: str, title: str, width: int, type: str = "InputField") -> Field
 
 
 FORM = Form(
-    events={"OnCreateAtServer": "ПриСозданииНаСервере"},
     items=[
         Table(
             "Список", "Список",
@@ -23,11 +22,14 @@ FORM = Form(
             column("Отменено", "Відкочено", 8, type="CheckBoxField"),
             column("МоментОтмены", "Коли відкочено", 14),
             column("Объект", "Довідник", 20),
-            read_only=True, dynamic=True, command_bar=False, events={"Selection": "СписокВыбор"},
+            read_only=True, dynamic=True, command_bar=False, initial_view="Beginning",
+            events={"Selection": "СписокВыбор"},
         ),
     ],
     attributes=[
         Attr("Список", "DynamicList", main=True, dynamic_list={
-            "main_table": "InformationRegister.mcp1c_ЖурналИзменений"}),
+            "main_table": "InformationRegister.mcp1c_ЖурналИзменений",
+            # Останні зміни згори, всередині пакета - як у таблиці чату.
+            "order": ["Момент desc", "НомерИзменения"]}),
     ],
 )

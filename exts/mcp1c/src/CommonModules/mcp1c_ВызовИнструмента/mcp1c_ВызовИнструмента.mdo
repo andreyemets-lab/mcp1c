@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="c5c00c9c-8c6a-45c0-9793-da0269c38254">
+  <name>mcp1c_ВызовИнструмента</name>
+  <synonym>
+    <key>ru</key>
+    <value>MCP: общий вызов инструмента</value>
+  </synonym>
+  <comment>Инструмент профиля из серверного кода: контролер, другие расширения (п. 9.7 ТЗ)</comment>
+  <server>true</server>
+  <externalConnection>true</externalConnection>
+  <clientOrdinaryApplication>true</clientOrdinaryApplication>
+</mdclass:CommonModule>

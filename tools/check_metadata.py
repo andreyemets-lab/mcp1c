@@ -7,14 +7,16 @@ Checks:
     (BAS) does not fall back to "ru" and shows object or item names instead;
   * every object referenced in Configuration.mdo has a folder and an .mdo with the same name,
     and every object folder is referenced in Configuration.mdo;
-  * the extension version in Configuration.mdo looks like 1.2.3 and matches the server version that
-    <prefix>Служебный.ВерсияСервера() reports to clients;
+  * the extension version in Configuration.mdo looks like 1.2.3 and, in an extension with HTTP services,
+    matches the server version that <prefix>Служебный.ВерсияСервера() reports to clients;
   * own objects use the extension name prefix;
   * identifiers (uuid, typeId, valueTypeId, objectId) are well-formed and unique;
   * common modules and HTTP services have Module.bsl; HTTP handlers exist in the module;
   * role rights refer to existing objects, and the service role (<prefix>Сервис, the only role of
     the publication's technical user) may use every HTTP service method; the model A client role
     (<prefix>Клиент) may use every HTTP service method and has no other rights;
+  * a role that may delete a catalog item may change the registers with this item in a leading dimension: the
+    platform deletes their records together with the item and otherwise refuses, even when there are no records;
   * managed forms (Form.form): unique item names and ids, data paths point to form attributes and their
     columns, buttons point to form commands, event and command handlers exist in the form module;
   * subsystem command interfaces (CommandInterface.cmi) refer to existing objects;
@@ -51,6 +53,7 @@ ID_ATTRS = ("uuid", "typeId", "valueTypeId", "objectId")
 ROLES_NS = "{http://v8.1c.ru/8.2/roles}"
 SERVICE_ROLE = "Сервис"  # suffix after the name prefix
 CLIENT_ROLE = "Клиент"  # model A user role: only the Use right for HTTP service methods
+DELETE_RIGHTS = {"Delete", "InteractiveDelete", "InteractiveDeleteMarked"}
 UUID_RE = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
 
 # (opening keyword, closing keyword); counted as whole words outside strings and comments.
@@ -97,7 +100,7 @@ class Checker:
     def check_xml_files(self) -> None:
         """Parses every XML file once and checks that identifiers are unique."""
         seen: dict[str, str] = {}
-        for pattern in ("*.mdo", "*.rights", "*.form", "*.cmi", ".project"):
+        for pattern in ("*.mdo", "*.rights", "*.form", "*.cmi", "*.dcss", ".project"):
             for path in sorted(self.project.rglob(pattern)):
                 root = self.parse(path)
                 if root is None:
@@ -173,6 +176,8 @@ class Checker:
         if not re.fullmatch(r"\d+\.\d+\.\d+", version):
             self.error(f"{self.rel(path)}: <version> {version!r} must look like 1.2.3")
             return
+        if root.find("httpServices") is None:
+            return  # not a server: nobody asks for its version (exts/mcp1c_schedule)
         module = self.src / "CommonModules" / f"{self.prefix}Служебный" / "Module.bsl"
         if not module.is_file():
             self.error(f"{self.rel(module)}: not found (server version)")
@@ -245,15 +250,32 @@ class Checker:
                     )
         return methods
 
+    def leading_dimensions(self) -> set[tuple[str, str]]:
+        """(register, catalog) for each leading dimension: the platform deletes these records with the item."""
+        pairs: set[tuple[str, str]] = set()
+        for mdo in sorted((self.src / "InformationRegisters").glob("*/*.mdo")):
+            root = self.parse(mdo)
+            if root is None:
+                continue
+            for dimension in root.findall("dimensions"):
+                if dimension.findtext("master") == "true":
+                    pairs |= {(f"InformationRegister.{root.findtext('name')}", item.text.replace("Ref.", ".", 1))
+                              for item in dimension.iter("types") if item.text}
+        return pairs
+
     def check_roles(self) -> None:
         methods = self.http_methods()
+        leading = self.leading_dimensions()
         for path in sorted((self.src / "Roles").glob("*/Rights.rights")):
             root = self.parse(path)
             if root is None:
                 continue
             used: set[str] = set()
+            granted: dict[str, set[str | None]] = {}
             for element in root.findall(ROLES_NS + "object"):
                 name = element.findtext(ROLES_NS + "name") or ""
+                granted[name] = {right.findtext(ROLES_NS + "name") for right in element.findall(ROLES_NS + "right")
+                                 if right.findtext(ROLES_NS + "value") == "true"}
                 parts = name.split(".")
                 if parts[0] == "Configuration":
                     pass
@@ -264,6 +286,9 @@ class Checker:
                 for right in element.findall(ROLES_NS + "right"):
                     if right.findtext(ROLES_NS + "name") == "Use" and right.findtext(ROLES_NS + "value") == "true":
                         used.add(name)
+            for register, owner in sorted(leading):
+                if granted.get(owner, set()) & DELETE_RIGHTS and "Update" not in granted.get(register, set()):
+                    self.error(f"{self.rel(path)}: {owner} cannot be deleted without the Update right for {register}")
             # Without the Use right the platform answers 403 before the service module runs.
             if path.parent.name in (self.prefix + SERVICE_ROLE, self.prefix + CLIENT_ROLE):
                 for name in sorted(methods - used):

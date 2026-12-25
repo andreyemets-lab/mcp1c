@@ -20,7 +20,9 @@ jobs:
           python-version: "3.12"
 
       - name: Метадані EDT і зв'язки між модулями
-        run: python tools/check_metadata.py exts/mcp1c
+        run: |
+          python tools/check_metadata.py exts/mcp1c
+          python tools/check_metadata.py exts/mcp1c_schedule
 
       - name: Скрипти Python компілюються
         run: python -m py_compile tools/check_metadata.py tools/mcp_smoke_test.py tools/oauth_smoke_test.py tools/mcp_load_test.py tools/bsl_ls_report.py tools/run_unit_tests.py tools/build_delivery.py tools/query_texts.py tools/forms/*.py tools/packs/*.py tools/packs/*/*.py
@@ -41,7 +43,7 @@ jobs:
         working-directory: tools/bsl-syntax
         run: |
           npm ci --no-audit --no-fund
-          node check.mjs ../../exts/mcp1c/src
+          node check.mjs ../../exts/mcp1c/src ../../exts/mcp1c_schedule/src
 
       - name: Синтаксис текстів запитів
         run: |

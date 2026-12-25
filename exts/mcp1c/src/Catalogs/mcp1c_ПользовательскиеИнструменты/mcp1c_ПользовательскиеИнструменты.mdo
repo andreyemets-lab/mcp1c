@@ -308,6 +308,183 @@
     <fullTextSearch>DontUse</fullTextSearch>
     <dataHistory>DontUse</dataHistory>
   </attributes>
+  <attributes uuid="8fff515b-3fe1-4ff4-a020-704f68c8d43b">
+    <name>Проверка</name>
+    <synonym>
+      <key>ru</key>
+      <value>Проверка для контролера</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Перевірка для контролера</value>
+    </synonym>
+    <type>
+      <types>Boolean</types>
+    </type>
+    <toolTip>
+      <key>ru</key>
+      <value>Инструмент находит проблемы: пустой результат - все в порядке. Такие инструменты выполняет контролер</value>
+    </toolTip>
+    <toolTip>
+      <key>uk</key>
+      <value>Інструмент знаходить проблеми: порожній результат - усе гаразд. Такі інструменти виконує контролер</value>
+    </toolTip>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="f685f5aa-a2ea-4e31-97ca-5c88169d675b">
+    <name>АргументыПроверки</name>
+    <synonym>
+      <key>ru</key>
+      <value>Аргументы проверки</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Аргументи перевірки</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>1000</length>
+      </stringQualifiers>
+    </type>
+    <toolTip>
+      <key>ru</key>
+      <value>Постоянные аргументы для контролера, объект JSON: {"details": true}. Даты подставляет контролер</value>
+    </toolTip>
+    <toolTip>
+      <key>uk</key>
+      <value>Сталі аргументи для контролера, об'єкт JSON: {"details": true}. Дати підставляє контролер</value>
+    </toolTip>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="48591dba-9350-4e95-9ce0-0569a49cf065">
+    <name>КлючевыеКолонки</name>
+    <synonym>
+      <key>ru</key>
+      <value>Ключевые колонки</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Ключові колонки</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>500</length>
+      </stringQualifiers>
+    </type>
+    <toolTip>
+      <key>ru</key>
+      <value>Колонки, по которым строка узнается в следующем отчете, через запятую; пусто - ссылки на документы, а без них все ссылки</value>
+    </toolTip>
+    <toolTip>
+      <key>uk</key>
+      <value>Колонки, за якими рядок упізнається в наступному звіті, через кому; порожньо - посилання на документи, а без них усі посилання</value>
+    </toolTip>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="a965d053-0c2a-4d83-ab6b-542eec1aed8f">
+    <name>КолонкиСообщения</name>
+    <synonym>
+      <key>ru</key>
+      <value>Колонки в сообщении</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Колонки в повідомленні</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>500</length>
+      </stringQualifiers>
+    </type>
+    <toolTip>
+      <key>ru</key>
+      <value>Что показывать в строке отчета, через запятую; ? после имени - только если значения разные; пусто - ключевые колонки</value>
+    </toolTip>
+    <toolTip>
+      <key>uk</key>
+      <value>Що показувати в рядку звіту, через кому; ? після імені - лише якщо значення різні; порожньо - ключові колонки</value>
+    </toolTip>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="e4a1b646-f2bd-4711-8c73-ab15ffecf594">
+    <name>КолонкиСуммы</name>
+    <synonym>
+      <key>ru</key>
+      <value>Колонки суммы</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Колонки суми</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>500</length>
+      </stringQualifiers>
+    </type>
+    <toolTip>
+      <key>ru</key>
+      <value>Числовые колонки, сумму которых показывать в отчете, через запятую; пусто - без суммы</value>
+    </toolTip>
+    <toolTip>
+      <key>uk</key>
+      <value>Числові колонки, суму яких показувати у звіті, через кому; порожньо - без суми</value>
+    </toolTip>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
+  <attributes uuid="2971fdbe-c539-44e9-bbc1-4c781e86cf41">
+    <name>Совет</name>
+    <synonym>
+      <key>ru</key>
+      <value>Что делать</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Що робити</value>
+    </synonym>
+    <type>
+      <types>String</types>
+      <stringQualifiers>
+        <length>500</length>
+      </stringQualifiers>
+    </type>
+    <toolTip>
+      <key>ru</key>
+      <value>Подсказка в отчете контролера, если появились новые проблемы</value>
+    </toolTip>
+    <toolTip>
+      <key>uk</key>
+      <value>Підказка у звіті контролера, якщо з'явилися нові проблеми</value>
+    </toolTip>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>DontUse</fullTextSearch>
+    <dataHistory>DontUse</dataHistory>
+  </attributes>
   <tabularSections uuid="f0433fec-fc21-4d36-86b6-f4d84ff15b74">
     <producedTypes>
       <objectType typeId="adf0efce-e9a8-4c28-a650-1260ee0233b5" valueTypeId="4f277e2b-65cd-4701-bc30-a7266b9067e5"/>
