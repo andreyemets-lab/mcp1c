@@ -9,6 +9,19 @@
 
 КонецФункции
 
+Функция JSONLD(Текст)
+	// Блок данных страницы; кавычки в тексте для краткости одинарные.
+
+	Возврат "<script type=""application/ld+json"">" + СтрЗаменить(Текст, "'", """") + "</script>";
+
+КонецФункции
+
+Функция СведенияПоАдресу(HTML, Адрес, Валюта = "UAH")
+
+	Возврат mcp1c_СтраницыТоваров.СведенияСтраницы(HTML, 1, Валюта, Адрес);
+
+КонецФункции
+
 Функция Перенаправление(Адрес, Куда)
 
 	Возврат mcp1c_СтраницыТоваров.АдресПеренаправления(Адрес, Куда);
@@ -179,20 +192,88 @@
 
 Процедура ТестЦенаИзРазметки() Экспорт
 
-	JSONLD = "<script type=""application/ld+json"">{""@type"":""Product"",""offers"":{""@type"":""Offer"","
-		+ """price"": ""289990.00"",""priceCurrency"":""KZT"",""availability"":""https://schema.org/InStock""}}</script>";
-	Итог = Сведения(JSONLD, 299990);
+	Товар = JSONLD("{'@type':'Product','offers':{'@type':'Offer','price': '289990.00','priceCurrency':'KZT',"
+		+ "'availability':'https://schema.org/InStock'}}");
+	Итог = Сведения(Товар, 299990);
 	Утв.Равно(Итог.Цена, 289990, "JSON-LD");
 	Утв.Равно(Итог.Наличие, "yes");
 	Утв.Ложно(Итог.Видна, "названной цены на странице нет");
-	Утв.Равно(Сведения(JSONLD, 299990, "UAH").Цена, 0, "цена в другой валюте");
+	Утв.Равно(Сведения(Товар, 299990, "UAH").Цена, 0, "цена в другой валюте");
 
-	Утв.Равно(Сведения("<meta property=""product:price:amount"" content=""1 299,50""/>" + JSONLD, 1).Цена, 1299.5,
-		"Open Graph");
+	OpenGraph = "<meta property=""product:price:amount"" content=""1 299,50""/>";
+	Утв.Равно(Сведения(OpenGraph, 1).Цена, 1299.5, "Open Graph");
+	Утв.Равно(Сведения(OpenGraph + Товар, 1).Цена, 289990, "у товара JSON-LD цена точнее");
 	Утв.Равно(Сведения("<meta itemprop=""price"" content=""4500"">", 1).Цена, 4500, "microdata");
 	Утв.Равно(Сведения("<span itemprop='price'>4 500 ₸</span>", 1).Цена, 4500, "microdata текстом");
 	Утв.Равно(Сведения("<script type=""application/ld+json"">{""lowPrice"":120000,""highPrice"":150000}</script>", 1).Цена,
 		120000, "несколько продавцов");
+
+КонецПроцедуры
+
+Процедура ТестПредложенияПродавцов() Экспорт
+
+	// Как на Rozetka: первое предложение - этой страницы, остальные - другие продавцы и варианты.
+	Продавцы = JSONLD("{'@type':'Product','name':'МФУ','offers':[{'@type':'Offer',"
+		+ "'url':'https://rozetka.com.ua/ua/385/p385/','price':16612,'priceCurrency':'UAH',"
+		+ "'availability':'https:\/\/schema.org\/InStock','priceSpecification':[{'price':18273,"
+		+ "'priceType':'https://schema.org/StrikethroughPrice'}]},{'@type':'Offer','price':14499,'priceCurrency':'UAH',"
+		+ "'url':'https://rozetka.com.ua/ua/386/p386/','availability':'https://schema.org/OutOfStock'}]}");
+	Итог = СведенияПоАдресу(Продавцы, "https://rozetka.com.ua/385/p385/");
+	Утв.Равно(Итог.Цена, 16612, "предложение этой страницы, хотя язык в адресе другой");
+	Утв.Равно(Итог.Наличие, "yes");
+	Утв.Ложно(Итог.ЭтоСписок);
+	Итог = СведенияПоАдресу(Продавцы, "https://rozetka.com.ua/ua/999/p999/");
+	Утв.Равно(Итог.Цена, 0, "своего предложения нет, а цены разные");
+
+	Утв.Равно(СведенияПоАдресу(JSONLD("{'@type':'Product','offers':{'@type':'AggregateOffer','lowPrice':'120000',"
+		+ "'highPrice':150000,'priceCurrency':'KZT'}}"), "", "KZT").Цена, 120000, "сводное предложение");
+	Утв.Равно(СведенияПоАдресу(JSONLD("{'@type':'Product','offers':{'priceSpecification':[{'price':500,'priceType':"
+		+ "'https://schema.org/ListPrice'},{'price':450,'priceCurrency':'UAH'}]}}"), "").Цена, 450, "цена в условиях");
+
+	Варианты = JSONLD("{'@type':'ProductGroup','hasVariant':[{'@type':'Product','offers':{'url':'/p/tv-43','price':100}},"
+		+ "{'@type':'Product','offers':{'url':'/p/tv-55','price':200}}]}");
+	Утв.Равно(СведенияПоАдресу(Варианты, "https://shop.ua/p/tv-55?utm=1").Цена, 200, "вариант по адресу без домена");
+
+КонецПроцедуры
+
+Процедура ТестВложенныйТовар() Экспорт
+
+	Товар = "{'@type':['Product','Thing'],'offers':{'price':700,'priceCurrency':'UAH'}}";
+	Утв.Равно(СведенияПоАдресу(JSONLD("{'@graph':[{'@type':'BreadcrumbList','itemListElement':[1,2,3]}," + Товар + "]}"),
+		"").Цена, 700, "@graph");
+	Утв.Равно(СведенияПоАдресу(JSONLD("[{'@type':'ItemPage','mainEntity':" + Товар + "}]"), "").Цена, 700, "mainEntity");
+	Утв.Равно(СведенияПоАдресу(JSONLD(Товар) + JSONLD("{'@type':'Organization','name':'Магазин'}"), "").Цена, 700);
+	Утв.Равно(СведенияПоАдресу(JSONLD("{'@type':'Product','offers':{'price':700,}"), "").Цена, 700, "JSON с ошибкой");
+
+КонецПроцедуры
+
+Процедура ТестСписокТоваров() Экспорт
+
+	Элемент = "{'@type':'ListItem','item':{'@type':'Product','offers':{'price':100}}}";
+	Список = JSONLD("{'@type':'ItemList','itemListElement':[" + Элемент + "," + Элемент + "," + Элемент + "]}");
+	Товар = JSONLD("{'@type':'Product','url':'/p/tv-43','offers':{'price':700}}");
+	Утв.Истинно(СведенияПоАдресу(Список, "https://shop.ua/tv").ЭтоСписок, "раздел каталога");
+	Утв.Ложно(СведенияПоАдресу(Список + Товар, "https://shop.ua/p/tv-43").ЭтоСписок, "товар и похожие товары");
+	Утв.Ложно(СведенияПоАдресу("<meta itemprop=""price"" content=""700"">" + Список, "https://shop.ua/p/1").ЭтоСписок,
+		"у страницы своя цена");
+	Другой = СтрЗаменить(Товар, "tv-43", "tv-50");
+	Утв.Равно(СведенияПоАдресу(Другой + Товар, "https://shop.ua/p/tv-43").Цена, 700, "товар по адресу страницы");
+	Утв.Истинно(СведенияПоАдресу(Другой + Другой + Другой, "https://shop.ua/tv").ЭтоСписок, "товары без списка");
+	Утв.Ложно(СведенияПоАдресу("<p>Цена 100 грн</p>", "https://shop.ua/tv").ЭтоСписок);
+
+КонецПроцедуры
+
+Процедура ТестДругаяСтраница() Экспорт
+
+	Было = "https://www.foxtrot.com.ua/ru/shop/mfu_canon_mf3010.html";
+	Утв.Истинно(mcp1c_СтраницыТоваров.ЭтоДругаяСтраница(Было, "https://www.foxtrot.com.ua/ru/shop/mfu.html"), "раздел");
+	Утв.Ложно(mcp1c_СтраницыТоваров.ЭтоДругаяСтраница(Было, "https://foxtrot.com.ua/uk/shop/MFU_canon_mf3010.html?a=1"),
+		"тот же товар на другом языке");
+	Утв.Ложно(mcp1c_СтраницыТоваров.ЭтоДругаяСтраница("https://shop.kz/p/123", "https://shop.kz/p/123-lg-monitor/"),
+		"уточненный адрес");
+	Утв.Истинно(mcp1c_СтраницыТоваров.ЭтоДругаяСтраница("https://shop.kz/?id=15", "https://shop.kz/?id=16"));
+	Утв.Ложно(mcp1c_СтраницыТоваров.ЭтоДругаяСтраница(
+		"https://vertexaisearch.cloud.google.com/grounding-api-redirect/AbC", "https://shop.kz/p/1"), "Gemini");
 
 КонецПроцедуры
 
