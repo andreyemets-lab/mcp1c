@@ -21,7 +21,7 @@ FORM = Form(
             column("Закрыто", "Закрито", 8),
             column("ДлительностьМс", "Тривалість, мс", 10),
             column("Ошибка", "Помилка", 40),
-            read_only=True, dynamic=True, command_bar=False, height_rows=8,
+            read_only=True, dynamic=True, command_bar=False, height_rows=8, initial_view="Beginning",
             events={"Selection": "СписокВыбор", "OnActivateRow": "СписокПриАктивизацииСтроки"},
         ),
         Field("ТекстОтчета", "ТекстОтчета", title="Текст звіту", title_location="Top", read_only=True, multiline=True,
