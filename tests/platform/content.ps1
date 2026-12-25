@@ -78,10 +78,11 @@ Section 'Правка, затвердження, відкат' {
 }
 
 Section 'Реквізит змінили після підготовки' {
-    $r = $refs[2]; $o = M $r 'ПолучитьОбъект' @(); S1 $o $Target 'Змінено вручну (тест)'; M $o 'Записать' @() | Out-Null
+    $r = $refs[2]; $manual = "Змінено вручну (тест) $(Get-Date -Format HHmmss)"
+    $o = M $r 'ПолучитьОбъект' @(); S1 $o $Target $manual; M $o 'Записать' @() | Out-Null
     $x = M $fill 'Утвердить' @($task, (Ids (, $r)))
     Check 'застарілий елемент не записано' ([int](P $x 'Ошибок') -eq 1) (Outcome $x)
-    Check 'ручне значення лишилося' ((Value $r $Target) -eq 'Змінено вручну (тест)')
+    Check 'ручне значення лишилося' ((Value $r $Target) -eq $manual)
     [void](ItemData $task $r)
     $x = M $fill 'Утвердить' @($task, (Ids (, $r)))
     Check 'після перегляду затверджується' ([int](P $x 'Готово') -eq 1) (Outcome $x)

@@ -21,7 +21,11 @@ function Section([string]$name, [scriptblock]$body) {
     try { . $body } catch { $script:Fails++; Say ("FAIL  $name перервано | " + (Msg $_) + ' | рядок ' + $_.InvocationInfo.ScriptLineNumber) }
 }
 $b = (New-Object -ComObject V83.COMConnector).Connect($Connection)
-function S1($o, [string]$p, $v) { [void][System.__ComObject].InvokeMember($p, [Reflection.BindingFlags]::SetProperty, $null, $o, [object[]](, $v)) }
+# Рядок з конвеєра PowerShell загорнуто в PSObject, і 1С отримала б COM-об'єкт: приводимо до [string].
+function S1($o, [string]$p, $v) {
+    $a = [object[]](, $v); if ($v -is [string]) { $a[0] = [string]$v }
+    [void][System.__ComObject].InvokeMember($p, [Reflection.BindingFlags]::SetProperty, $null, $o, $a)
+}
 function Items($o) { $n = [int](M $o 'Количество' @()); for ($i = 0; $i -lt $n; $i++) { , (M $o 'Получить' @($i)) } }
 function NewArray($values) { $a = M $b 'NewObject' @('Массив'); foreach ($v in $values) { M $a 'Добавить' (, $v) | Out-Null }; , $a }
 function Rows([string]$text, [hashtable]$params = @{}) {
@@ -36,7 +40,7 @@ function Find([string]$n, [string]$name) { , (M (Catalog $n) 'НайтиПоНа
 function ValueOf([string]$n, [string]$v) { , (P (P (P $b 'Перечисления') $n) $v) }
 function Edit([string]$n, [string]$name) {
     $ref = Find $n $name
-    if (M $ref 'Пустая' @()) { $o = M (Catalog $n) 'СоздатьЭлемент' @(); M $o 'Заполнить' @([Reflection.Missing]::Value) | Out-Null; $o.Наименование = $name } else { $o = M $ref 'ПолучитьОбъект' @() }
+    if (M $ref 'Пустая' @()) { $o = M (Catalog $n) 'СоздатьЭлемент' @(); M $o 'Заполнить' @(, $null) | Out-Null; $o.Наименование = $name } else { $o = M $ref 'ПолучитьОбъект' @() }
     , $o
 }
 function Messages() { $l = @(); foreach ($m in (Items (M $b 'ПолучитьСообщенияПользователю' @($true)))) { $l += [string](P $m 'Текст') }; $l -join '; ' }
