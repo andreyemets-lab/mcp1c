@@ -26,7 +26,12 @@ function S1($o, [string]$p, $v) {
     $a = [object[]](, $v); if ($v -is [string]) { $a[0] = [string]$v }
     [void][System.__ComObject].InvokeMember($p, [Reflection.BindingFlags]::SetProperty, $null, $o, $a)
 }
-function Items($o) { $n = [int](M $o 'Количество' @()); for ($i = 0; $i -lt $n; $i++) { , (M $o 'Получить' @($i)) } }
+# Елементи масиву 1С - одним масивом: єдиний елемент-структуру PowerShell перебирав би за полями.
+function Items($o) {
+    $n = [int](M $o 'Количество' @()); $l = New-Object 'object[]' $n
+    for ($i = 0; $i -lt $n; $i++) { $l[$i] = M $o 'Получить' @($i) }
+    , $l
+}
 function NewArray($values) { $a = M $b 'NewObject' @('Массив'); foreach ($v in $values) { M $a 'Добавить' (, $v) | Out-Null }; , $a }
 function Rows([string]$text, [hashtable]$params = @{}) {
     $q = M $b 'NewObject' @('Запрос', $text)

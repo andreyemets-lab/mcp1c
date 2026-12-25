@@ -145,7 +145,8 @@ Section 'Медіана, порядок сайтів, наша ціна' {
 Section 'Справжні сторінки' {
     $t = Task 'Сторінки (тест)' 'pages' 1 @{ 'ПроверятьСтраницы' = $true }
     Clear-Task $prices $t; [void](AddRefs $prices $t $refs[0..0]); Work $t; SayItem $t $refs[0]
-    $notes = (Items (P (ItemData $t $refs[0]) 'Предложения') | ForEach-Object { [string](P $_ 'Примечание') }) -join ' ; '
+    $offers = Items (P (ItemData $t $refs[0]) 'Предложения')
+    $notes = ($offers | ForEach-Object { [string](P $_ 'Примечание') }) -join ' ; '
     Check 'немає сторінки - не враховано, ціни не видно - без підтвердження' ($notes -like '*404*' -and $notes -like '*не видно*') $notes
     foreach ($u in 'http://localhost:8391/v1', 'http://192.168.0.1/', 'http://server/x') { $x = M $web 'ПрочитатьСтраницу' @($u, 5); Check "не відкривається $u" ([int](P $x 'Код') -eq 0 -and [string](P $x 'Ошибка') -like '*поза інтернетом*') (P $x 'Ошибка') }
     if ($PagesFile) {
