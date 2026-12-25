@@ -19,7 +19,6 @@
     <value>Ціни конкурентів: пропозиції (MCP)</value>
   </synonym>
   <comment>Предложения магазинов из последних поисков (п. 9.10 ТЗ)</comment>
-  <useStandardCommands>true</useStandardCommands>
   <editType>InDialog</editType>
   <dataLockControlMode>Managed</dataLockControlMode>
   <recordPresentation>

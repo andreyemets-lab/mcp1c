@@ -332,9 +332,6 @@
     <type>Label</type>
     <autoMaxHeight>true</autoMaxHeight>
     <horizontalStretch>true</horizontalStretch>
-    <textColor xsi:type="core:ColorRef">
-      <color>Style.SpecialTextColor</color>
-    </textColor>
     <extInfo xsi:type="form:LabelDecorationExtInfo">
       <horizontalAlign>Left</horizontalAlign>
     </extInfo>
@@ -557,7 +554,7 @@
         <headerHorizontalAlign>Left</headerHorizontalAlign>
         <showInFooter>true</showInFooter>
         <extInfo xsi:type="form:InputFieldExtInfo">
-          <width>6</width>
+          <width>7</width>
           <autoMaxWidth>true</autoMaxWidth>
           <autoMaxHeight>true</autoMaxHeight>
           <wrap>true</wrap>
@@ -575,57 +572,8 @@
         </extInfo>
       </items>
       <items xsi:type="form:FormField">
-        <name>СписокПредложений</name>
-        <id>29</id>
-        <title>
-          <key>ru</key>
-          <value>Пропозицій</value>
-        </title>
-        <title>
-          <key>uk</key>
-          <value>Пропозицій</value>
-        </title>
-        <visible>true</visible>
-        <enabled>true</enabled>
-        <userVisible>
-          <common>true</common>
-        </userVisible>
-        <dataPath xsi:type="form:DataPath">
-          <segments>Список.Предложений</segments>
-        </dataPath>
-        <extendedTooltip>
-          <name>СписокПредложенийРасширеннаяПодсказка</name>
-          <id>30</id>
-          <type>Label</type>
-          <autoMaxWidth>true</autoMaxWidth>
-          <autoMaxHeight>true</autoMaxHeight>
-          <extInfo xsi:type="form:LabelDecorationExtInfo">
-            <horizontalAlign>Left</horizontalAlign>
-          </extInfo>
-        </extendedTooltip>
-        <contextMenu>
-          <name>СписокПредложенийКонтекстноеМеню</name>
-          <id>31</id>
-          <autoFill>true</autoFill>
-        </contextMenu>
-        <type>InputField</type>
-        <editMode>Enter</editMode>
-        <showInHeader>true</showInHeader>
-        <headerHorizontalAlign>Left</headerHorizontalAlign>
-        <showInFooter>true</showInFooter>
-        <extInfo xsi:type="form:InputFieldExtInfo">
-          <width>5</width>
-          <autoMaxWidth>true</autoMaxWidth>
-          <autoMaxHeight>true</autoMaxHeight>
-          <wrap>true</wrap>
-          <chooseType>true</chooseType>
-          <typeDomainEnabled>true</typeDomainEnabled>
-          <textEdit>true</textEdit>
-        </extInfo>
-      </items>
-      <items xsi:type="form:FormField">
         <name>СписокСостояние</name>
-        <id>32</id>
+        <id>29</id>
         <title>
           <key>ru</key>
           <value>Стан</value>
@@ -644,7 +592,7 @@
         </dataPath>
         <extendedTooltip>
           <name>СписокСостояниеРасширеннаяПодсказка</name>
-          <id>33</id>
+          <id>30</id>
           <type>Label</type>
           <autoMaxWidth>true</autoMaxWidth>
           <autoMaxHeight>true</autoMaxHeight>
@@ -654,6 +602,55 @@
         </extendedTooltip>
         <contextMenu>
           <name>СписокСостояниеКонтекстноеМеню</name>
+          <id>31</id>
+          <autoFill>true</autoFill>
+        </contextMenu>
+        <type>InputField</type>
+        <editMode>Enter</editMode>
+        <showInHeader>true</showInHeader>
+        <headerHorizontalAlign>Left</headerHorizontalAlign>
+        <showInFooter>true</showInFooter>
+        <extInfo xsi:type="form:InputFieldExtInfo">
+          <width>11</width>
+          <autoMaxWidth>true</autoMaxWidth>
+          <autoMaxHeight>true</autoMaxHeight>
+          <wrap>true</wrap>
+          <chooseType>true</chooseType>
+          <typeDomainEnabled>true</typeDomainEnabled>
+          <textEdit>true</textEdit>
+        </extInfo>
+      </items>
+      <items xsi:type="form:FormField">
+        <name>СписокПредложений</name>
+        <id>32</id>
+        <title>
+          <key>ru</key>
+          <value>Пропозицій</value>
+        </title>
+        <title>
+          <key>uk</key>
+          <value>Пропозицій</value>
+        </title>
+        <visible>true</visible>
+        <enabled>true</enabled>
+        <userVisible>
+          <common>true</common>
+        </userVisible>
+        <dataPath xsi:type="form:DataPath">
+          <segments>Список.Предложений</segments>
+        </dataPath>
+        <extendedTooltip>
+          <name>СписокПредложенийРасширеннаяПодсказка</name>
+          <id>33</id>
+          <type>Label</type>
+          <autoMaxWidth>true</autoMaxWidth>
+          <autoMaxHeight>true</autoMaxHeight>
+          <extInfo xsi:type="form:LabelDecorationExtInfo">
+            <horizontalAlign>Left</horizontalAlign>
+          </extInfo>
+        </extendedTooltip>
+        <contextMenu>
+          <name>СписокПредложенийКонтекстноеМеню</name>
           <id>34</id>
           <autoFill>true</autoFill>
         </contextMenu>
@@ -663,7 +660,7 @@
         <headerHorizontalAlign>Left</headerHorizontalAlign>
         <showInFooter>true</showInFooter>
         <extInfo xsi:type="form:InputFieldExtInfo">
-          <width>9</width>
+          <width>5</width>
           <autoMaxWidth>true</autoMaxWidth>
           <autoMaxHeight>true</autoMaxHeight>
           <wrap>true</wrap>
@@ -817,6 +814,14 @@
           <chooseType>true</chooseType>
           <typeDomainEnabled>true</typeDomainEnabled>
           <textEdit>true</textEdit>
+          <format>
+            <key>ru</key>
+            <value>ДФ=dd.MM.yyyy</value>
+          </format>
+          <format>
+            <key>uk</key>
+            <value>ДФ=dd.MM.yyyy</value>
+          </format>
         </extInfo>
       </items>
       <items xsi:type="form:FormField">
@@ -1076,6 +1081,14 @@
           <chooseType>true</chooseType>
           <typeDomainEnabled>true</typeDomainEnabled>
           <textEdit>true</textEdit>
+          <format>
+            <key>ru</key>
+            <value>ДФ=dd.MM.yyyy</value>
+          </format>
+          <format>
+            <key>uk</key>
+            <value>ДФ=dd.MM.yyyy</value>
+          </format>
         </extInfo>
       </items>
       <items xsi:type="form:FormField">
@@ -1406,6 +1419,7 @@
         <autoFill>true</autoFill>
       </contextMenu>
       <readOnly>true</readOnly>
+      <width>80</width>
       <autoMaxWidth>true</autoMaxWidth>
       <autoMaxHeight>true</autoMaxHeight>
       <autoMaxRowsCount>true</autoMaxRowsCount>
@@ -2149,6 +2163,7 @@
               <id>140</id>
               <autoFill>true</autoFill>
             </contextMenu>
+            <width>50</width>
             <autoMaxWidth>true</autoMaxWidth>
             <autoMaxHeight>true</autoMaxHeight>
             <heightInTableRows>8</heightInTableRows>
@@ -2262,6 +2277,14 @@
                 <chooseType>true</chooseType>
                 <typeDomainEnabled>true</typeDomainEnabled>
                 <textEdit>true</textEdit>
+                <format>
+                  <key>ru</key>
+                  <value>ДФ=dd.MM.yyyy</value>
+                </format>
+                <format>
+                  <key>uk</key>
+                  <value>ДФ=dd.MM.yyyy</value>
+                </format>
               </extInfo>
             </items>
             <items xsi:type="form:FormField">
@@ -2702,6 +2725,14 @@
                 <chooseType>true</chooseType>
                 <typeDomainEnabled>true</typeDomainEnabled>
                 <textEdit>true</textEdit>
+                <format>
+                  <key>ru</key>
+                  <value>ДФ=dd.MM.yyyy</value>
+                </format>
+                <format>
+                  <key>uk</key>
+                  <value>ДФ=dd.MM.yyyy</value>
+                </format>
               </extInfo>
             </items>
             <items xsi:type="form:FormField">
@@ -2846,6 +2877,7 @@
               <id>185</id>
               <autoFill>true</autoFill>
             </contextMenu>
+            <width>50</width>
             <autoMaxWidth>true</autoMaxWidth>
             <autoMaxHeight>true</autoMaxHeight>
             <heightInTableRows>8</heightInTableRows>

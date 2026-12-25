@@ -8,6 +8,7 @@ SHOW = [("Все", "Усі"), ("НаПроверке", "На перевірці"
         ("Утверждено", "Затверджені"), ("Отклонено", "Відхилені"), ("Ошибка", "З помилками")]
 
 MONEY = "ЧДЦ=2"
+DAY = "ДФ=dd.MM.yyyy"
 
 QUERY = """ВЫБРАТЬ
 	Элементы.Задание КАК Задание,
@@ -86,7 +87,7 @@ FORM = Form(
             group="Horizontal",
         ),
         Label("ДекорацияСостояние", "", hstretch=True),
-        Label("ДекорацияСообщение", "", hstretch=True, color="SpecialTextColor"),
+        Label("ДекорацияСообщение", "", hstretch=True),
         Group(
             "ГруппаРабота",
             Table(
@@ -94,23 +95,23 @@ FORM = Form(
                 column("Представление", "Товар", 24),
                 column("Цена", "Ціна", 9, format=MONEY),
                 column("НашаЦена", "Наша ціна", 9, format=MONEY),
-                column("Разница", "Наша, %", 6, format="ЧДЦ=1"),
+                column("Разница", "Наша, %", 7, format="ЧДЦ=1"),
+                column("Состояние", "Стан", 11),
                 column("Предложений", "Пропозицій", 5),
-                column("Состояние", "Стан", 9),
                 column("Замечания", "Зауваження", 18),
                 column("Ошибка", "Чому не готово", 14),
-                column("Найдено", "Знайдено", 10),
+                column("Найдено", "Знайдено", 10, format=DAY),
                 column("Сайт", "Сайт", 12, user_visible=False),
                 column("Минимальная", "Найменша", 9, format=MONEY, user_visible=False),
                 column("Медиана", "Медіана", 9, format=MONEY, user_visible=False),
                 column("УтвержденнаяЦена", "Затверджена ціна", 9, format=MONEY, user_visible=False),
-                column("Утверждена", "Затверджено", 10, user_visible=False),
+                column("Утверждена", "Затверджено", 10, format=DAY, user_visible=False),
                 column("Правлено", "Виправлено", 6, type="CheckBoxField", user_visible=False),
                 column("Указание", "Вказівка", 16, user_visible=False),
                 column("Токенов", "Токенів", 7, user_visible=False),
                 column("Поисков", "Пошуків", 6, user_visible=False),
                 column("Пользователь", "Користувач", 14, user_visible=False),
-                read_only=True, dynamic=True, command_bar=False, selection="MultiRow",
+                read_only=True, dynamic=True, command_bar=False, selection="MultiRow", width=80,
                 events={"Selection": "СписокВыбор", "OnActivateRow": "СписокПриАктивизацииСтроки"},
             ),
             Group(
@@ -142,14 +143,14 @@ FORM = Form(
                                 Button("ПредложенияВзятьЦену", "ВзятьЦену", representation="Text"),
                                 Button("ПредложенияОткрытьСтраницу", "ОткрытьСтраницу", representation="Text"),
                             ],
-                            height_rows=8, events={"Selection": "ПредложенияВыбор"},
+                            height_rows=8, width=50, events={"Selection": "ПредложенияВыбор"},
                         ),
                     ),
                     Page(
                         "СтраницаИстория", "Історія",
                         Table(
                             "История", "История",
-                            cell("История", "Найдено", "Знайдено", 10),
+                            cell("История", "Найдено", "Знайдено", 10, format=DAY),
                             cell("История", "Цена", "Ціна", 9, format=MONEY),
                             cell("История", "УтвержденнаяЦена", "Затверджена", 9, format=MONEY),
                             cell("История", "НашаЦена", "Наша ціна", 9, format=MONEY),
@@ -157,9 +158,9 @@ FORM = Form(
                             cell("История", "Медиана", "Медіана", 9, format=MONEY),
                             cell("История", "Предложений", "Пропозицій", 5),
                             cell("История", "Сайт", "Сайт", 12),
-                            cell("История", "Утверждена", "Затверджено", 10),
+                            cell("История", "Утверждена", "Затверджено", 10, format=DAY),
                             cell("История", "Утвердил", "Затвердив", 14),
-                            height_rows=8, command_bar=False,
+                            height_rows=8, width=50, command_bar=False,
                         ),
                     ),
                     Page(

@@ -44,13 +44,13 @@ FORM = Form(
             group="Horizontal",
         ),
         Label("ДекорацияСостояние", "", hstretch=True),
-        Label("ДекорацияСообщение", "", hstretch=True, color="SpecialTextColor"),
+        Label("ДекорацияСообщение", "", hstretch=True),
         Group(
             "ГруппаРабота",
             Table(
                 "Список", "Список",
                 column("Представление", "Елемент", 26),
-                column("Состояние", "Стан", 9),
+                column("Состояние", "Стан", 11),
                 column("Замечаний", "Зауважень", 5),
                 column("Ошибка", "Чому не готово", 18),
                 column("Обновлено", "Змінено", 10),

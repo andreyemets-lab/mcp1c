@@ -19,7 +19,6 @@
     <value>Черга елементів завдань (MCP)</value>
   </synonym>
   <comment>Элементы справочников, которые готовит модель: состояние, замечания, расход. Ссылка хранится идентификатором: справочник задает задание (п. 9.9, 9.10 ТЗ)</comment>
-  <useStandardCommands>true</useStandardCommands>
   <editType>InDialog</editType>
   <dataLockControlMode>Managed</dataLockControlMode>
   <recordPresentation>

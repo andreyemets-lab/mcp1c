@@ -19,7 +19,6 @@
     <value>Ціни конкурентів: поточні (MCP)</value>
   </synonym>
   <comment>Результат последнего поиска и последняя утвержденная цена товара (п. 9.10 ТЗ)</comment>
-  <useStandardCommands>true</useStandardCommands>
   <editType>InDialog</editType>
   <dataLockControlMode>Managed</dataLockControlMode>
   <recordPresentation>

@@ -19,7 +19,6 @@
     <value>Ціни конкурентів: історія (MCP)</value>
   </synonym>
   <comment>Что нашли при каждом поиске и что из этого утвердили (п. 9.10 ТЗ)</comment>
-  <useStandardCommands>true</useStandardCommands>
   <editType>InDialog</editType>
   <dataLockControlMode>Managed</dataLockControlMode>
   <recordPresentation>

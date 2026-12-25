@@ -19,7 +19,6 @@
     <value>Наповнення довідників: тексти (MCP)</value>
   </synonym>
   <comment>Тексты, которые подготовила модель, и значения реквизитов до их записи (п. 9.9 ТЗ)</comment>
-  <useStandardCommands>true</useStandardCommands>
   <editType>InDialog</editType>
   <dataLockControlMode>Managed</dataLockControlMode>
   <recordPresentation>

@@ -49,6 +49,7 @@
   <editType>InDialog</editType>
   <choiceMode>BothWays</choiceMode>
   <defaultObjectForm>Catalog.mcp1c_ЗаданияЦен.Form.ФормаЭлемента</defaultObjectForm>
+  <defaultListForm>Catalog.mcp1c_ЗаданияЦен.Form.ФормаСписка</defaultListForm>
   <attributes uuid="4600fca7-ad2f-4597-ac26-4f6b68a2d6db">
     <name>Объект</name>
     <synonym>
@@ -542,7 +543,6 @@
       <key>uk</key>
       <value>Колонки Ссылка і Цена, параметри &amp;Ссылки і &amp;Дата. Порожньо - з нашою ціною не порівнювати</value>
     </toolTip>
-    <multiLine>true</multiLine>
     <minValue xsi:type="core:UndefinedValue"/>
     <maxValue xsi:type="core:UndefinedValue"/>
     <fillValue xsi:type="core:UndefinedValue"/>
@@ -563,7 +563,6 @@
       <types>String</types>
       <stringQualifiers/>
     </type>
-    <multiLine>true</multiLine>
     <minValue xsi:type="core:UndefinedValue"/>
     <maxValue xsi:type="core:UndefinedValue"/>
     <fillValue xsi:type="core:UndefinedValue"/>
@@ -586,7 +585,6 @@
         <length>500</length>
       </stringQualifiers>
     </type>
-    <multiLine>true</multiLine>
     <minValue xsi:type="core:UndefinedValue"/>
     <maxValue xsi:type="core:UndefinedValue"/>
     <fillValue xsi:type="core:UndefinedValue"/>
@@ -722,6 +720,19 @@
     <synonym>
       <key>uk</key>
       <value>Форма елемента</value>
+    </synonym>
+    <usePurposes>PersonalComputer</usePurposes>
+    <usePurposes>MobileDevice</usePurposes>
+  </forms>
+  <forms uuid="939879c6-03a0-455e-a450-b2f926cae633">
+    <name>ФормаСписка</name>
+    <synonym>
+      <key>ru</key>
+      <value>Форма списка</value>
+    </synonym>
+    <synonym>
+      <key>uk</key>
+      <value>Форма списку</value>
     </synonym>
     <usePurposes>PersonalComputer</usePurposes>
     <usePurposes>MobileDevice</usePurposes>
