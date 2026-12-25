@@ -15,6 +15,7 @@ model name selects the behaviour:
   skip        leaves out the second element
   reject      HTTP 400 when the request has several elements
   reject-all  HTTP 400 for every request
+  no-effort   HTTP 400 when the request sets the reasoning effort
   key         HTTP 401
   busy        HTTP 503
   slow        a correct answer after 5 seconds
@@ -161,6 +162,8 @@ def respond(body: dict) -> tuple[int, dict]:
         return 401, {"error": {"message": "Incorrect API key provided", "type": "invalid_request_error"}}
     if mode == "busy":
         return 503, {"error": {"message": "The server is overloaded", "type": "server_error"}}
+    if mode == "no-effort" and "reasoning_effort" in body:
+        return 400, {"error": {"message": "This model does not support reasoning", "type": "invalid_request_error"}}
     if mode == "reject-all" or mode == "reject" and len(elements) > 1:
         return 400, {"error": {"message": "This request was rejected by the stub", "type": "invalid_request_error"}}
     if mode == "slow":

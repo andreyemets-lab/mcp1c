@@ -120,5 +120,10 @@ Scenario 'skip' 4 'Модель пропустила елемент' { Check 'п
 Scenario 'reject' 4 'Пачку відхилено: по одному' { Check 'усі на перевірці' ([int](P $s 'НаПроверке') -eq $n) }
 Scenario 'reject-all' 4 'Відхилено все' { Check "п'ять помилок і зупинка" ([int](P $s 'Ошибка') -eq 5 -and [int](P $s 'ВОчереди') -eq ($n - 5) -and [string](P $s 'Остановка') -ne '') }
 Scenario 'key' 4 'Невірний ключ' { Check 'зупинка без помилок елементів' ([int](P $s 'Ошибка') -eq 0 -and [int](P $s 'ВОчереди') -eq $n -and [string](P $s 'Остановка') -like '*401*') }
+Section 'Модель не приймає рівня міркувань (no-effort)' {
+    $o = TaskObject 'Міркування (тест)' 'no-effort' 4 $sources $results; $o.УровеньРазмышлений = 'low'; $t = Save $o 'Міркування (тест)'
+    Clear-Task $fill $t; [void](AddRefs $fill $t $refs[0..2]); Work $t
+    $s = State $t; Check 'запит повторено без рівня міркувань' ([int](P $s 'НаПроверке') -eq 3) ((StateText $s) + ' | ' + (P $s 'Остановка'))
+}
 Scenario 'busy' 4 'Провайдер перевантажений' { Check 'зупинка після повторів' ([int](P $s 'Ошибка') -eq 0 -and [int](P $s 'ВОчереди') -eq $n -and [string](P $s 'Остановка') -ne '') }
 Finish
