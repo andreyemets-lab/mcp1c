@@ -95,6 +95,7 @@
   <commonModules>CommonModule.mcp1c_ТокеныJWT</commonModules>
   <commonModules>CommonModule.mcp1c_ПодписьJWT</commonModules>
   <commonModules>CommonModule.mcp1c_ПроверкаЗапросов</commonModules>
+  <commonModules>CommonModule.mcp1c_ПрограммныйИнтерфейсВызовСервера</commonModules>
   <commonModules>CommonModule.mcp1c_Протокол</commonModules>
   <commonModules>CommonModule.mcp1c_ПутиПолей</commonModules>
   <commonModules>CommonModule.mcp1c_РесурсыИПромпты</commonModules>
