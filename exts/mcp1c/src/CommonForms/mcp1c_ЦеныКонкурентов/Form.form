@@ -4347,6 +4347,8 @@
     <name>Задание</name>
     <valueType>
       <types>CatalogRef.mcp1c_ЗаданияЦен</types>
+      <types>String</types>
+      <stringQualifiers/>
     </valueType>
   </parameters>
   <commandInterface>

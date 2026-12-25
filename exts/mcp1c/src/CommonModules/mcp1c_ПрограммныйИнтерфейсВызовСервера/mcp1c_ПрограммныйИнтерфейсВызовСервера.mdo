@@ -5,7 +5,7 @@
     <key>ru</key>
     <value>MCP: программный интерфейс (вызов сервера)</value>
   </synonym>
-  <comment>Функции для кода форм обычного приложения и внешнего соединения (п. 9.9 ТЗ)</comment>
+  <comment>Функции для кода форм обычного приложения и внешнего соединения (пп. 9.9, 9.10 ТЗ)</comment>
   <server>true</server>
   <serverCall>true</serverCall>
 </mdclass:CommonModule>
